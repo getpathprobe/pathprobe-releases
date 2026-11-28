@@ -16,4 +16,4 @@ table{display:table}
 .feature-list li{background:var(--panel);border:1px solid var(--p3);border-radius:10px;padding:14px 16px}
 .feature-list li p{margin:.35em 0 0;max-width:75ch}
 .feature-list .feat{color:var(--p);font-size:1.05rem}
-.badge-coming{background:var(--mint);color:#04120a;margin-left:6px;vertical-align:middle}
+.badge-now{background:var(--accent);color:#04120a;margin-left:6px;vertical-align:middle}
