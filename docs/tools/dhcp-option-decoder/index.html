@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DHCP option decoder — PathProbe</title>
-<meta name="description" content="Decode DHCP option hex in your browser: message type, lease time, routers, DNS, relay info, and more. Nothing is uploaded.">
+<title>DHCP Option Decoder &amp; Reference (Options 43, 82, 121, 150 and More) — PathProbe</title>
+<meta name="description" content="Free DHCP option decoder: paste option hex or pick an option number (1, 3, 6, 43, 51, 53, 60, 61, 66, 67, 82, 119, 121, 150) to see the meaning and value. Runs in your browser.">
 <link rel="canonical" href="https://getpathprobe.com/tools/dhcp-option-decoder/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#000000">
@@ -14,12 +14,12 @@
 <link rel="stylesheet" href="/tools/tools.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PathProbe">
-<meta property="og:title" content="DHCP option decoder — PathProbe">
-<meta property="og:description" content="Decode DHCP option hex in your browser: message type, lease time, routers, DNS, relay info, and more. Nothing is uploaded.">
+<meta property="og:title" content="DHCP Option Decoder &amp; Reference (Options 43, 82, 121, 150 and More) — PathProbe">
+<meta property="og:description" content="Free DHCP option decoder: paste option hex or pick an option number (1, 3, 6, 43, 51, 53, 60, 61, 66, 67, 82, 119, 121, 150) to see the meaning and value. Runs in your browser.">
 <meta property="og:url" content="https://getpathprobe.com/tools/dhcp-option-decoder/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="DHCP option decoder — PathProbe">
-<meta name="twitter:description" content="Decode DHCP option hex in your browser: message type, lease time, routers, DNS, relay info, and more. Nothing is uploaded.">
+<meta name="twitter:title" content="DHCP Option Decoder &amp; Reference (Options 43, 82, 121, 150 and More) — PathProbe">
+<meta name="twitter:description" content="Free DHCP option decoder: paste option hex or pick an option number (1, 3, 6, 43, 51, 53, 60, 61, 66, 67, 82, 119, 121, 150) to see the meaning and value. Runs in your browser.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,7 +28,7 @@
 
 <article>
 <p class="muted"><a href="/">PathProbe</a> · <a href="/tools/">Free tools</a></p>
-<h1>DHCP option decoder</h1>
+<h1>DHCP option decoder &amp; reference</h1>
 <p>Paste the options section of a DHCP message, or a full BOOTP/DHCP frame. If the magic cookie <code>63 82 53 63</code> is present, decoding starts after it. This page never uploads what you paste.</p>
 <p class="tool-note">Use documentation addresses in examples and write-ups. Do not paste captures that contain production MAC addresses or hostnames you are not allowed to share.</p>
 <form class="tool-form" id="decoder-form" action="#" method="get">
@@ -42,7 +42,35 @@
 <button type="reset" class="btn ghost">Clear</button>
 </div>
 </form>
-<div id="decoder-out" class="result" hidden></div>
+<div id="decoder-out" class="result" aria-live="polite" hidden></div>
+<p class="muted">Want one option? Paste just it, for example <code>35 01 05</code> (message type Ack) or <code>79 05 00 c0 00 02 01</code> (default route via 192.0.2.1).</p>
+<h2 id="lookup">Look up an option by number</h2>
+<form class="tool-form" id="lookup-form" action="#" method="get">
+<label>Option
+<select id="opt-pick" name="opt"></select>
+</label>
+</form>
+<div id="lookup-out" class="result" aria-live="polite"></div>
+<h2>Common DHCP options at a glance</h2>
+<table><thead><tr><th>Code</th><th>Name</th><th>Format</th><th>What it means</th></tr></thead><tbody>
+<tr id="option-1"><td>1</td><td>Subnet Mask</td><td>4-byte IPv4 mask</td><td>The client&#39;s subnet mask, for example 255.255.255.0. Must match the scope&#39;s prefix or hosts cannot reach each other or the gateway.</td></tr>
+<tr id="option-3"><td>3</td><td>Router</td><td>List of IPv4 addresses (4 bytes each)</td><td>Default gateway(s), in order of preference. Missing or wrong option 3 is the classic &#39;I got an address but no internet&#39; ticket.</td></tr>
+<tr id="option-6"><td>6</td><td>Domain Name Server</td><td>List of IPv4 addresses (4 bytes each)</td><td>DNS resolvers the client should use, in order of preference.</td></tr>
+<tr id="option-15"><td>15</td><td>Domain Name</td><td>ASCII string</td><td>The DNS domain name (suffix) the client appends to short names, for example example.com.</td></tr>
+<tr id="option-42"><td>42</td><td>NTP Servers</td><td>List of IPv4 addresses (4 bytes each)</td><td>NTP servers. Phones, APs, and cameras often need it for certificates and logs to work.</td></tr>
+<tr id="option-43"><td>43</td><td>Vendor-Specific Information</td><td>Vendor-defined bytes (often TLV sub-options)</td><td>Vendor-specific information, interpreted using option 60. Common use: pointing Cisco/Aruba APs at a wireless controller (Cisco uses sub-option 0xF1 with controller IPs).</td></tr>
+<tr id="option-51"><td>51</td><td>IP Address Lease Time</td><td>32-bit unsigned seconds</td><td>Lease time. 0xFFFFFFFF means infinite. T1 (58) defaults to 50% and T2 (59) to 87.5% of this value.</td></tr>
+<tr id="option-53"><td>53</td><td>DHCP Message Type</td><td>1 byte</td><td>DHCP message type: 1 Discover, 2 Offer, 3 Request, 4 Decline, 5 Ack, 6 Nak, 7 Release, 8 Inform. Every DHCP message carries it.</td></tr>
+<tr id="option-54"><td>54</td><td>Server Identifier</td><td>4-byte IPv4 address</td><td>Server identifier: which DHCP server sent the Offer/Ack. Two different values on one VLAN usually means a rogue or duplicate server.</td></tr>
+<tr id="option-60"><td>60</td><td>Vendor Class Identifier</td><td>ASCII string (usually)</td><td>Vendor class identifier sent by the client, for example &#39;MSFT 5.0&#39;, &#39;PXEClient:Arch:00000:UNDI:002001&#39;, or an AP model string. Servers use it to pick option 43 or boot settings.</td></tr>
+<tr id="option-61"><td>61</td><td>Client Identifier</td><td>Type byte + identifier</td><td>Client identifier. Type 1 followed by a 6-byte MAC is the common form; type 255 is an RFC 4361 IAID+DUID. Reservations often key on this, not the chaddr field.</td></tr>
+<tr id="option-66"><td>66</td><td>TFTP Server Name</td><td>ASCII string</td><td>TFTP server name (hostname or IP as text). Used by PXE boot and IP phones.</td></tr>
+<tr id="option-67"><td>67</td><td>Bootfile Name</td><td>ASCII string</td><td>Bootfile name, for example pxelinux.0 or ipxe.efi. BIOS and UEFI clients usually need different files; use option 93/60 to tell them apart.</td></tr>
+<tr id="option-82"><td>82</td><td>Relay Agent Information</td><td>TLV sub-options</td><td>Relay agent information, added by the relay or switch (DHCP snooping). Sub-option 1 is Circuit ID (often the port/VLAN), 2 is Remote ID (often the switch MAC or name).</td></tr>
+<tr id="option-119"><td>119</td><td>Domain Search</td><td>DNS wire-format names (with compression)</td><td>Domain search list: several suffixes the client tries in order. Encoded as DNS labels, not plain text.</td></tr>
+<tr id="option-121"><td>121</td><td>Classless Static Route</td><td>Width byte + significant octets + 4-byte router, repeated</td><td>Classless static routes. If a client receives 121, it ignores option 3, so include a 0.0.0.0/0 route in it too.</td></tr>
+<tr id="option-150"><td>150</td><td>TFTP Server Address (Cisco)</td><td>List of IPv4 addresses (4 bytes each)</td><td>TFTP server address(es) used by Cisco IP phones and some other devices to fetch their config, preferred over option 66 by Cisco phones.</td></tr>
+</tbody></table>
 <div class="cta-box">
 <p>Need to generate the clients and the pcap, not just decode options? <strong>PathProbe Free</strong> simulates five DHCP clients and never expires. A run requires <code>--authorized</code> — only test networks you own or are allowed to test.</p>
 <p><a class="btn" href="/#download">Download PathProbe Free</a> <a class="btn ghost" href="/tools/dhcp-wireshark-filter/">Build a Wireshark filter</a></p>
@@ -50,16 +78,17 @@
 </article>
 
 </main>
-<footer class="site"><div class="inner"><div class="cols"><div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><strong>PathProbe</strong></a><p>Command-line network testing for Linux, Windows and Raspberry Pi.</p></div><div><h4>Product</h4><ul><li><a href="/#tap">Inline tap</a></li><li><a href="/#features">Features</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#download">Download</a></li><li><a href="/tap-guide.html">Tap guide</a></li><li><a href="/bundle/">Lab Bundle</a></li></ul></div><div><h4>Learn</h4><ul><li><a href="/blog/">Blog</a></li><li><a href="/tools/">Free DHCP tools</a></li><li><a href="/compare/">Compare</a></li><li><a href="https://www.youtube.com/@BeenThere.BuiltThat" rel="me noopener">YouTube: Been There, Built That</a></li><li><a href="/techradiopass/">Tech Radio Pass (ham exam prep)</a></li><li><a href="/jackedin/">JackedIN</a></li></ul></div><div><h4>Support</h4><ul><li><a href="/feedback/?product=pathprobe">Leave feedback / Report a problem</a></li><li><a href="mailto:service@getpathprobe.com">service@getpathprobe.com</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/terms.html">Terms</a></li></ul></div></div><div class="legal"><span>© 2026 PathProbe. All rights reserved.</span><span>Payments by Paddle.com, Merchant of Record.</span></div></div></footer>
+<footer class="site"><div class="inner"><div class="cols"><div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><strong>PathProbe</strong></a><p>Command-line network testing for Linux, Windows and Raspberry Pi.</p></div><div><h4>Product</h4><ul><li><a href="/#tap">Inline tap</a></li><li><a href="/#features">Features</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#download">Download</a></li><li><a href="/tap-guide.html">Tap guide</a></li><li><a href="/bundle/">Lab Bundle</a></li></ul></div><div><h4>Learn</h4><ul><li><a href="/blog/">Blog</a></li><li><a href="/tools/">Free network tools</a></li><li><a href="/tools/subnet-calculator/">Subnet calculator</a></li><li><a href="/tools/vlan-cheat-sheet/">VLAN cheat sheet</a></li><li><a href="/compare/">Compare</a></li><li><a href="https://www.youtube.com/@BeenThere.BuiltThat" rel="me noopener">YouTube: Been There, Built That</a></li><li><a href="/techradiopass/">Tech Radio Pass (ham exam prep)</a></li><li><a href="/jackedin/">JackedIN</a></li></ul></div><div><h4>Support</h4><ul><li><a href="/feedback/?product=pathprobe">Leave feedback / Report a problem</a></li><li><a href="mailto:service@getpathprobe.com">service@getpathprobe.com</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/terms.html">Terms</a></li></ul></div></div><div class="legal"><span>© 2026 PathProbe. All rights reserved.</span><span>Payments by Paddle.com, Merchant of Record.</span></div></div></footer>
 <script src="/tools/dhcp-tools.js"></script>
 <script>
 (function () {
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
   var form = document.getElementById("decoder-form");
   var out = document.getElementById("decoder-out");
   var hex = document.getElementById("hex");
   function render(result) {
     var rows = result.options.map(function (o) {
-      return "<tr><td>" + o.code + "</td><td>" + o.name + "</td><td>" + (o.length == null ? "—" : o.length) + "</td><td>" + o.value + (o.hex ? " <small class=muted>" + o.hex + "</small>" : "") + "</td></tr>";
+      return "<tr><td>" + o.code + "</td><td>" + esc(o.name) + "</td><td>" + (o.length == null ? "—" : o.length) + "</td><td>" + esc(o.value) + (o.hex ? " <small class=muted>" + esc(o.hex) + "</small>" : "") + "</td></tr>";
     }).join("");
     var meta = [];
     if (result.usedCookie) meta.push("Found the DHCP magic cookie; ignored " + result.skippedBytes + " byte(s) before the options.");
@@ -73,12 +102,30 @@
     e.preventDefault();
     out.hidden = false;
     try { render(DhcpTools.decodeOptions(hex.value)); }
-    catch (err) { out.innerHTML = "<p class=err>" + err.message + "</p>"; }
+    catch (err) { out.innerHTML = "<p class=err>" + esc(err.message) + "</p>"; }
   });
   document.getElementById("load-sample").addEventListener("click", function () {
     hex.value = DhcpTools.SAMPLE_OPTIONS_HEX.replace(/(.{2})/g, "$1 ").trim();
     form.requestSubmit();
   });
+
+  var info = DhcpTools.OPTION_INFO, names = DhcpTools.OPTION_NAMES;
+  var codes = Object.keys(info).map(Number).sort(function (a, b) { return a - b; });
+  var pick = document.getElementById("opt-pick");
+  var lookupOut = document.getElementById("lookup-out");
+  codes.forEach(function (c) {
+    var o = document.createElement("option");
+    o.value = c; o.textContent = c + " — " + names[c];
+    pick.appendChild(o);
+  });
+  function show(c) {
+    var i = info[c];
+    lookupOut.innerHTML = "<table><tr><th>Option</th><td>" + c + " (0x" + (c + 256).toString(16).slice(-2) + ")</td></tr><tr><th>Name</th><td>" + esc(names[c]) + "</td></tr><tr><th>Defined in</th><td>" + esc(i.rfc) + "</td></tr><tr><th>Value format</th><td>" + esc(i.format) + "</td></tr><tr><th>What it means</th><td>" + esc(i.text) + "</td></tr></table>";
+  }
+  pick.addEventListener("change", function () { show(Number(pick.value)); if (history.replaceState) history.replaceState(null, "", "#option-" + pick.value); });
+  var m = location.hash.match(/^#option-(\d+)$/);
+  var start = m && info[Number(m[1])] ? Number(m[1]) : 53;
+  pick.value = start; show(start);
 })();
 </script>
 </body>

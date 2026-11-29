@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VLAN &amp; 802.1Q Cheat Sheet: Tag Format, Native VLAN, Trunk vs Access — PathProbe</title>
+<meta name="description" content="802.1Q VLAN cheat sheet: tag format (TPID, PCP, DEI, VID), reserved VLAN IDs, native VLAN rules, trunk vs access ports, and Cisco, Juniper, Netgear, and Linux commands.">
+<link rel="canonical" href="https://getpathprobe.com/tools/vlan-cheat-sheet/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="/pp-chrome.css">
+<link rel="stylesheet" href="/pp.css">
+<link rel="stylesheet" href="/tools/tools.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PathProbe">
+<meta property="og:title" content="VLAN &amp; 802.1Q Cheat Sheet: Tag Format, Native VLAN, Trunk vs Access — PathProbe">
+<meta property="og:description" content="802.1Q VLAN cheat sheet: tag format (TPID, PCP, DEI, VID), reserved VLAN IDs, native VLAN rules, trunk vs access ports, and Cisco, Juniper, Netgear, and Linux commands.">
+<meta property="og:url" content="https://getpathprobe.com/tools/vlan-cheat-sheet/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="VLAN &amp; 802.1Q Cheat Sheet: Tag Format, Native VLAN, Trunk vs Access — PathProbe">
+<meta name="twitter:description" content="802.1Q VLAN cheat sheet: tag format (TPID, PCP, DEI, VID), reserved VLAN IDs, native VLAN rules, trunk vs access ports, and Cisco, Juniper, Netgear, and Linux commands.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "VLAN & 802.1Q cheat sheet", "url": "https://getpathprobe.com/tools/vlan-cheat-sheet/", "description": "802.1Q VLAN cheat sheet: tag format (TPID, PCP, DEI, VID), reserved VLAN IDs, native VLAN rules, trunk vs access ports, and Cisco, Juniper, Netgear, and Linux commands.", "author": {"@type": "Organization", "name": "PathProbe"}, "publisher": {"@type": "Organization", "name": "PathProbe", "url": "https://getpathprobe.com/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="bar"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34"><strong>PathProbe</strong></a><nav aria-label="Main"><ul><li class="keep"><a href="/#tap">Inline tap <span class="tagnew">New</span></a></li><li><a href="/#features">Features</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#download">Download</a></li><li><a href="/bundle/">Lab Bundle</a></li><li><a href="/jackedin/">JackedIN</a></li><li><a href="/blog/">Blog</a></li><li><a href="/tools/">Tools</a></li><li><a href="/compare/">Compare</a></li><li><a href="https://www.youtube.com/@BeenThere.BuiltThat">Tutorials</a></li><li><a href="/feedback/?product=pathprobe">Feedback</a></li><li><a href="mailto:service@getpathprobe.com">Support</a></li><li class="keep"><a href="/#pricing" class="cta">Buy Pro</a></li></ul></nav></div></header>
+<main id="main" class="wrap">
+
+<article>
+<p class="muted"><a href="/">PathProbe</a> · <a href="/tools/">Free tools</a></p>
+<h1>VLAN &amp; 802.1Q cheat sheet</h1>
+<p>The one-page reference for tagging, trunks, and the native VLAN, with copy-ready commands for Cisco IOS, Juniper Junos, Netgear, and Linux. VLAN numbers in the examples are placeholders: 10 data, 20 users, 30 voice, 999 an unused native VLAN.</p>
+<p class="muted">Jump to: <a href="#tag">Tag format</a> · <a href="#ids">VLAN IDs</a> · <a href="#native">Native VLAN</a> · <a href="#ports">Trunk vs access</a> · <a href="#cisco">Cisco</a> · <a href="#juniper">Juniper</a> · <a href="#netgear">Netgear</a> · <a href="#linux">Linux</a> · <a href="#troubleshoot">Troubleshooting</a></p>
+
+<h2 id="tag">802.1Q tag format</h2>
+<p>A 4-byte tag sits between the source MAC and the original EtherType. It raises the maximum standard frame from 1,518 to 1,522 bytes.</p>
+<pre><code>| Dest MAC (6) | Src MAC (6) | TPID 0x8100 (2) | TCI (2) | EtherType (2) | Payload | FCS (4) |
+                             \___ 802.1Q tag, 4 bytes ___/
+
+TCI (16 bits) =  PCP (3 bits) | DEI (1 bit) | VID (12 bits)</code></pre>
+<table>
+<thead><tr><th>Field</th><th>Bits</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>TPID</td><td>16</td><td><code>0x8100</code> marks an 802.1Q tag. QinQ outer tags (802.1ad) use <code>0x88A8</code>; some older gear uses <code>0x9100</code>.</td></tr>
+<tr><td>PCP</td><td>3</td><td>Priority Code Point, 802.1p class of service 0–7 (voice is usually 5, network control 6–7).</td></tr>
+<tr><td>DEI</td><td>1</td><td>Drop Eligible Indicator (formerly CFI). Marks frames that can be dropped first under congestion.</td></tr>
+<tr><td>VID</td><td>12</td><td>VLAN ID, 0–4095. Usable range is 1–4094.</td></tr>
+</tbody>
+</table>
+<p>Wireshark display filters: <code>vlan</code>, <code>vlan.id == 20</code>, <code>vlan.priority == 5</code>, and for QinQ <code>ieee8021ad</code>. Many NICs strip the tag before the capture sees it; capture on a SPAN port or a tap if the VLAN column is empty.</p>
+
+<h2 id="ids">VLAN ID ranges</h2>
+<table>
+<thead><tr><th>VID</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Priority tag only. The frame belongs to the port&#39;s native/PVID VLAN but carries a PCP value.</td></tr>
+<tr><td>1</td><td>Default VLAN on almost every switch. Leave it unused for user traffic where you can.</td></tr>
+<tr><td>2–1001</td><td>Normal range.</td></tr>
+<tr><td>1002–1005</td><td>Cisco legacy FDDI/Token Ring VLANs; can&#39;t be deleted or used on Cisco.</td></tr>
+<tr><td>1006–4094</td><td>Extended range (on older Cisco switches, needs VTP transparent or VTPv3).</td></tr>
+<tr><td>4095</td><td>Reserved.</td></tr>
+</tbody>
+</table>
+
+<h2 id="native">Native VLAN, in plain terms</h2>
+<ul>
+<li>On an 802.1Q trunk, frames in the <strong>native VLAN</strong> are sent untagged. Anything that arrives untagged is put into the native VLAN.</li>
+<li>Both ends must agree. A mismatch silently merges two VLANs (Cisco logs <code>%CDP-4-NATIVE_VLAN_MISMATCH</code>; other vendors may say nothing).</li>
+<li>The native VLAN is what makes the double-tag VLAN hopping attack possible. Set it to an unused VLAN (999 here) that has no hosts and no SVI, or tag it too (<code>vlan dot1q tag native</code> on Cisco).</li>
+<li>On Netgear and many smart switches the same idea is called the <strong>PVID</strong>: the VLAN given to untagged frames arriving on a port.</li>
+</ul>
+
+<h2 id="ports">Trunk vs access ports</h2>
+<table>
+<thead><tr><th></th><th>Access port</th><th>Trunk port</th></tr></thead>
+<tbody>
+<tr><td>Connects to</td><td>PCs, printers, cameras, APs in local mode</td><td>Switches, routers, firewalls, hypervisors, APs with several SSIDs</td></tr>
+<tr><td>VLANs</td><td>One data VLAN (plus an optional voice VLAN)</td><td>Many; restrict with an allowed list</td></tr>
+<tr><td>Tagging</td><td>Frames are untagged</td><td>Tagged, except the native VLAN</td></tr>
+<tr><td>Netgear / smart-switch term</td><td>Untagged member (U) + PVID</td><td>Tagged member (T) of each VLAN</td></tr>
+<tr><td>Juniper term</td><td><code>interface-mode access</code></td><td><code>interface-mode trunk</code></td></tr>
+<tr><td>Good habits</td><td>PortFast/edge, BPDU guard, port security</td><td>Prune the allowed list, unused native VLAN, disable DTP (Cisco)</td></tr>
+</tbody>
+</table>
+
+<h2 id="cisco">Cisco IOS / IOS-XE</h2>
+<pre><code>! Create VLANs
+vlan 20
+ name USERS
+vlan 30
+ name VOICE
+vlan 999
+ name NATIVE-UNUSED
+!
+! Access port (PC + IP phone)
+interface GigabitEthernet1/0/10
+ switchport mode access
+ switchport access vlan 20
+ switchport voice vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+! Trunk to another switch
+interface GigabitEthernet1/0/48
+ switchport trunk encapsulation dot1q   ! only on models that also support ISL
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30
+ switchport nonegotiate                 ! turn off DTP
+!
+! Optional: tag the native VLAN too (global)
+vlan dot1q tag native
+
+! Verify
+show vlan brief
+show interfaces trunk
+show interfaces GigabitEthernet1/0/48 switchport</code></pre>
+<p class="muted">To add a VLAN to an existing trunk use <code>switchport trunk allowed vlan add 40</code>. Without <code>add</code>, the list is replaced and the other VLANs drop.</p>
+
+<h2 id="juniper">Juniper Junos (EX/QFX with ELS)</h2>
+<pre><code># VLANs
+set vlans USERS vlan-id 20
+set vlans VOICE vlan-id 30
+set vlans NATIVE-UNUSED vlan-id 999
+
+# Access port
+set interfaces ge-0/0/10 unit 0 family ethernet-switching interface-mode access
+set interfaces ge-0/0/10 unit 0 family ethernet-switching vlan members USERS
+
+# Trunk port with a native VLAN
+set interfaces ge-0/0/47 native-vlan-id 999
+set interfaces ge-0/0/47 unit 0 family ethernet-switching interface-mode trunk
+set interfaces ge-0/0/47 unit 0 family ethernet-switching vlan members [ USERS VOICE NATIVE-UNUSED ]
+
+commit check
+commit confirmed 5
+
+# Verify
+show vlans
+show ethernet-switching interface ge-0/0/47</code></pre>
+<p class="muted">Older non-ELS EX software uses <code>port-mode</code> instead of <code>interface-mode</code> and sets the native VLAN under <code>family ethernet-switching native-vlan-id</code>. <code>commit confirmed</code> rolls back by itself if you lock yourself out.</p>
+
+<h2 id="netgear">Netgear</h2>
+<p><strong>Smart/Plus switches (web UI):</strong> VLAN → 802.1Q → Advanced. Under <em>VLAN Membership</em>, mark each port <strong>U</strong> (untagged, access) or <strong>T</strong> (tagged, trunk) for the VLAN. Then set <em>Port PVID</em> on access ports to the same VLAN. Remove access ports from VLAN 1 so they are untagged in only one VLAN.</p>
+<p><strong>Managed M-series / ProSAFE CLI</strong> (syntax varies by model and firmware):</p>
+<pre><code>vlan database
+ vlan 20,30,999
+ vlan name 20 USERS
+exit
+configure
+! Access port
+interface 1/0/10
+ vlan participation exclude 1
+ vlan participation include 20
+ vlan pvid 20
+exit
+! Trunk port: tagged 20 and 30, untagged native 999
+interface 1/0/48
+ vlan participation include 20,30,999
+ vlan tagging 20,30
+ vlan pvid 999
+exit
+
+show vlan 20
+show vlan port 1/0/48</code></pre>
+
+<h2 id="linux">Linux (and the box you test from)</h2>
+<pre><code># Tagged sub-interface for VLAN 20 on eth0
+sudo ip link add link eth0 name eth0.20 type vlan id 20
+sudo ip link set eth0.20 up
+sudo ip addr add 192.0.2.10/24 dev eth0.20     # or run a DHCP client on eth0.20
+
+# QinQ: outer 802.1ad tag 100, inner tag 20
+sudo ip link add link eth0 name eth0.100 type vlan proto 802.1ad id 100
+sudo ip link add link eth0.100 name eth0.100.20 type vlan id 20
+
+ip -d link show eth0.20</code></pre>
+
+<h2 id="troubleshoot">Quick troubleshooting</h2>
+<ul>
+<li><strong>Host gets a 169.254.x.x address:</strong> wrong access VLAN, VLAN not allowed on the uplink trunk, or no <code>ip helper-address</code> / DHCP relay on that VLAN&#39;s gateway.</li>
+<li><strong>Works on one switch, not across the trunk:</strong> VLAN missing from the allowed list, or the VLAN doesn&#39;t exist on the far switch.</li>
+<li><strong>Two VLANs can see each other&#39;s broadcasts:</strong> native VLAN mismatch.</li>
+<li><strong>Large frames fail over QinQ:</strong> each tag adds 4 bytes; raise the MTU on the provider path.</li>
+<li><strong>Phone boots but PC has no network:</strong> voice VLAN set, data VLAN missing, or LLDP-MED/CDP is off.</li>
+</ul>
+
+<div class="cta-box">
+<p>Don&#39;t guess whether VLAN 30 actually hands out addresses. <strong>PathProbe</strong> runs simulated DHCP clients on a tagged VLAN from a laptop or Raspberry Pi and shows the offer, gateway, and DNS each VLAN returns. Free does a single 802.1Q tag and 5 clients and never expires. Pro ($9.99 one-time, 72-hour free trial) adds QinQ and up to 1,000 clients. Only test networks you own or are allowed to test.</p>
+<p><a class="btn" href="/#download">Download PathProbe Free</a> <a class="btn ghost" href="/#pricing">See Pro</a> <a class="btn ghost" href="/tools/dhcp-wireshark-filter/">Wireshark DHCP filter by VLAN</a></p>
+</div>
+</article>
+
+</main>
+<footer class="site"><div class="inner"><div class="cols"><div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><strong>PathProbe</strong></a><p>Command-line network testing for Linux, Windows and Raspberry Pi.</p></div><div><h4>Product</h4><ul><li><a href="/#tap">Inline tap</a></li><li><a href="/#features">Features</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#download">Download</a></li><li><a href="/tap-guide.html">Tap guide</a></li><li><a href="/bundle/">Lab Bundle</a></li></ul></div><div><h4>Learn</h4><ul><li><a href="/blog/">Blog</a></li><li><a href="/tools/">Free network tools</a></li><li><a href="/tools/subnet-calculator/">Subnet calculator</a></li><li><a href="/tools/vlan-cheat-sheet/">VLAN cheat sheet</a></li><li><a href="/compare/">Compare</a></li><li><a href="https://www.youtube.com/@BeenThere.BuiltThat" rel="me noopener">YouTube: Been There, Built That</a></li><li><a href="/techradiopass/">Tech Radio Pass (ham exam prep)</a></li><li><a href="/jackedin/">JackedIN</a></li></ul></div><div><h4>Support</h4><ul><li><a href="/feedback/?product=pathprobe">Leave feedback / Report a problem</a></li><li><a href="mailto:service@getpathprobe.com">service@getpathprobe.com</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/terms.html">Terms</a></li></ul></div></div><div class="legal"><span>© 2026 PathProbe. All rights reserved.</span><span>Payments by Paddle.com, Merchant of Record.</span></div></div></footer>
+</body>
+</html>

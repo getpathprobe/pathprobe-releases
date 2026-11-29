@@ -37,7 +37,31 @@
     119: "Domain Search",
     121: "Classless Static Route",
     125: "Vendor-Identifying Vendor-Specific",
+    138: "CAPWAP Access Controller",
+    150: "TFTP Server Address (Cisco)",
     255: "End"
+  };
+
+
+  /* Plain-English reference for the options people look up most. */
+  var OPTION_INFO = {
+    1: { rfc: "RFC 2132", format: "4-byte IPv4 mask", text: "The client's subnet mask, for example 255.255.255.0. Must match the scope's prefix or hosts cannot reach each other or the gateway." },
+    3: { rfc: "RFC 2132", format: "List of IPv4 addresses (4 bytes each)", text: "Default gateway(s), in order of preference. Missing or wrong option 3 is the classic 'I got an address but no internet' ticket." },
+    6: { rfc: "RFC 2132", format: "List of IPv4 addresses (4 bytes each)", text: "DNS resolvers the client should use, in order of preference." },
+    15: { rfc: "RFC 2132", format: "ASCII string", text: "The DNS domain name (suffix) the client appends to short names, for example example.com." },
+    42: { rfc: "RFC 2132", format: "List of IPv4 addresses (4 bytes each)", text: "NTP servers. Phones, APs, and cameras often need it for certificates and logs to work." },
+    43: { rfc: "RFC 2132", format: "Vendor-defined bytes (often TLV sub-options)", text: "Vendor-specific information, interpreted using option 60. Common use: pointing Cisco/Aruba APs at a wireless controller (Cisco uses sub-option 0xF1 with controller IPs)." },
+    51: { rfc: "RFC 2132", format: "32-bit unsigned seconds", text: "Lease time. 0xFFFFFFFF means infinite. T1 (58) defaults to 50% and T2 (59) to 87.5% of this value." },
+    53: { rfc: "RFC 2132", format: "1 byte", text: "DHCP message type: 1 Discover, 2 Offer, 3 Request, 4 Decline, 5 Ack, 6 Nak, 7 Release, 8 Inform. Every DHCP message carries it." },
+    54: { rfc: "RFC 2132", format: "4-byte IPv4 address", text: "Server identifier: which DHCP server sent the Offer/Ack. Two different values on one VLAN usually means a rogue or duplicate server." },
+    60: { rfc: "RFC 2132", format: "ASCII string (usually)", text: "Vendor class identifier sent by the client, for example 'MSFT 5.0', 'PXEClient:Arch:00000:UNDI:002001', or an AP model string. Servers use it to pick option 43 or boot settings." },
+    61: { rfc: "RFC 2132 / RFC 4361", format: "Type byte + identifier", text: "Client identifier. Type 1 followed by a 6-byte MAC is the common form; type 255 is an RFC 4361 IAID+DUID. Reservations often key on this, not the chaddr field." },
+    66: { rfc: "RFC 2132", format: "ASCII string", text: "TFTP server name (hostname or IP as text). Used by PXE boot and IP phones." },
+    67: { rfc: "RFC 2132", format: "ASCII string", text: "Bootfile name, for example pxelinux.0 or ipxe.efi. BIOS and UEFI clients usually need different files; use option 93/60 to tell them apart." },
+    82: { rfc: "RFC 3046", format: "TLV sub-options", text: "Relay agent information, added by the relay or switch (DHCP snooping). Sub-option 1 is Circuit ID (often the port/VLAN), 2 is Remote ID (often the switch MAC or name)." },
+    119: { rfc: "RFC 3397", format: "DNS wire-format names (with compression)", text: "Domain search list: several suffixes the client tries in order. Encoded as DNS labels, not plain text." },
+    121: { rfc: "RFC 3442", format: "Width byte + significant octets + 4-byte router, repeated", text: "Classless static routes. If a client receives 121, it ignores option 3, so include a 0.0.0.0/0 route in it too." },
+    150: { rfc: "Cisco (vendor use)", format: "List of IPv4 addresses (4 bytes each)", text: "TFTP server address(es) used by Cisco IP phones and some other devices to fetch their config, preferred over option 66 by Cisco phones." }
   };
 
   var MSG_TYPES = {
@@ -130,7 +154,7 @@
     if ((code === 1 || code === 28 || code === 50 || code === 54) && data.length === 4) {
       return ipv4At(data, 0);
     }
-    if ((code === 3 || code === 4 || code === 5 || code === 6 || code === 42 || code === 44) && data.length >= 4) {
+    if ((code === 3 || code === 4 || code === 5 || code === 6 || code === 42 || code === 44 || code === 150 || code === 138) && data.length >= 4) {
       return ipv4List(data) || bytesToHex(data);
     }
     if (code === 51 || code === 58 || code === 59) {
@@ -150,10 +174,24 @@
     if (code === 82) {
       return decodeRelay(data);
     }
-    if (code === 61 && data.length >= 7 && data[0] === 1) {
+    if (code === 119) {
+      var names119 = decodeDomainSearch(data);
+      if (names119) return names119;
+    }
+    if (code === 121) {
+      var routes = decodeClasslessRoutes(data);
+      if (routes) return routes;
+    }
+    if (code === 43) {
+      return decodeVendor43(data);
+    }
+    if (code === 61 && data.length === 7 && data[0] === 1) {
       var mac = [];
       for (var m = 1; m < 7; m++) mac.push(hexByte(data[m]));
       return "Ethernet " + mac.join(":");
+    }
+    if (code === 61 && data.length > 1) {
+      return (data[0] === 0 ? "Type 0 (opaque)" : data[0] === 255 ? "Type 255 (RFC 4361 IAID + DUID)" : "Type " + data[0]) + ": " + (ascii(data.slice(1)) || bytesToHex(data.slice(1)));
     }
     var text = ascii(data);
     if (text && (code === 12 || code === 15 || code === 56 || code === 60 || code === 66 || code === 67 || code === 119)) {
@@ -162,6 +200,81 @@
     if (text && data.length > 0) return text;
     return data.length ? bytesToHex(data) : "—";
   }
+
+  function decodeDomainSearch(data) {
+    var names = [];
+    var i = 0;
+    var guard = 0;
+    function readName(pos, depth) {
+      var labels = [];
+      while (pos < data.length) {
+        if (++guard > 1000 || depth > 10) return null;
+        var len = data[pos];
+        if (len === 0) return { name: labels.join("."), next: pos + 1 };
+        if ((len & 0xc0) === 0xc0) {
+          if (pos + 1 >= data.length) return null;
+          var ptr = ((len & 0x3f) << 8) | data[pos + 1];
+          if (ptr >= pos) return null;
+          var r = readName(ptr, depth + 1);
+          if (!r) return null;
+          if (r.name) labels.push(r.name);
+          return { name: labels.join("."), next: pos + 2 };
+        }
+        if (len > 63 || pos + 1 + len > data.length) return null;
+        var lab = ascii(data.slice(pos + 1, pos + 1 + len));
+        if (lab == null) return null;
+        labels.push(lab);
+        pos += 1 + len;
+      }
+      return null;
+    }
+    while (i < data.length) {
+      var r = readName(i, 0);
+      if (!r) return null;
+      names.push(r.name || "(root)");
+      i = r.next;
+    }
+    return names.length ? names.join(", ") : null;
+  }
+
+  function decodeClasslessRoutes(data) {
+    var out = [];
+    var i = 0;
+    while (i < data.length) {
+      var width = data[i++];
+      if (width > 32) return null;
+      var sig = Math.ceil(width / 8);
+      if (i + sig + 4 > data.length) return null;
+      var dest = [0, 0, 0, 0];
+      for (var k = 0; k < sig; k++) dest[k] = data[i + k];
+      i += sig;
+      var router = ipv4At(data, i);
+      i += 4;
+      out.push(dest.join(".") + "/" + width + " via " + router);
+    }
+    return out.length ? out.join("; ") : null;
+  }
+
+  function decodeVendor43(data) {
+    /* Try to read as TLV sub-options; fall back to hex. */
+    var parts = [];
+    var i = 0;
+    while (i < data.length) {
+      var sub = data[i++];
+      if (sub === 255) { parts.push("end"); break; }
+      if (sub === 0) continue;
+      if (i >= data.length) return "Not TLV-encoded: " + bytesToHex(data);
+      var len = data[i++];
+      if (i + len > data.length) return "Not TLV-encoded: " + bytesToHex(data);
+      var slice = data.slice(i, i + len);
+      i += len;
+      if (sub === 241 && len % 4 === 0 && len > 0) parts.push("Sub-option 241 (Cisco WLC addresses): " + ipv4List(slice));
+      else parts.push("Sub-option " + sub + ": " + (ascii(slice) || bytesToHex(slice)));
+    }
+    return parts.join("; ") + " (meaning depends on the vendor in option 60)";
+  }
+
+  var RELAY_SUBOPTS = { 1: "Circuit ID", 2: "Remote ID", 5: "Link Selection", 6: "Subscriber ID", 9: "Vendor-Specific", 11: "Server ID Override", 151: "VSS (Virtual Subnet Selection)" };
 
   function decodeRelay(data) {
     var parts = [];
@@ -179,7 +292,7 @@
       }
       var slice = data.slice(i, i + len);
       i += len;
-      var label = sub === 1 ? "Circuit ID" : sub === 2 ? "Remote ID" : "Sub-option " + sub;
+      var label = RELAY_SUBOPTS[sub] || "Sub-option " + sub;
       parts.push(label + ": " + (ascii(slice) || bytesToHex(slice)));
     }
     return parts.join("; ") || bytesToHex(data);
@@ -417,6 +530,7 @@
 
   root.DhcpTools = {
     OPTION_NAMES: OPTION_NAMES,
+    OPTION_INFO: OPTION_INFO,
     MSG_TYPES: MSG_TYPES,
     SAMPLE_OPTIONS_HEX: SAMPLE_OPTIONS_HEX,
     decodeOptions: decodeOptions,

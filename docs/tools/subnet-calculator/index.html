@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPv4 &amp; IPv6 Subnet Calculator (CIDR, Mask, Host Range) — PathProbe</title>
+<meta name="description" content="Free IPv4 and IPv6 subnet calculator: network, broadcast, mask, wildcard, first and last host, usable hosts, /64 count, and subnet splitting. Runs in your browser.">
+<link rel="canonical" href="https://getpathprobe.com/tools/subnet-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="/pp-chrome.css">
+<link rel="stylesheet" href="/pp.css">
+<link rel="stylesheet" href="/tools/tools.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PathProbe">
+<meta property="og:title" content="IPv4 &amp; IPv6 Subnet Calculator (CIDR, Mask, Host Range) — PathProbe">
+<meta property="og:description" content="Free IPv4 and IPv6 subnet calculator: network, broadcast, mask, wildcard, first and last host, usable hosts, /64 count, and subnet splitting. Runs in your browser.">
+<meta property="og:url" content="https://getpathprobe.com/tools/subnet-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="IPv4 &amp; IPv6 Subnet Calculator (CIDR, Mask, Host Range) — PathProbe">
+<meta name="twitter:description" content="Free IPv4 and IPv6 subnet calculator: network, broadcast, mask, wildcard, first and last host, usable hosts, /64 count, and subnet splitting. Runs in your browser.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "IPv4 & IPv6 subnet calculator", "url": "https://getpathprobe.com/tools/subnet-calculator/", "description": "Free IPv4 and IPv6 subnet calculator: network, broadcast, mask, wildcard, first and last host, usable hosts, /64 count, and subnet splitting. Runs in your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "PathProbe", "url": "https://getpathprobe.com/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="bar"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34"><strong>PathProbe</strong></a><nav aria-label="Main"><ul><li class="keep"><a href="/#tap">Inline tap <span class="tagnew">New</span></a></li><li><a href="/#features">Features</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#download">Download</a></li><li><a href="/bundle/">Lab Bundle</a></li><li><a href="/jackedin/">JackedIN</a></li><li><a href="/blog/">Blog</a></li><li><a href="/tools/">Tools</a></li><li><a href="/compare/">Compare</a></li><li><a href="https://www.youtube.com/@BeenThere.BuiltThat">Tutorials</a></li><li><a href="/feedback/?product=pathprobe">Feedback</a></li><li><a href="mailto:service@getpathprobe.com">Support</a></li><li class="keep"><a href="/#pricing" class="cta">Buy Pro</a></li></ul></nav></div></header>
+<main id="main" class="wrap">
+
+<article>
+<p class="muted"><a href="/">PathProbe</a> · <a href="/tools/">Free tools</a></p>
+<h1>IPv4 &amp; IPv6 subnet calculator</h1>
+<p>Type an address with a prefix, like <code>10.0.0.0/22</code>, <code>192.0.2.77 255.255.255.224</code>, or <code>2001:db8:abcd::/48</code>. The calculator detects IPv4 or IPv6, and the math runs in this page. Nothing you type is sent anywhere.</p>
+<p class="tool-note">Examples use documentation ranges only: <code>192.0.2.0/24</code>, <code>198.51.100.0/24</code>, <code>203.0.113.0/24</code> (RFC 5737) and <code>2001:db8::/32</code> (RFC 3849).</p>
+<form class="tool-form" id="subnet-form" action="#" method="get">
+<div class="row">
+<label>Address / prefix
+<input type="text" id="addr" name="addr" value="192.0.2.0/24" spellcheck="false" autocomplete="off" required>
+<span class="hint">CIDR (<code>/22</code>), a dotted mask after a space, or IPv6.</span>
+</label>
+<label>Split into subnets of (optional, IPv4)
+<input type="text" id="split" name="split" placeholder="/26" spellcheck="false" autocomplete="off">
+<span class="hint">Lists up to 256 subnets of the new prefix.</span>
+</label>
+</div>
+<div class="tool-actions">
+<button type="submit" class="btn">Calculate</button>
+<button type="button" class="btn ghost" data-ex="10.0.0.0/22">10.0.0.0/22</button>
+<button type="button" class="btn ghost" data-ex="192.0.2.77 255.255.255.224">192.0.2.77 /27 mask</button>
+<button type="button" class="btn ghost" data-ex="2001:db8:abcd:12::1/64">2001:db8:abcd:12::1/64</button>
+<button type="button" class="btn ghost" data-ex="2001:db8::/48">2001:db8::/48</button>
+</div>
+</form>
+<div id="subnet-out" class="result" aria-live="polite" hidden></div>
+
+<h2>IPv4 prefix quick reference</h2>
+<table>
+<thead><tr><th>Prefix</th><th>Mask</th><th class="num">Addresses</th><th class="num">Usable hosts</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td>/8</td><td>255.0.0.0</td><td class="num">16,777,216</td><td class="num">16,777,214</td><td>Large private block (10.0.0.0/8)</td></tr>
+<tr><td>/16</td><td>255.255.0.0</td><td class="num">65,536</td><td class="num">65,534</td><td>Site or campus summary</td></tr>
+<tr><td>/20</td><td>255.255.240.0</td><td class="num">4,096</td><td class="num">4,094</td><td>Big wireless or guest network</td></tr>
+<tr><td>/22</td><td>255.255.252.0</td><td class="num">1,024</td><td class="num">1,022</td><td>Large user VLAN</td></tr>
+<tr><td>/23</td><td>255.255.254.0</td><td class="num">512</td><td class="num">510</td><td>User VLAN with room to grow</td></tr>
+<tr><td>/24</td><td>255.255.255.0</td><td class="num">256</td><td class="num">254</td><td>Default LAN / VLAN</td></tr>
+<tr><td>/25</td><td>255.255.255.128</td><td class="num">128</td><td class="num">126</td><td>Half a /24</td></tr>
+<tr><td>/26</td><td>255.255.255.192</td><td class="num">64</td><td class="num">62</td><td>Small office, printers, cameras</td></tr>
+<tr><td>/27</td><td>255.255.255.224</td><td class="num">32</td><td class="num">30</td><td>Management VLAN</td></tr>
+<tr><td>/28</td><td>255.255.255.240</td><td class="num">16</td><td class="num">14</td><td>Small server or DMZ segment</td></tr>
+<tr><td>/29</td><td>255.255.255.248</td><td class="num">8</td><td class="num">6</td><td>ISP static block</td></tr>
+<tr><td>/30</td><td>255.255.255.252</td><td class="num">4</td><td class="num">2</td><td>Legacy point-to-point link</td></tr>
+<tr><td>/31</td><td>255.255.255.254</td><td class="num">2</td><td class="num">2</td><td>Point-to-point link (RFC 3021)</td></tr>
+<tr><td>/32</td><td>255.255.255.255</td><td class="num">1</td><td class="num">1</td><td>Single host / loopback</td></tr>
+</tbody>
+</table>
+<h2>IPv6 sizing in one paragraph</h2>
+<p>Every LAN segment gets a <code>/64</code>; SLAAC and most clients expect it. A site usually gets a <code>/48</code> (65,536 /64s) or a <code>/56</code> (256 /64s) from the ISP. Point-to-point links use <code>/127</code> (RFC 6164), loopbacks use <code>/128</code>. Don&#39;t count hosts in IPv6; count /64s.</p>
+<h2>How the math works</h2>
+<p>The prefix length says how many leading bits are the network. Clear the host bits to get the network address; set them all to 1 to get the IPv4 broadcast. Usable hosts are 2<sup>32&minus;prefix</sup> &minus; 2 for IPv4, except /31 (2 usable, no broadcast) and /32 (1). So <code>10.0.0.0/22</code> has 2<sup>10</sup> = 1,024 addresses and 1,022 usable hosts, from 10.0.0.1 to 10.0.3.254.</p>
+
+<div class="cta-box">
+<p>A calculator tells you what a subnet should hand out. <strong>PathProbe</strong> checks what it actually does: simulated DHCP clients (5 on Free, up to 1,000 on Pro) on any VLAN, plus subnet scans, traceroute, and a pcapng for Wireshark. Free never expires; Pro is $9.99 one-time and comes with a 72-hour free trial. Only test networks you own or are allowed to test.</p>
+<p><a class="btn" href="/#download">Download PathProbe Free</a> <a class="btn ghost" href="/#pricing">See Pro</a> <a class="btn ghost" href="/tools/dhcp-scope-calculator/">DHCP scope calculator</a></p>
+</div>
+</article>
+
+</main>
+<footer class="site"><div class="inner"><div class="cols"><div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><strong>PathProbe</strong></a><p>Command-line network testing for Linux, Windows and Raspberry Pi.</p></div><div><h4>Product</h4><ul><li><a href="/#tap">Inline tap</a></li><li><a href="/#features">Features</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#download">Download</a></li><li><a href="/tap-guide.html">Tap guide</a></li><li><a href="/bundle/">Lab Bundle</a></li></ul></div><div><h4>Learn</h4><ul><li><a href="/blog/">Blog</a></li><li><a href="/tools/">Free network tools</a></li><li><a href="/tools/subnet-calculator/">Subnet calculator</a></li><li><a href="/tools/vlan-cheat-sheet/">VLAN cheat sheet</a></li><li><a href="/compare/">Compare</a></li><li><a href="https://www.youtube.com/@BeenThere.BuiltThat" rel="me noopener">YouTube: Been There, Built That</a></li><li><a href="/techradiopass/">Tech Radio Pass (ham exam prep)</a></li><li><a href="/jackedin/">JackedIN</a></li></ul></div><div><h4>Support</h4><ul><li><a href="/feedback/?product=pathprobe">Leave feedback / Report a problem</a></li><li><a href="mailto:service@getpathprobe.com">service@getpathprobe.com</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/terms.html">Terms</a></li></ul></div></div><div class="legal"><span>© 2026 PathProbe. All rights reserved.</span><span>Payments by Paddle.com, Merchant of Record.</span></div></div></footer>
+<script src="/tools/net-tools.js"></script>
+<script>
+(function () {
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+  var form = document.getElementById("subnet-form");
+  var out = document.getElementById("subnet-out");
+  function row(k, v) { return "<tr><th>" + esc(k) + "</th><td><code>" + esc(v) + "</code></td></tr>"; }
+  function fmt(n) { return Number(n).toLocaleString("en-US"); }
+  function run() {
+    out.hidden = false;
+    try {
+      var r = NetTools.calc(document.getElementById("addr").value);
+      var h = "<h2>Result</h2><table>";
+      if (r.family === 4) {
+        h += row("CIDR", r.cidr) + row("Network address", r.network) +
+          row("Broadcast address", r.broadcast || "none (" + (r.prefixLength === 31 ? "/31 point-to-point" : "/32 host") + ")") +
+          row("Subnet mask", r.mask) + row("Wildcard (ACL/OSPF)", r.wildcard) + row("Mask in binary", r.maskBinary) +
+          row("First usable host", r.firstHost) + row("Last usable host", r.lastHost) +
+          row("Total addresses", fmt(r.totalAddresses)) + row("Usable hosts", fmt(r.usableHosts)) + row("Address type", r.type);
+      } else {
+        h += row("CIDR", r.cidr) + row("Address (compressed)", r.input) + row("Address (expanded)", r.expanded) +
+          row("Network prefix", r.network) + row("Network (expanded)", r.networkExpanded) +
+          row("First address", r.firstAddress) + row("Last address", r.lastAddress) +
+          row("Total addresses", r.totalAddressesText + (r.totalAddressesText !== r.totalAddressesPow ? " (" + r.totalAddressesPow + ")" : "")) +
+          row("Number of /64 subnets", r.subnets64) + row("Address type", r.type);
+      }
+      h += "</table>";
+      if (r.note) h += "<p class=muted>" + esc(r.note) + "</p>";
+      var sp = document.getElementById("split").value.trim().replace(/^\//, "");
+      if (sp !== "") {
+        if (r.family !== 4) throw new Error("Subnet splitting is IPv4 only. For IPv6, count /64s above.");
+        var s = NetTools.splitIpv4(r.cidr, Number(sp), 256);
+        h += "<h2>" + fmt(s.count) + " subnet" + (s.count === 1 ? "" : "s") + " of /" + esc(sp) + (s.shown < s.count ? " (first " + s.shown + " shown)" : "") + "</h2><table><thead><tr><th>Subnet</th><th>Usable range</th><th>Broadcast</th><th class=num>Hosts</th></tr></thead><tbody>";
+        s.subnets.forEach(function (x) {
+          h += "<tr><td><code>" + esc(x.cidr) + "</code></td><td><code>" + esc(x.firstHost + " – " + x.lastHost) + "</code></td><td><code>" + esc(x.broadcast || "—") + "</code></td><td class=num>" + fmt(x.usableHosts) + "</td></tr>";
+        });
+        h += "</tbody></table>";
+      }
+      out.innerHTML = h;
+    } catch (err) {
+      out.innerHTML = "<p class=err>" + esc(err.message) + "</p>";
+    }
+  }
+  form.addEventListener("submit", function (e) { e.preventDefault(); run(); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ex]"), function (b) {
+    b.addEventListener("click", function () { document.getElementById("addr").value = b.getAttribute("data-ex"); document.getElementById("split").value = ""; run(); });
+  });
+  run();
+})();
+</script>
+</body>
+</html>
