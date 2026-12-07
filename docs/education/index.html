@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PathProbe for classroom networking labs — schools, colleges and CCNA bootcamps</title>
+<meta name="description" content="Run a hands-on networking lab for about $199 per station in hardware. PathProbe simulates up to 1,000 DHCP clients, taps live traffic for Wireshark, and impairs links for troubleshooting labs. 40% education discount.">
+<link rel="canonical" href="https://getpathprobe.com/education/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark"><link rel="stylesheet" href="/pp-chrome.css"><link rel="stylesheet" href="/pp.css"><link rel="stylesheet" href="/education/education.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="bar"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34"><strong>PathProbe</strong></a><nav aria-label="Main"><ul><li class="keep"><a href="/#tap">Inline tap <span class="tagnew">New</span></a></li><li><a href="/#features">Features</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#download">Download</a></li><li><a href="/bundle/">Lab Bundle</a></li><li><a href="/jackedin/">JackedIN</a></li><li><a href="/blog/">Blog</a></li><li><a href="/tools/">Tools</a></li><li><a href="/compare/">Compare</a></li><li><a href="https://www.youtube.com/@BeenThere.BuiltThat">Tutorials</a></li><li><a href="/feedback/?product=pathprobe">Feedback</a></li><li><a href="mailto:service@getpathprobe.com">Support</a></li><li class="keep"><a href="/#pricing" class="cta">Buy Pro</a></li></ul></nav></div></header>
+<main id="main" class="wrap">
+<p class="muted"><a href="/">PathProbe</a> · Education</p>
+<h1>PathProbe for classroom networking labs</h1>
+<p class="lead">For schools, community colleges and CCNA bootcamps. Give every student a real network to poke at: dozens of simulated end-user devices, live traffic they can open in Wireshark, and a link you can break on purpose. Each station is a Raspberry Pi and a $9.99 license ($5.99 with the education discount).</p>
+<p class="ctas"><a class="btn" href="#need">What you need</a><a class="btn ghost" href="#pricing">Education pricing</a><a class="btn ghost" href="mailto:service@getpathprobe.com?subject=PathProbe%20for%20our%20class&amp;body=School%20email%3A%0ACourse%20name%3A%0ANumber%20of%20stations%3A">Email us about your class</a></p>
+
+<section id="benefits">
+<h2>What it brings to your lab</h2>
+<div class="grid">
+<div class="card"><h3>A busy network, on demand</h3><p><code>pathprobe dhcp run</code> starts many DHCP clients at once, each with its own MAC address, to simulate a room full of laptops and phones. Pro runs up to 1,000 clients, on a plain port or on VLAN-tagged traffic (single tag, or QinQ with Pro). Students watch a small router pool run dry, or a port-security limit kick in, instead of reading about it.</p></div>
+<div class="card"><h3>Wireshark on the live cable (Pro)</h3><p>The inline tap sits between a student device and the lab switch as a transparent bridge. Students capture the traffic that really crosses that link, save a pcapng, or stream it straight into Wireshark. No SPAN port and no managed switch needed.</p></div>
+<div class="card"><h3>Break the link on purpose (Pro)</h3><p><code>tap impair</code> adds delay, jitter, loss, a rate cap, duplication or reordering to the same link. Instructors set a fault, students find it with <code>ping</code>, <code>traceroute</code> and a capture. Impairment reverts by itself when the timer ends.</p></div>
+<div class="card"><h3>Cheap and replaceable</h3><p>Hardware is about $199 per station and the software is a one-time license, not a subscription. The Free tier never expires and covers the core commands with up to 5 DHCP clients, so students can practice at home.</p></div>
+</div>
+<p class="small">The inline tap runs on Linux, including Raspberry Pi. It is not in the Windows build. DHCP simulation works on Linux and Windows. Only use PathProbe on networks you own or are authorized to test: put the lab on its own switch or VLAN, not the campus network.</p>
+</section>
+
+<section id="labs">
+<h2>Sample lab exercises</h2>
+<p>Each one fits in a 45 to 60 minute session and maps to CCNA topics. Commands are examples; swap in your own interface names and values.</p>
+
+<h3>Lab 1: Exhaust the DHCP pool</h3>
+<p><strong>Topics:</strong> DHCP, address pools, lease time. <strong>Setup:</strong> a lab router or switch with a small pool (for example 30 addresses).</p>
+<ol>
+<li>Students run 40 simulated clients against the pool.</li>
+<li>They count how many clients bound and how many did not, and find the log line on the router that explains why.</li>
+<li>They shorten the lease time or widen the pool, then run it again.</li>
+</ol>
+<pre><code>sudo pathprobe dhcp run --iface eth0 --count 40 --duration 3m --authorized
+sudo pathprobe dhcp status</code></pre>
+<p class="small">Give each run at least <code>count × 4 s + 10 s</code>. Running 40 clients needs Pro; the Free tier stops at 5, which still works with a pool of 3 addresses.</p>
+
+<h3>Lab 2: Port security and MAC limits</h3>
+<p><strong>Topics:</strong> switchport security, violation modes. <strong>Setup:</strong> a Cisco-style switch port limited to 2 MAC addresses.</p>
+<ol>
+<li>Students set the maximum to 2 and run 5 clients through that port, each with its own MAC.</li>
+<li>They count how many got a lease, then check the port state and the violation counters.</li>
+<li>They repeat with shutdown, restrict and protect, and reset an err-disabled port.</li>
+</ol>
+<pre><code>sudo pathprobe dhcp run --iface eth0 --count 5 --duration 30s --authorized</code></pre>
+
+<h3>Lab 3: DHCP across VLANs and a relay</h3>
+<p><strong>Topics:</strong> 802.1Q trunks, router-on-a-stick, DHCP relay (<code>ip helper-address</code>). <strong>Setup:</strong> a trunk to a router with one scope per VLAN.</p>
+<ol>
+<li>Students tag the simulated clients with VLAN 20 and confirm they receive addresses from the VLAN 20 scope.</li>
+<li>The instructor removes the helper address on the router. Students find why clients stop binding.</li>
+<li>They repeat on a second VLAN.</li>
+</ol>
+<pre><code>sudo pathprobe dhcp run --iface eth0 --count 10 --vlan single --vlan-seed 20 --duration 1m --authorized</code></pre>
+
+<h3>Lab 4: Read a DHCP exchange in Wireshark</h3>
+<p><strong>Topics:</strong> DORA, ARP, ICMP, packet analysis. <strong>Setup:</strong> the inline tap between a student laptop and the lab switch (Pro).</p>
+<ol>
+<li>Students build the tap bridge, then reconnect the laptop so it asks for a new lease.</li>
+<li>They capture the traffic and find Discover, Offer, Request and Acknowledge, then pick out the offered router, lease time and DNS options.</li>
+<li>They ping the gateway and match each ARP and ICMP packet to what they typed.</li>
+</ol>
+<pre><code>sudo pathprobe tap bridge --upstream eth1 --downstream eth2 --mgmt eth0
+sudo pathprobe tap capture --file lab4.pcapng --duration 60s
+sudo pathprobe tap capture --stdout --duration 60s 2&gt;tap.log | wireshark -k -i -</code></pre>
+<p class="small">Capture uses <code>dumpcap</code> (the <code>wireshark-common</code> package), installed once per Pi. On a headless Pi, SSH in from a computer that has Wireshark and pipe the stream there.</p>
+
+<h3>Lab 5: Find the bad link</h3>
+<p><strong>Topics:</strong> latency, jitter, packet loss, troubleshooting method. <strong>Setup:</strong> the inline tap on the link between a student PC and its gateway (Pro).</p>
+<ol>
+<li>The instructor secretly applies a fault, for example a slow, lossy link or the built-in <code>flaky-link</code> profile.</li>
+<li>Students measure with <code>ping</code> and <code>traceroute</code>, then capture and look for retransmissions and duplicates.</li>
+<li>They report what they think was applied. The instructor reveals it with <code>tap impair --status</code>.</li>
+</ol>
+<pre><code>sudo pathprobe tap impair --delay 150ms --jitter 40ms --loss 3% --dir both --for 5m
+sudo pathprobe tap impair --profile flaky-link --for 5m
+pathprobe tap impair --status</code></pre>
+</section>
+
+<section id="need">
+<h2>What you need per station</h2>
+<p><strong>You buy the hardware from your own vendor. PathProbe only sells the software license.</strong> This is the setup we have tested: a Raspberry Pi 4 with 4 GB of memory running <strong>Raspberry Pi OS 64-bit</strong>, and two Amazon Basics USB 3.0 gigabit Ethernet adapters. Ubuntu on the Pi is untested.</p>
+<table>
+<thead><tr><th>Item</th><th>What to get</th><th>About</th></tr></thead>
+<tbody>
+<tr><td>Computer</td><td>Raspberry Pi 4 Model B, 4 GB, board only</td><td>$100.00</td></tr>
+<tr><td>Power supply</td><td>Official Raspberry Pi 15 W USB-C supply (5.1 V, 3 A). Phone chargers cause brownouts with two USB adapters.</td><td>$8.74</td></tr>
+<tr><td>Storage</td><td>64 GB microSD card, A2 rated</td><td>$30.95</td></tr>
+<tr><td>Case</td><td>Pi 4 case with a fan and heatsinks</td><td>$9.99</td></tr>
+<tr><td>Display cable</td><td>Micro-HDMI to HDMI, 1 m (only for first setup, if not headless)</td><td>$6.95</td></tr>
+<tr><td>Network adapters</td><td>Two Amazon Basics USB 3.0 to 10/100/1000 Ethernet adapters, the same model</td><td>$29.38</td></tr>
+<tr><td>Cables</td><td>Cat6 patch cables, 3 per station (a 5-pack covers it)</td><td>$12.99</td></tr>
+<tr class="total-row"><th scope="row" colspan="2">Hardware per station</th><th>about $199</th></tr>
+</tbody>
+</table>
+<p class="small">Prices are approximate, from early December 2026, before tax and shipping. They change often, so check your vendor. Most labs already have a monitor, keyboard and mouse. You can also run the Pi headless over SSH.</p>
+<ul>
+<li><strong>Plug both adapters straight into the Pi's blue USB 3 ports.</strong> Do not use a USB hub. A hub drops them to USB 2 speed.</li>
+<li>The Pi's built-in Ethernet port stays on the lab or instructor network for management. It is never part of the tap.</li>
+<li>Also in the lab: a small switch or router for the students to work on, and a student device to put on the other side of the tap (laptop, PC, access point, camera).</li>
+<li>Expect a few hundred Mbps through the tap on a Pi, not full gigabit. That is plenty for capture and troubleshooting labs. The tap has no fail-open bypass: if the Pi loses power, the link through it goes down.</li>
+</ul>
+
+<h3>How a station is wired</h3>
+<figure class="wiring">
+<svg viewBox="0 0 900 380" role="img" aria-labelledby="wd-t wd-d" xmlns="http://www.w3.org/2000/svg">
+<title id="wd-t">Classroom station wiring diagram</title>
+<desc id="wd-d">A lab switch or router connects by Cat6 to eth1, a USB 3 gigabit adapter on the Raspberry Pi. The Pi bridges eth1 to eth2, a second USB 3 adapter, which connects by Cat6 to the student device. The Pi's built-in Ethernet port is the management port and connects to the instructor network. It is not bridged.</desc>
+<rect x="0" y="0" width="900" height="380" rx="12" fill="#06111b"/>
+<rect x="20" y="130" width="170" height="90" rx="10" fill="#0a1a28" stroke="#4cc3ff" stroke-width="2"/>
+<text x="105" y="170" text-anchor="middle" fill="#dbeefa" font-size="17" font-family="system-ui,sans-serif">Lab switch</text>
+<text x="105" y="193" text-anchor="middle" fill="#8fa9bf" font-size="14" font-family="system-ui,sans-serif">or router</text>
+<rect x="710" y="130" width="170" height="90" rx="10" fill="#0a1a28" stroke="#4cc3ff" stroke-width="2"/>
+<text x="795" y="170" text-anchor="middle" fill="#dbeefa" font-size="17" font-family="system-ui,sans-serif">Student device</text>
+<text x="795" y="193" text-anchor="middle" fill="#8fa9bf" font-size="14" font-family="system-ui,sans-serif">laptop, PC or AP</text>
+<rect x="280" y="90" width="340" height="170" rx="12" fill="#0a1a28" stroke="#3ee08f" stroke-width="2"/>
+<text x="450" y="122" text-anchor="middle" fill="#3ee08f" font-size="17" font-weight="700" font-family="system-ui,sans-serif">Raspberry Pi 4 running PathProbe</text>
+<text x="450" y="182" text-anchor="middle" fill="#dbeefa" font-size="15" font-family="system-ui,sans-serif">transparent bridge</text>
+<text x="450" y="204" text-anchor="middle" fill="#8fa9bf" font-size="13" font-family="system-ui,sans-serif">tap: capture and impair</text>
+<rect x="225" y="150" width="90" height="50" rx="8" fill="#123247" stroke="#4cc3ff" stroke-width="2"/>
+<text x="270" y="172" text-anchor="middle" fill="#dbeefa" font-size="15" font-weight="700" font-family="system-ui,sans-serif">eth1</text>
+<text x="270" y="190" text-anchor="middle" fill="#8fa9bf" font-size="11" font-family="system-ui,sans-serif">USB 3 adapter</text>
+<rect x="585" y="150" width="90" height="50" rx="8" fill="#123247" stroke="#4cc3ff" stroke-width="2"/>
+<text x="630" y="172" text-anchor="middle" fill="#dbeefa" font-size="15" font-weight="700" font-family="system-ui,sans-serif">eth2</text>
+<text x="630" y="190" text-anchor="middle" fill="#8fa9bf" font-size="11" font-family="system-ui,sans-serif">USB 3 adapter</text>
+<line x1="190" y1="175" x2="225" y2="175" stroke="#dbeefa" stroke-width="3"/>
+<line x1="675" y1="175" x2="710" y2="175" stroke="#dbeefa" stroke-width="3"/>
+<text x="207" y="160" text-anchor="middle" fill="#8fa9bf" font-size="11" font-family="system-ui,sans-serif">Cat6</text>
+<text x="692" y="160" text-anchor="middle" fill="#8fa9bf" font-size="11" font-family="system-ui,sans-serif">Cat6</text>
+<text x="105" y="250" text-anchor="middle" fill="#8fa9bf" font-size="13" font-family="system-ui,sans-serif">upstream</text>
+<text x="795" y="250" text-anchor="middle" fill="#8fa9bf" font-size="13" font-family="system-ui,sans-serif">downstream</text>
+<rect x="375" y="290" width="150" height="50" rx="8" fill="#0a1a28" stroke="#ffcc66" stroke-width="2"/>
+<text x="450" y="312" text-anchor="middle" fill="#ffcc66" font-size="15" font-weight="700" font-family="system-ui,sans-serif">Management port</text>
+<text x="450" y="330" text-anchor="middle" fill="#8fa9bf" font-size="11" font-family="system-ui,sans-serif">built-in Ethernet (eth0)</text>
+<line x1="450" y1="260" x2="450" y2="290" stroke="#ffcc66" stroke-width="2.5" stroke-dasharray="6 4"/>
+<line x1="525" y1="315" x2="640" y2="315" stroke="#ffcc66" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="650" y="319" fill="#8fa9bf" font-size="13" font-family="system-ui,sans-serif">to instructor / lab network (SSH)</text>
+</svg>
+<figcaption>eth1 faces the lab switch or router (upstream). eth2 faces the student device (downstream). The management port is never bridged. See the <a href="/tap-guide.html">inline tap guide</a> for every command.</figcaption>
+</figure>
+<p>Full parts notes and tested adapters: <a href="/tap-kit.html">tap hardware kit</a>.</p>
+</section>
+
+<section id="pricing">
+<h2>Pricing for schools</h2>
+<table>
+<thead><tr><th>License</th><th>Price</th><th>Includes</th></tr></thead>
+<tbody>
+<tr><td>PathProbe Free</td><td>$0, never expires</td><td>Core commands, packet capture, up to 5 DHCP clients. No inline tap.</td></tr>
+<tr><td>PathProbe Pro</td><td>$9.99 one-time</td><td>Inline tap with capture and impair, up to 1,000 DHCP clients, QinQ, saved profiles. Updates for all 1.x releases.</td></tr>
+<tr><td>Education Pro</td><td>40% off, about $5.99</td><td>Students, class labs and registered CTF teams get 40% off Pro. Same features.</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Each license activates on one computer</strong>, so a lab needs one Pro license per station. Ten stations at the education price is about $60 in software.</li>
+<li><strong>Try it first:</strong> a computer with no license gets a 72-hour Pro trial, with no email and no card.</li>
+<li><strong>How to get classroom licenses:</strong> email <a href="mailto:service@getpathprobe.com?subject=PathProbe%20for%20our%20class&amp;body=School%20email%3A%0ACourse%20name%3A%0ANumber%20of%20stations%3A">service@getpathprobe.com</a> from your school address with your course name and the number of stations. We usually reply within one business day with a code for the class.</li>
+</ul>
+<p class="ctas"><a class="btn" href="mailto:service@getpathprobe.com?subject=PathProbe%20for%20our%20class&amp;body=School%20email%3A%0ACourse%20name%3A%0ANumber%20of%20stations%3A">Email us about your class</a><a class="btn ghost" href="/#pricing">See standard pricing</a></p>
+<p class="small">Payments are handled by Paddle.com, Merchant of Record. See the <a href="/terms.html">terms</a> and <a href="/refund.html">refund policy</a>: all sales are final, so try the Free tier or the 72-hour trial first.</p>
+</section>
+</main>
+<footer class="site"><div class="inner"><div class="cols"><div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><strong>PathProbe</strong></a><p>Command-line network testing for Linux, Windows and Raspberry Pi.</p></div><div><h4>Product</h4><ul><li><a href="/#tap">Inline tap</a></li><li><a href="/#features">Features</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#download">Download</a></li><li><a href="/tap-guide.html">Tap guide</a></li><li><a href="/tap-kit.html">Tap hardware kit</a></li><li><a href="/education/">Education and classroom labs</a></li><li><a href="/bundle/">Lab Bundle</a></li></ul></div><div><h4>Learn</h4><ul><li><a href="/blog/">Blog</a></li><li><a href="/tools/">Free network tools</a></li><li><a href="/tools/subnet-calculator/">Subnet calculator</a></li><li><a href="/tools/vlan-cheat-sheet/">VLAN cheat sheet</a></li><li><a href="/compare/">Compare</a></li><li><a href="https://www.youtube.com/@BeenThere.BuiltThat" rel="me noopener">YouTube: Been There, Built That</a></li><li><a href="https://hackaday.io/pathprobe.dev" rel="me noopener">Hackaday</a></li><li><a href="/techradiopass/">Tech Radio Pass (ham exam prep)</a></li><li><a href="/jackedin/">JackedIN</a></li></ul></div><div><h4>Support</h4><ul><li><a href="/feedback/?product=pathprobe">Leave feedback / Report a problem</a></li><li><a href="mailto:service@getpathprobe.com">service@getpathprobe.com</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/terms.html">Terms</a></li></ul></div></div><div class="legal"><span>&copy; 2026 PathProbe. All rights reserved.</span><span>Payments by Paddle.com, Merchant of Record.</span></div></div></footer>
+</body>
+</html>

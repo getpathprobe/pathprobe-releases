@@ -1,0 +1,10 @@
+/* Education page extras. pp.css and pp-chrome.css are unchanged. */
+.lead{font-size:1.12rem;color:var(--ink)}
+.ctas{margin:18px 0 8px}
+.small{color:var(--mute);font-size:.92rem}
+.wiring{margin:18px 0}
+.wiring svg{width:100%;height:auto;display:block;border:1px solid var(--p3);border-radius:12px}
+.wiring figcaption{color:var(--mute);font-size:.92rem;margin-top:8px;max-width:75ch}
+.total-row th,.total-row td{background:#041a24;color:#f0f8ff;font-weight:700}
+#labs h3{color:var(--p);margin-top:1.8em}
+#labs ol{margin:.4em 0 .8em}
