@@ -8,3 +8,5 @@
 .total-row th,.total-row td{background:#041a24;color:#f0f8ff;font-weight:700}
 #labs h3{color:var(--p);margin-top:1.8em}
 #labs ol{margin:.4em 0 .8em}
+.wd-v{display:none}
+@media (max-width:640px){.wd-h{display:none}.wd-v{display:block;max-width:420px;margin:0 auto}}

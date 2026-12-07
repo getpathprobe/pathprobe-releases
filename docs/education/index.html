@@ -111,7 +111,7 @@ pathprobe tap impair --status</code></pre>
 
 <h3>How a station is wired</h3>
 <figure class="wiring">
-<svg viewBox="0 0 900 380" role="img" aria-labelledby="wd-t wd-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="wd-h" viewBox="0 0 900 380" role="img" aria-labelledby="wd-t wd-d" xmlns="http://www.w3.org/2000/svg">
 <title id="wd-t">Classroom station wiring diagram</title>
 <desc id="wd-d">A lab switch or router connects by Cat6 to eth1, a USB 3 gigabit adapter on the Raspberry Pi. The Pi bridges eth1 to eth2, a second USB 3 adapter, which connects by Cat6 to the student device. The Pi's built-in Ethernet port is the management port and connects to the instructor network. It is not bridged.</desc>
 <rect x="0" y="0" width="900" height="380" rx="12" fill="#06111b"/>
@@ -143,6 +143,39 @@ pathprobe tap impair --status</code></pre>
 <line x1="450" y1="260" x2="450" y2="290" stroke="#ffcc66" stroke-width="2.5" stroke-dasharray="6 4"/>
 <line x1="525" y1="315" x2="640" y2="315" stroke="#ffcc66" stroke-width="2.5" stroke-dasharray="6 4"/>
 <text x="650" y="319" fill="#8fa9bf" font-size="13" font-family="system-ui,sans-serif">to instructor / lab network (SSH)</text>
+</svg>
+<svg class="wd-v" viewBox="0 0 400 550" role="img" aria-labelledby="wv-t wv-d" xmlns="http://www.w3.org/2000/svg">
+<title id="wv-t">Classroom station wiring diagram</title>
+<desc id="wv-d">A lab switch or router connects by Cat6 to eth1, a USB 3 gigabit adapter on the Raspberry Pi. The Pi bridges eth1 to eth2, a second USB 3 adapter, which connects by Cat6 to the student device. The Pi's built-in Ethernet port is the management port and connects to the instructor network. It is not bridged.</desc>
+<rect width="400" height="550" rx="12" fill="#06111b"/>
+<rect x="55" y="10" width="160" height="60" rx="10" fill="#0a1a28" stroke="#4cc3ff" stroke-width="2"/>
+<text x="135" y="36" text-anchor="middle" fill="#dbeefa" font-size="16" font-family="system-ui,sans-serif">Lab switch</text>
+<text x="135" y="56" text-anchor="middle" fill="#8fa9bf" font-size="13" font-family="system-ui,sans-serif">or router</text>
+<line x1="135" y1="70" x2="135" y2="100" stroke="#dbeefa" stroke-width="3"/>
+<text x="150" y="90" fill="#8fa9bf" font-size="12" font-family="system-ui,sans-serif">Cat6, upstream</text>
+<rect x="20" y="122" width="230" height="276" rx="12" fill="#0a1a28" stroke="#3ee08f" stroke-width="2"/>
+<text x="135" y="192" text-anchor="middle" fill="#3ee08f" font-size="15" font-weight="700" font-family="system-ui,sans-serif">Raspberry Pi 4</text>
+<text x="135" y="212" text-anchor="middle" fill="#3ee08f" font-size="15" font-weight="700" font-family="system-ui,sans-serif">running PathProbe</text>
+<text x="135" y="270" text-anchor="middle" fill="#dbeefa" font-size="14" font-family="system-ui,sans-serif">transparent bridge</text>
+<text x="135" y="290" text-anchor="middle" fill="#8fa9bf" font-size="12" font-family="system-ui,sans-serif">tap: capture and impair</text>
+<rect x="75" y="100" width="120" height="44" rx="8" fill="#123247" stroke="#4cc3ff" stroke-width="2"/>
+<text x="135" y="120" text-anchor="middle" fill="#dbeefa" font-size="15" font-weight="700" font-family="system-ui,sans-serif">eth1</text>
+<text x="135" y="136" text-anchor="middle" fill="#8fa9bf" font-size="11" font-family="system-ui,sans-serif">USB 3 adapter</text>
+<rect x="75" y="376" width="120" height="44" rx="8" fill="#123247" stroke="#4cc3ff" stroke-width="2"/>
+<text x="135" y="396" text-anchor="middle" fill="#dbeefa" font-size="15" font-weight="700" font-family="system-ui,sans-serif">eth2</text>
+<text x="135" y="412" text-anchor="middle" fill="#8fa9bf" font-size="11" font-family="system-ui,sans-serif">USB 3 adapter</text>
+<line x1="135" y1="420" x2="135" y2="470" stroke="#dbeefa" stroke-width="3"/>
+<text x="150" y="450" fill="#8fa9bf" font-size="12" font-family="system-ui,sans-serif">Cat6, downstream</text>
+<rect x="55" y="470" width="160" height="60" rx="10" fill="#0a1a28" stroke="#4cc3ff" stroke-width="2"/>
+<text x="135" y="496" text-anchor="middle" fill="#dbeefa" font-size="16" font-family="system-ui,sans-serif">Student device</text>
+<text x="135" y="516" text-anchor="middle" fill="#8fa9bf" font-size="13" font-family="system-ui,sans-serif">laptop, PC or AP</text>
+<rect x="272" y="215" width="118" height="64" rx="8" fill="#0a1a28" stroke="#ffcc66" stroke-width="2"/>
+<text x="331" y="239" text-anchor="middle" fill="#ffcc66" font-size="14" font-weight="700" font-family="system-ui,sans-serif">Management</text>
+<text x="331" y="257" text-anchor="middle" fill="#ffcc66" font-size="14" font-weight="700" font-family="system-ui,sans-serif">port</text>
+<text x="331" y="272" text-anchor="middle" fill="#8fa9bf" font-size="11" font-family="system-ui,sans-serif">built-in Ethernet</text>
+<line x1="250" y1="247" x2="272" y2="247" stroke="#ffcc66" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="331" y="305" text-anchor="middle" fill="#8fa9bf" font-size="12" font-family="system-ui,sans-serif">to instructor</text>
+<text x="331" y="321" text-anchor="middle" fill="#8fa9bf" font-size="12" font-family="system-ui,sans-serif">or lab network</text>
 </svg>
 <figcaption>eth1 faces the lab switch or router (upstream). eth2 faces the student device (downstream). The management port is never bridged. See the <a href="/tap-guide.html">inline tap guide</a> for every command.</figcaption>
 </figure>
