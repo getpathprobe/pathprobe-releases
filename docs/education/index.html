@@ -55,7 +55,7 @@ sudo pathprobe dhcp status</code></pre>
 <h3>Lab 3: DHCP across VLANs and a relay</h3>
 <p><strong>Topics:</strong> 802.1Q trunks, router-on-a-stick, DHCP relay (<code>ip helper-address</code>). <strong>Setup:</strong> a trunk to a router with one scope per VLAN.</p>
 <ol>
-<li>Students tag the simulated clients with VLAN 20 and confirm they receive addresses from the VLAN 20 scope.</li>
+<li>Students tag the simulated clients with VLAN 20 and confirm they receive addresses from the VLAN 20 scope. <code>--vlan-seed 20 --count 10</code> puts the clients on VLANs 20 through 29, one each. Use <code>--count 1</code> for VLAN 20 only.</li>
 <li>The instructor removes the helper address on the router. Students find why clients stop binding.</li>
 <li>They repeat on a second VLAN.</li>
 </ol>
@@ -64,14 +64,17 @@ sudo pathprobe dhcp status</code></pre>
 <h3>Lab 4: Read a DHCP exchange in Wireshark</h3>
 <p><strong>Topics:</strong> DORA, ARP, ICMP, packet analysis. <strong>Setup:</strong> the inline tap between a student laptop and the lab switch (Pro).</p>
 <ol>
-<li>Students build the tap bridge, then reconnect the laptop so it asks for a new lease.</li>
+<li>Students build the tap bridge, then release the laptop's lease first (Windows: <code>ipconfig /release</code>, then <code>ipconfig /renew</code> after the capture starts) so Discover, Offer, Request and Acknowledge all appear. Just reconnecting the laptop reuses the old lease, so only Request and Acknowledge show up.</li>
 <li>They capture the traffic and find Discover, Offer, Request and Acknowledge, then pick out the offered router, lease time and DNS options.</li>
 <li>They ping the gateway and match each ARP and ICMP packet to what they typed.</li>
 </ol>
-<pre><code>sudo pathprobe tap bridge --upstream eth1 --downstream eth2 --mgmt eth0
-sudo pathprobe tap capture --file lab4.pcapng --duration 60s
-sudo pathprobe tap capture --stdout --duration 60s 2&gt;tap.log | wireshark -k -i -</code></pre>
-<p class="small">Capture uses <code>dumpcap</code> (the <code>wireshark-common</code> package), installed once per Pi. On a headless Pi, SSH in from a computer that has Wireshark and pipe the stream there.</p>
+<pre><code>sudo pathprobe tap bridge --upstream eth1 --downstream eth2 --mgmt eth0 --allow-default-route
+sudo pathprobe tap capture --file lab4.pcapng --duration 60s</code></pre>
+<p class="small">Raspberry Pi OS gives the upstream port its own address and default route, so <code>tap bridge</code> asks for <code>--allow-default-route</code> to confirm.</p>
+<p>To stream the capture live into Wireshark, run this on the computer that has Wireshark (not on the Pi):</p>
+<pre><code>ssh pi@&lt;pi-address&gt; "sudo pathprobe tap capture --stdout --duration 60s 2&gt;/dev/null" | wireshark -k -i -</code></pre>
+<p class="small">Install once per Pi: <code>sudo apt install --no-install-recommends tshark</code></p>
+<p class="small">The live stream needs <code>sudo</code> on the Pi to run without a password prompt. On Windows, run it from <code>cmd.exe</code>, not Windows PowerShell 5.1.</p>
 
 <h3>Lab 5: Find the bad link</h3>
 <p><strong>Topics:</strong> latency, jitter, packet loss, troubleshooting method. <strong>Setup:</strong> the inline tap on the link between a student PC and its gateway (Pro).</p>
@@ -83,6 +86,7 @@ sudo pathprobe tap capture --stdout --duration 60s 2&gt;tap.log | wireshark -k -
 <pre><code>sudo pathprobe tap impair --delay 150ms --jitter 40ms --loss 3% --dir both --for 5m
 sudo pathprobe tap impair --profile flaky-link --for 5m
 pathprobe tap impair --status</code></pre>
+<p class="small"><code>--for 5m</code> holds the terminal until the fault clears, so run the impair command in a second terminal or end the line with <code>&amp;</code>.</p>
 </section>
 
 <section id="need">
@@ -177,7 +181,7 @@ pathprobe tap impair --status</code></pre>
 <text x="331" y="305" text-anchor="middle" fill="#8fa9bf" font-size="12" font-family="system-ui,sans-serif">to instructor</text>
 <text x="331" y="321" text-anchor="middle" fill="#8fa9bf" font-size="12" font-family="system-ui,sans-serif">or lab network</text>
 </svg>
-<figcaption>eth1 faces the lab switch or router (upstream). eth2 faces the student device (downstream). The management port is never bridged. See the <a href="/tap-guide.html">inline tap guide</a> for every command.</figcaption>
+<figcaption>eth1 faces the lab switch or router (upstream). eth2 faces the student device (downstream). eth1 and eth2 can swap after moving the adapters or a reboot, so check with <code>pathprobe interfaces</code> before bridging: the adapter linked to the switch is upstream. The management port is never bridged. See the <a href="/tap-guide.html">inline tap guide</a> for every command.</figcaption>
 </figure>
 <p>Full parts notes and tested adapters: <a href="/tap-kit.html">tap hardware kit</a>.</p>
 </section>
@@ -201,7 +205,7 @@ pathprobe tap impair --status</code></pre>
 <p class="small">Payments are handled by Paddle.com, Merchant of Record. See the <a href="/terms.html">terms</a> and <a href="/refund.html">refund policy</a>: all sales are final, so try the Free tier or the 72-hour trial first.</p>
 </section>
 </main>
-<footer class="site"><div class="inner"><div class="cols"><div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><strong>PathProbe</strong></a><p>Command-line network testing for Linux, Windows and Raspberry Pi.</p></div><div><h4>Product</h4><ul><li><a href="/#tap">Inline tap</a></li><li><a href="/#features">Features</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#download">Download</a></li><li><a href="/tap-guide.html">Tap guide</a></li><li><a href="/tap-kit.html">Tap hardware kit</a></li><li><a href="/education/">Education and classroom labs</a></li><li><a href="/bundle/">Lab Bundle</a></li></ul></div><div><h4>Learn</h4><ul><li><a href="/blog/">Blog</a></li><li><a href="/tools/">Free network tools</a></li><li><a href="/tools/subnet-calculator/">Subnet calculator</a></li><li><a href="/tools/vlan-cheat-sheet/">VLAN cheat sheet</a></li><li><a href="/compare/">Compare</a></li><li><a href="https://www.youtube.com/@BeenThere.BuiltThat" rel="me noopener">YouTube: Been There, Built That</a></li><li><a href="https://hackaday.io/pathprobe.dev" rel="me noopener">Hackaday</a></li><li><a href="/techradiopass/">Tech Radio Pass (ham exam prep)</a></li><li><a href="/jackedin/">JackedIN</a></li></ul></div><div><h4>Support</h4><ul><li><a href="/feedback/?product=pathprobe">Leave feedback / Report a problem</a></li><li><a href="mailto:service@getpathprobe.com">service@getpathprobe.com</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/terms.html">Terms</a></li></ul></div></div><div class="legal"><span>&copy; 2026 PathProbe. All rights reserved.</span><span>Payments by Paddle.com, Merchant of Record.</span></div></div></footer>
+<footer class="site"><div class="inner"><div class="cols"><div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><strong>PathProbe</strong></a><p>Command-line network testing for Linux, Windows and Raspberry Pi.</p></div><div><h4>Product</h4><ul><li><a href="/#tap">Inline tap</a></li><li><a href="/#features">Features</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#download">Download</a></li><li><a href="/tap-guide.html">Tap guide</a></li><li><a href="/tap-kit.html">Tap hardware kit</a></li><li><a href="/education/">Education and classroom labs</a></li><li><a href="/bundle/">Lab Bundle</a></li></ul></div><div><h4>Learn</h4><ul><li><a href="/blog/">Blog</a></li><li><a href="/tools/">Free network tools</a></li><li><a href="/tools/subnet-calculator/">Subnet calculator</a></li><li><a href="/tools/vlan-cheat-sheet/">VLAN cheat sheet</a></li><li><a href="/compare/">Compare</a></li><li><a href="https://www.youtube.com/@BeenThere.BuiltThat" rel="me noopener">YouTube: Been There, Built That</a></li><li><a href="https://hackaday.io/pathprobe.dev" rel="me noopener">Hackaday</a></li><li><a href="/techradiopass/">Tech Radio Pass (ham exam prep)</a></li><li><a href="/jackedin/">JackedIN</a></li></ul></div><div><h4>Support</h4><ul><li><a href="/feedback/?product=pathprobe">Leave feedback / Report a problem</a></li><li><a href="mailto:service@getpathprobe.com">service@getpathprobe.com</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/terms.html">Terms</a></li></ul></div></div><div class="badges" style="margin:18px 0 0"><a class="fazier-badge" href="https://fazier.com/" target="_blank" rel="noopener"><img src="/assets/fazier-badge.svg" alt="Featured on Fazier" width="150" height="35" loading="lazy" style="display:block;max-width:150px;width:150px;height:auto"></a></div><div class="legal"><span>&copy; 2026 PathProbe. All rights reserved.</span><span>Payments by Paddle.com, Merchant of Record.</span></div></div></footer>
 <script src="/pp-track.js" data-product="pathprobe" data-sub="1" defer></script>
 </body>
 </html>
