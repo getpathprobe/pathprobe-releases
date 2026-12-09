@@ -6,6 +6,8 @@ This repository contains **release binaries and documentation only**. Source cod
 
 Website: https://getpathprobe.com · Support: service@getpathprobe.com
 
+Follow: [X @BTBTchannel](https://x.com/BTBTchannel) · [YouTube: Been There, Built That](https://www.youtube.com/@BeenThere.BuiltThat)
+
 ## Download
 
 Get the latest version from the [Releases page](https://github.com/getpathprobe/pathprobe-releases/releases/latest).
