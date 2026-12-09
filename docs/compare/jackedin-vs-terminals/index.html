@@ -20,6 +20,123 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="JackedIN vs PuTTY, SuperPuTTY, SecureCRT, and MobaXterm">
 <meta name="twitter:description" content="An honest comparison of JackedIN with PuTTY, plink, SuperPuTTY, SecureCRT, and MobaXterm: where each one wins, and how to try JackedIN for 3 days with no card.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://getpathprobe.com/compare/jackedin-vs-terminals/#securecrt-vs-putty-vs-jackedin",
+      "url": "https://getpathprobe.com/compare/jackedin-vs-terminals/",
+      "name": "SecureCRT vs PuTTY vs JackedIN",
+      "description": "A factual comparison of JackedIN, SecureCRT and PuTTY as SSH, Telnet and serial terminals, with each competitor fact linked to its official site.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "PathProbe",
+        "url": "https://getpathprobe.com/"
+      },
+      "about": [
+        {
+          "@id": "https://getpathprobe.com/jackedin/#software"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "SecureCRT",
+          "url": "https://www.vandyke.com/products/securecrt/"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PuTTY",
+          "url": "https://www.chiark.greenend.org.uk/~sgtatham/putty/"
+        }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "PathProbe",
+        "url": "https://getpathprobe.com/"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://getpathprobe.com/jackedin/#software",
+      "name": "JackedIN",
+      "url": "https://getpathprobe.com/jackedin/",
+      "description": "SSH, Telnet and serial terminal for Windows, Linux and Raspberry Pi, with a desktop window, a command line, a local API and a stdio MCP server.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10/11, Linux, Raspberry Pi OS (64-bit)",
+      "softwareVersion": "1.4.1",
+      "offers": {
+        "@type": "Offer",
+        "price": "19.00",
+        "priceCurrency": "USD",
+        "description": "One-time license after a free 72-hour trial. One license, one computer.",
+        "url": "https://getpathprobe.com/jackedin/#pricing"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PathProbe",
+          "item": "https://getpathprobe.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compare",
+          "item": "https://getpathprobe.com/compare/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "JackedIN vs PuTTY, SuperPuTTY, SecureCRT, and MobaXterm",
+          "item": "https://getpathprobe.com/compare/jackedin-vs-terminals/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is JackedIN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JackedIN is an SSH, Telnet and serial terminal for Windows 10/11, Linux and Raspberry Pi OS (64-bit). The same program is a desktop window, a command line, a token-protected localhost API (off by default) and a stdio MCP server. It has a free 72-hour trial, then a $19 one-time license."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is PuTTY free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The PuTTY website describes PuTTY as a free implementation of SSH and Telnet for Windows and Unix platforms, and the PuTTY licence is the MIT licence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does SecureCRT cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VanDyke's pricing page lists one SecureCRT desktop license at $119.00, and a 30-day fully functional evaluation is available."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which of the three runs on macOS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SecureCRT is available for Windows, macOS and Linux. PuTTY release builds run on Windows and Unix. JackedIN has no macOS build yet."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -65,6 +182,121 @@
 <li>You already have PuTTY, SecureCRT, or MobaXterm sessions and want to <strong>import them and try 3 days with no card</strong> before paying $19 once.</li>
 </ul>
 <p>JackedIN has been tested on real Cisco IOS and Juniper Junos switches, as stated on the product page. A Mac version is coming; it is not available today.</p>
+
+
+<section id="securecrt-vs-putty-vs-jackedin">
+<h2>SecureCRT vs PuTTY vs JackedIN</h2>
+
+<p><strong>We build JackedIN</strong>, so read this as a vendor comparison and check the sources. JackedIN 1.4.1 is described as its <a href="/jackedin/">product page</a> documents it. SecureCRT and PuTTY are described only as their official sites document them, and each of those facts links to its source. Where an official page does not mention a feature, the table says so instead of guessing.</p>
+
+<h3>Short answer</h3>
+<ul>
+<li><strong>PuTTY</strong> is free and open source (MIT licence) and runs on Windows and Unix. It is a good fit if you want a small, well-known SSH, Telnet and serial client and do not need tabs or built-in automation.</li>
+<li><strong>SecureCRT</strong> is a commercial client for Windows, macOS and Linux with tabbed sessions, a Command Manager and Python scripting. It is a good fit if your team already standardizes on it, or if you need macOS.</li>
+<li><strong>JackedIN</strong> is an SSH, Telnet and serial terminal for Windows, Linux and Raspberry Pi. The same program is the window, a command line that waits for the device prompt, a local API and an MCP server for AI agents. It costs $19 one-time after a free 72-hour trial. It has no macOS build yet.</li>
+</ul>
+
+<h3>Comparison table</h3>
+<table>
+<thead>
+<tr><th></th><th>SecureCRT</th><th>PuTTY</th><th>JackedIN 1.4.1</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Maker</th>
+<td>VanDyke Software (<a href="https://www.vandyke.com/products/securecrt/">product page</a>)</td>
+<td>Written and maintained primarily by Simon Tatham (<a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/">PuTTY site</a>)</td>
+<td>PathProbe (<a href="/jackedin/">product page</a>)</td>
+</tr>
+<tr>
+<th scope="row">Platforms</th>
+<td>Windows, macOS and Linux (<a href="https://www.vandyke.com/products/securecrt/">source</a>)</td>
+<td>Release builds run on Windows and Unix (<a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/faq.html">FAQ A.3.1</a>)</td>
+<td>Windows 10/11, Ubuntu/Debian, Linux x86_64 and Raspberry Pi OS 64-bit. No macOS build yet.</td>
+</tr>
+<tr>
+<th scope="row">Price</th>
+<td>One SecureCRT license: $119.00 (<a href="https://www.vandyke.com/pricing/index.html">VanDyke pricing</a>)</td>
+<td>Free (<a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/">PuTTY site</a>); MIT licence (<a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/licence.html">licence</a>)</td>
+<td>$19 one-time launch price. One license, one computer.</td>
+</tr>
+<tr>
+<th scope="row">Trial / evaluation</th>
+<td>30-day evaluation license, fully functional (<a href="https://www.vandyke.com/products/securecrt/">source</a>)</td>
+<td>Not applicable (free)</td>
+<td>Free 72-hour trial with every feature, no card, no sign-up</td>
+</tr>
+<tr>
+<th scope="row">Protocols</th>
+<td>SSH (SSH2, SSH1), Telnet, Telnet/TLS, serial, RDP (Windows only) and others (<a href="https://www.vandyke.com/products/securecrt/">source</a>)</td>
+<td>SSH and Telnet, serial port sessions, and legacy protocols such as Rlogin and SUPDUP (<a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/faq.html">FAQ A.1.1</a>)</td>
+<td>SSH, Telnet, serial, and SFTP file transfer</td>
+</tr>
+<tr>
+<th scope="row">Tabs</th>
+<td>Tabs and tab groups, arranged vertically or horizontally (<a href="https://www.vandyke.com/products/securecrt/">source</a>)</td>
+<td>Not described on the official PuTTY pages we checked</td>
+<td>Tabs and split panes, a saved-session tree with search, recents</td>
+</tr>
+<tr>
+<th scope="row">Session logging</th>
+<td>Not checked on the official page for this comparison</td>
+<td>Logging panel in the configuration box; log file name and mode chosen per session (<a href="https://the.earth.li/~sgtatham/putty/0.85/htmldoc/Chapter3.html">manual 3.2</a>)</td>
+<td>Readable text logs, on by default</td>
+</tr>
+<tr>
+<th scope="row">Scripting and automation</th>
+<td>Python and ActiveX scripts (VBScript, JScript, PerlScript); script recorder (<a href="https://www.vandyke.com/products/securecrt/">source</a>)</td>
+<td>Plink, the command-line tool that ships with PuTTY (named on the <a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/">PuTTY site</a>)</td>
+<td><code>jackedin exec</code> sends one command, waits until the device prompt returns, pages through <code>--More--</code> and can print JSON. Also fleet, dry-run, a token-protected localhost API (off by default), a Python client and a Nornir plugin.</td>
+</tr>
+<tr>
+<th scope="row">AI agents (MCP)</th>
+<td>Not described on the official SecureCRT page we checked</td>
+<td>Not described on the official PuTTY pages we checked</td>
+<td><code>jackedin mcp</code>, a stdio MCP server that dials 127.0.0.1 only. Since 1.2.2, in AI sessions a command that changes something runs only after a person approves it.</td>
+</tr>
+<tr>
+<th scope="row">Session import</th>
+<td>Not checked on the official page for this comparison</td>
+<td>Not checked on the official page for this comparison</td>
+<td>Imports PuTTY, SecureCRT, MobaXterm and SSH-config sessions</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Where SecureCRT is the better fit</h3>
+<ul>
+<li>You need <strong>macOS</strong>. SecureCRT supports it; JackedIN does not have a macOS build yet.</li>
+<li>Your organization already uses SecureCRT and its support, or needs features such as RDP (Windows only), TN3270 or smart-card (PIV/CAC) authentication listed on the <a href="https://www.vandyke.com/products/securecrt/">SecureCRT product page</a>.</li>
+</ul>
+
+<h3>Where PuTTY is the better fit</h3>
+<ul>
+<li>You want a <strong>free, open-source</strong> client (MIT licence) for SSH, Telnet or a serial port.</li>
+<li>You use <strong>plink</strong> as a small SSH transport in scripts, for example for Git.</li>
+</ul>
+
+<h3>Where JackedIN is the better fit</h3>
+<ul>
+<li>You work on <strong>network gear over serial, SSH and Telnet</strong> and want one app on Windows, Linux and Raspberry Pi.</li>
+<li>You script consoles and want the tool to <strong>wait for the device prompt</strong> and page through <code>--More--</code> before sending the next command, with JSON output.</li>
+<li>You want an <strong>AI agent</strong> to use an MCP server on the same machine, with human approval before a command that changes something.</li>
+<li>You want to <strong>import existing PuTTY or SecureCRT sessions</strong> and try every feature free for 72 hours before paying $19 once.</li>
+</ul>
+
+<h3>Sources</h3>
+<ul>
+<li>SecureCRT product page, VanDyke Software: <a href="https://www.vandyke.com/products/securecrt/">vandyke.com/products/securecrt/</a> (checked 9 Dec 2026)</li>
+<li>VanDyke pricing: <a href="https://www.vandyke.com/pricing/index.html">vandyke.com/pricing/index.html</a> (checked 9 Dec 2026)</li>
+<li>PuTTY home page: <a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/">chiark.greenend.org.uk/~sgtatham/putty/</a> (checked 9 Dec 2026)</li>
+<li>PuTTY FAQ: <a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/faq.html">chiark.greenend.org.uk/~sgtatham/putty/faq.html</a> (checked 9 Dec 2026)</li>
+<li>PuTTY licence: <a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/licence.html">chiark.greenend.org.uk/~sgtatham/putty/licence.html</a> (checked 9 Dec 2026)</li>
+<li>PuTTY User Manual 0.85, chapter 3: <a href="https://the.earth.li/~sgtatham/putty/0.85/htmldoc/Chapter3.html">the.earth.li PuTTY manual</a> (checked 9 Dec 2026)</li>
+<li>JackedIN product page: <a href="https://getpathprobe.com/jackedin/">getpathprobe.com/jackedin/</a> (checked 9 Dec 2026)</li>
+</ul>
+<p class="muted">SecureCRT is a registered trademark of VanDyke Software. PuTTY is maintained by its own project. Neither is affiliated with JackedIN.</p>
+</section>
 
 <h2>Try it</h2>
 <p>The trial unlocks every feature for 3 days. No card and no sign-up. One license later is one computer, non-transferable.</p>

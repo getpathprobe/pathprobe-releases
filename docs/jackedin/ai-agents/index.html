@@ -74,6 +74,7 @@
 <p>The PuTTY manual documents <code>plink -m</code> as reading a command file, and says that multi-line files are known not to work with certain embedded servers, such as Cisco routers. Plink can also take commands on stdin. In both cases it does not wait for the device prompt or page through <code>--More--</code>. The usual workaround is <code>timeout</code>, <code>pause</code>, or <code>sleep</code> between lines.</p>
 <p><code>jackedin exec</code> (and the MCP <code>exec</code> tool) sends one command, waits until the prompt on <code>router1</code> is back, then sends the next. Optional <code>--json</code> reports whether each command succeeded. If you already have PuTTY sessions, JackedIN can import them.</p>
 <p>Keep plink for Git and for a single remote command on a Unix server. Use JackedIN for device CLI, serial consoles, and agents. Since 1.2.2, <code>jackedin plink</code> accepts the common PuTTY plink flags, so a script can switch by changing one word, and agents get human approval before any change.</p>
+<p>Comparing terminals side by side? See <a href="/compare/jackedin-vs-terminals/">JackedIN vs PuTTY, SecureCRT, SuperPuTTY and MobaXterm</a>.</p>
 
 <h2 id="json">JSON output</h2>
 

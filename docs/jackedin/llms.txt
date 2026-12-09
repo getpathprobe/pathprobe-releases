@@ -2,7 +2,7 @@
 
 > The SSH, Telnet and serial terminal built for AI agents. It waits for the device prompt and reads the complete output. A stdio MCP server and a token-protected localhost API (off by default) hook it into Cursor, Claude Desktop, and other MCP clients.
 
-Official website: https://getjackedin.com/
+Official website: https://getpathprobe.com/jackedin/
 The current product page is served at https://getpathprobe.com/jackedin/ (getjackedin.com redirects there).
 Support: service@getpathprobe.com
 
@@ -22,6 +22,7 @@ New in 1.2.3: every shipped program (jackedin.exe, jackedin.com, jackedin, jacke
 
 - [Product page and download](https://getpathprobe.com/jackedin/): Windows, Linux, and Raspberry Pi (arm64) builds, 72-hour trial, pricing
 - [Using JackedIN with AI agents](https://getpathprobe.com/jackedin/ai-agents/): MCP setup, verified exec, and human approval before any change
+- [JackedIN vs PuTTY, SuperPuTTY, SecureCRT, and MobaXterm](https://getpathprobe.com/compare/jackedin-vs-terminals/): comparison page with a "SecureCRT vs PuTTY vs JackedIN" section; SecureCRT and PuTTY facts linked to their official sites
 - [Coming from plink?](https://getpathprobe.com/jackedin/ai-agents/#from-plink): jackedin exec waits for the device prompt; plink sends a command file or stdin in one block and remains a better tiny, free SSH transport for Git
 - [User's guide (Markdown)](https://github.com/getpathprobe/jackedin-releases/blob/main/JackedIN-Users-Guide.md): CLI, verified exec, local API, and MCP
 - [User's guide (HTML)](https://github.com/getpathprobe/jackedin-releases/blob/main/JackedIN-Users-Guide.html): same guide as HTML
