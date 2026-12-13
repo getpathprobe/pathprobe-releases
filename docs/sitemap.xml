@@ -16,6 +16,21 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://getpathprobe.com/jackedin/for-agents/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://getpathprobe.com/jackedin/mcp-serial-console-tool/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://getpathprobe.com/jackedin/ssh-serial-client-for-ai-agents/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://getpathprobe.com/bundle/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -24,6 +39,11 @@
     <loc>https://getpathprobe.com/techradiopass/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://getpathprobe.com/techradiopass/ham-radio-technician-exam-prep/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://getpathprobe.com/techradiopass/practice/</loc>

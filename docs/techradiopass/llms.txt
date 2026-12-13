@@ -16,6 +16,7 @@ Tech Radio Pass is independent and is not affiliated with, endorsed by, or spons
 
 ## Links
 
+- [Ham radio Technician exam prep guide](https://getpathprobe.com/techradiopass/ham-radio-technician-exam-prep/): how the exam works, study plan, free practice options, FAQ
 - [End User License Agreement](https://getpathprobe.com/techradiopass/EULA.txt)
 - [Purchase guide](https://getpathprobe.com/buy/)
 - [Machine-readable catalog](https://getpathprobe.com/products.json)

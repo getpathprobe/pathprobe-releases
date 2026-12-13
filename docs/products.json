@@ -1,5 +1,5 @@
 {
-  "catalog_version": "2026-12-12",
+  "catalog_version": "2026-12-13",
   "seller": {
     "name": "PathProbe",
     "url": "https://getpathprobe.com/",
@@ -70,7 +70,8 @@
         "MCP supported",
         "Interactive (desktop window)",
         "JSON output"
-      ]
+      ],
+      "for_agents_url": "https://getpathprobe.com/jackedin/for-agents/"
     },
     {
       "id": "lab-bundle",
@@ -100,5 +101,10 @@
     }
   ],
   "refunds": "https://getpathprobe.com/refund.html",
-  "terms": "https://getpathprobe.com/terms.html"
+  "terms": "https://getpathprobe.com/terms.html",
+  "agent_discovery": {
+    "mcp_manifest": "https://getpathprobe.com/.well-known/mcp.json",
+    "agent_card": "https://getpathprobe.com/.well-known/agent-card.json",
+    "llms_txt": "https://getpathprobe.com/llms.txt"
+  }
 }

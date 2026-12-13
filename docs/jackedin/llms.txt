@@ -49,6 +49,10 @@ Students, classes and CTF teams get 40% off by emailing service@getpathprobe.com
 - [Product page and download](https://getpathprobe.com/jackedin/): Windows, Linux, and Raspberry Pi (arm64) builds, 72-hour trial, pricing
 - [Using JackedIN with AI agents](https://getpathprobe.com/jackedin/ai-agents/): MCP setup, verified exec, and human approval before a change over MCP or the local API
 - [JackedIN vs PuTTY, SuperPuTTY, SecureCRT, and MobaXterm](https://getpathprobe.com/compare/jackedin-vs-terminals/): comparison page with a "SecureCRT vs PuTTY vs JackedIN" section; SecureCRT and PuTTY facts linked to their official sites
+- [JackedIN for AI agents: try it free for 72 hours](https://getpathprobe.com/jackedin/for-agents/): install, MCP config, the 72-hour no-card trial, then 1 license = 1 device at $19 one-time; says which steps need a person (installer, EULA, local API on, payment)
+- [MCP server for serial console, SSH and Telnet](https://getpathprobe.com/jackedin/mcp-serial-console-tool/): tools, serial console details and the approval scope
+- [SSH, Telnet and serial client for AI agents: what to look for](https://getpathprobe.com/jackedin/ssh-serial-client-for-ai-agents/): checklist, plink comparison, when JackedIN is not the right pick
+- [MCP manifest](https://getpathprobe.com/.well-known/mcp.json) and [agent card](https://getpathprobe.com/.well-known/agent-card.json): machine-readable install, transport (local stdio only), tools and license facts
 - [Coming from plink?](https://getpathprobe.com/jackedin/ai-agents/#from-plink): jackedin exec waits for the device prompt; plink sends a command file or stdin in one block and remains a better tiny, free SSH transport for Git
 - [User's guide (Markdown)](https://github.com/getpathprobe/jackedin-releases/blob/main/JackedIN-Users-Guide.md): CLI, verified exec, local API, and MCP
 - [User's guide (HTML)](https://github.com/getpathprobe/jackedin-releases/blob/main/JackedIN-Users-Guide.html): same guide as HTML

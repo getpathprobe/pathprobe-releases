@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP server for serial console, SSH and Telnet (network devices) | JackedIN</title>
+<meta name="description" content="JackedIN includes a local stdio MCP server that lets an AI agent open serial console, SSH and Telnet sessions on network gear, run commands, wait for the device prompt and read complete output.">
+<link rel="canonical" href="https://getpathprobe.com/jackedin/mcp-serial-console-tool/">
+<link rel="alternate" type="text/plain" href="https://getpathprobe.com/jackedin/llms.txt" title="JackedIN llms.txt">
+<link rel="icon" href="/jackedin/favicon.png">
+<link rel="stylesheet" href="/jackedin/style.css">
+<link rel="describedby" href="/jackedin/llms.txt">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JackedIN">
+<meta property="og:title" content="An MCP server for serial console, SSH and Telnet on network devices">
+<meta property="og:description" content="JackedIN includes a local stdio MCP server that lets an AI agent open serial console, SSH and Telnet sessions on network gear, run commands, wait for the device prompt and read complete output.">
+<meta property="og:url" content="https://getpathprobe.com/jackedin/mcp-serial-console-tool/">
+<meta property="og:image" content="https://getpathprobe.com/media/jackedin-promo-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="An MCP server for serial console, SSH and Telnet on network devices">
+<meta name="twitter:description" content="JackedIN includes a local stdio MCP server that lets an AI agent open serial console, SSH and Telnet sessions on network gear, run commands, wait for the device prompt and read complete output.">
+<meta name="twitter:image" content="https://getpathprobe.com/media/jackedin-promo-poster.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://getpathprobe.com/jackedin/mcp-serial-console-tool/#article",
+      "headline": "An MCP server for serial console, SSH and Telnet on network devices",
+      "description": "JackedIN includes a local stdio MCP server that lets an AI agent open serial console, SSH and Telnet sessions on network gear, run commands, wait for the device prompt and read complete output.",
+      "url": "https://getpathprobe.com/jackedin/mcp-serial-console-tool/",
+      "inLanguage": "en",
+      "dateModified": "2026-12-13",
+      "about": {
+        "@id": "https://getpathprobe.com/jackedin/#software"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "PathProbe",
+        "url": "https://getpathprobe.com/"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://getpathprobe.com/jackedin/#software",
+      "name": "JackedIN",
+      "alternateName": "JackedIN™",
+      "url": "https://getpathprobe.com/jackedin/",
+      "installUrl": "https://getpathprobe.com/jackedin/#download",
+      "downloadUrl": [
+        "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_x64-setup.exe",
+        "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_amd64.deb",
+        "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_amd64.AppImage",
+        "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/jackedin_1.4.2_linux_x64.zip",
+        "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_arm64.deb",
+        "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_arm64.AppImage"
+      ],
+      "sameAs": [
+        "https://www.saashub.com/jackedin",
+        "https://pypi.org/project/jackedin/",
+        "https://dev.to/jackedin_app/using-jackedin-with-ai-agents-ghc",
+        "https://registry.modelcontextprotocol.io/v0/servers?search=com.getpathprobe",
+        "https://mcp.so/agents/jackedin-261394"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "PathProbe",
+        "url": "https://getpathprobe.com/"
+      },
+      "description": "The SSH, Telnet and serial terminal built for AI agents. It waits for the device prompt and reads the complete output. Free 72-hour (3-day) trial, then $19 USD one-time.",
+      "operatingSystem": "Windows 10, Windows 11, Linux (x86_64 and arm64), Raspberry Pi OS 64-bit",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "1.4.2",
+      "softwareRequirements": "Windows 10 or 11 (x64), or Ubuntu 22.04+, Debian 12+, Linux Mint 21+ or Raspberry Pi OS Bookworm 64-bit (glibc 2.34 or newer). There is no macOS build.",
+      "releaseNotes": "https://github.com/getpathprobe/jackedin-releases/releases/tag/v1.4.2",
+      "hasPart": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "JackedIN for Windows 10/11 (x64 installer)",
+          "operatingSystem": "Windows 10, Windows 11 (x64)",
+          "softwareVersion": "1.4.2",
+          "downloadUrl": "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_x64-setup.exe"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "JackedIN for Ubuntu/Debian x86_64 (.deb)",
+          "operatingSystem": "Ubuntu, Debian, Linux Mint (x86_64)",
+          "softwareVersion": "1.4.2",
+          "downloadUrl": "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_amd64.deb"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "JackedIN for Linux x86_64 (AppImage)",
+          "operatingSystem": "Linux (x86_64)",
+          "softwareVersion": "1.4.2",
+          "downloadUrl": "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_amd64.AppImage"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "JackedIN for Linux x86_64 (portable zip)",
+          "operatingSystem": "Linux (x86_64)",
+          "softwareVersion": "1.4.2",
+          "downloadUrl": "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/jackedin_1.4.2_linux_x64.zip"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "JackedIN for Raspberry Pi OS 64-bit (arm64 .deb)",
+          "operatingSystem": "Raspberry Pi OS 64-bit, Linux (arm64)",
+          "softwareVersion": "1.4.2",
+          "downloadUrl": "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_arm64.deb"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "JackedIN for Linux arm64 (AppImage)",
+          "operatingSystem": "Linux (arm64), Raspberry Pi OS 64-bit",
+          "softwareVersion": "1.4.2",
+          "downloadUrl": "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_arm64.AppImage"
+        }
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "JackedIN license",
+          "price": "19.00",
+          "priceCurrency": "USD",
+          "description": "One-time purchase, 1 license = 1 computer. Includes a free 72-hour (3-day) trial with every feature unlocked. No card required to start the trial.",
+          "url": "https://getpathprobe.com/jackedin/?price_id=pri_01m73ekya7brknq24zg2jsntd0",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@type": "Organization",
+            "name": "PathProbe",
+            "url": "https://getpathprobe.com/"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://getpathprobe.com/refund.html",
+            "description": "Digital license key. All sales are final, no refunds except where required by law. Paddle.com is the Merchant of Record."
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "JackedIN 72-hour free trial",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Every feature unlocked for 72 hours. No card and no email needed to download or start.",
+          "url": "https://getpathprobe.com/jackedin/#download",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@type": "Organization",
+            "name": "PathProbe",
+            "url": "https://getpathprobe.com/"
+          }
+        }
+      ],
+      "keywords": [
+        "SSH client",
+        "Telnet",
+        "serial console",
+        "terminal",
+        "MCP server",
+        "AI agents",
+        "network automation",
+        "JSON output",
+        "fleet",
+        "PuTTY alternative"
+      ],
+      "featureList": [
+        "SSH, Telnet and serial console terminal",
+        "Desktop window, command line, token-protected localhost API and stdio MCP server",
+        "Prompt-aware exec that waits for the device prompt",
+        "JSON output",
+        "Fleet batch mode"
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><img src="/jackedin/jackedin-logo.png" alt=""><strong>JackedIN™</strong>
+<a href="/jackedin/">Product</a><a href="/jackedin/#features">Features</a><a href="/jackedin/#automation">Automation</a><a href="/jackedin/#trial">Free trial</a><a href="/jackedin/#pricing">Pricing</a><a href="/jackedin/#download">Download</a><a href="/jackedin/ai-agents/">AI agents</a><a href="/jackedin/for-agents/">For agents</a><a href="/jackedin/for-agents/">For agents</a><a href="https://site-events.getpathprobe.workers.dev/dl/JackedIN-Users-Guide.html">User's guide</a><a href="https://www.youtube.com/@BeenThere.BuiltThat">Tutorials</a><a href="/blog/">Blog</a><a href="/index.html">PathProbe</a><a href="/feedback/?product=jackedin">Feedback</a><a href="mailto:service@getpathprobe.com">Support</a></div></header>
+
+<main class="wrap">
+<article>
+<h1>An MCP server for serial console, SSH and Telnet on network devices</h1>
+
+<p>If you want an AI agent to work on a router, switch or other device that only has a console port, the agent needs a tool that can open the serial line, send commands at a pace the device can take, and know when a command has finished. JackedIN has a built-in <a href="https://modelcontextprotocol.io/">Model Context Protocol</a> server for that. The same session engine also handles SSH and Telnet, so one tool covers the console and the network management address.</p>
+<p>This describes JackedIN 1.4.2. It is closed-source commercial software with a 72-hour free trial. If you only need a basic open-source serial bridge, free MCP servers for serial ports exist and may be enough; JackedIN is aimed at network-device work where prompts, pagers and pacing matter.</p>
+
+<h2 id="how">How it works</h2>
+<p><code>jackedin mcp</code> is a stdio MCP server. It talks to the JackedIN local API on 127.0.0.1 and nothing else: there is no hosted endpoint. A person turns the local API on in Settings (off by default, token-protected), then the MCP client launches <code>jackedin mcp</code>:</p>
+<pre><code>{
+  "mcpServers": {
+    "jackedin": {
+      "command": "jackedin",
+      "args": ["mcp"],
+      "env": {
+        "JACKEDIN_API_TOKEN": "paste-the-token-from-settings",
+        "JACKEDIN_API_PORT": "47321"
+      }
+    }
+  }
+}</code></pre>
+<p>Leave the JackedIN window open, or run <code>jackedin headless</code> (the API must still be enabled).</p>
+
+<h2 id="tools">Tools</h2>
+<table>
+<tr><th>Tool</th><th>Use</th></tr>
+<tr><td><code>exec</code></td><td>Run commands and wait for the device prompt after each one; returns the complete output. Prefer this over typing into a raw session. Works without the <code>automationApi</code> setting.</td></tr>
+<tr><td><code>open_session</code>, <code>close_session</code>, <code>list_sessions</code></td><td>Open, close and list sessions (serial, SSH or Telnet).</td></tr>
+<tr><td><code>send_session</code>, <code>read_session</code>, <code>wait_for_output</code></td><td>Interactive control: send text, read what arrived, wait for expected output.</td></tr>
+<tr><td><code>send_break</code></td><td>Send a serial break (for example a ROMMON recovery step). Works without the <code>automationApi</code> setting.</td></tr>
+<tr><td><code>scan_ports</code>, <code>ping_host</code>, <code>trace_host</code>, <code>read_events</code></td><td>Port scan, ping, traceroute and the event stream; these follow the <code>automationApi</code> setting. Only scan devices you are allowed to test.</td></tr>
+</table>
+
+<h2 id="serial">Serial console details</h2>
+<ul>
+<li><strong>Ports.</strong> <code>jackedin ports</code> lists COM ports on Windows and <code>/dev/ttyUSB0</code> or <code>/dev/serial/by-id/...</code> paths on Linux, with the USB product name when the operating system reports it.</li>
+<li><strong>Line settings.</strong> Baud, data bits, parity, stop bits and flow control are options, for example <code>--serial /dev/ttyUSB0 --baud 9600</code>.</li>
+<li><strong>No surprise keystrokes.</strong> A scripted serial connect does not press Enter on its own, so a console sitting at a login prompt is not sent an empty attempt. Pass <code>--wake</code> only when Enter is safe.</li>
+<li><strong>Slow consoles.</strong> <code>--line-delay</code>, <code>--char-delay</code> and <code>--wait-for-echo</code> pace the input; <code>!sleep 500</code> in a command list waits and sends nothing.</li>
+<li><strong>Prompts and pagers.</strong> Built-in profiles for Junos, Cisco IOS/NX-OS, Arista, Nokia, MikroTik and more; <code>--More--</code> style pager markers are paged through. <code>--prompt REGEX</code> overrides the detected prompt.</li>
+<li><strong>Passwords</strong> are sent only after <code>Password:</code> has gone quiet, never at a <code>login:</code> or shell prompt.</li>
+</ul>
+<p>Command-line example (serial, JSON result; <code>DEVICE_PATH</code> stands for your serial device):</p>
+<pre><code>jackedin exec --serial DEVICE_PATH --baud 9600 --json --timeout 8 --cmd 'show version'</code></pre>
+
+<h2 id="safety">Safety</h2>
+<p>Human approval before a change applies to MCP and the local API only: in those sessions, show-type commands run freely and a command that changes something runs only after a person approves it, and the agent can never approve itself. <code>jackedin exec</code> and <code>jackedin plink</code> run from a shell are not gated; an agent that calls them directly can run write commands.</p>
+<p>Use JackedIN only on devices you own or are allowed to manage.</p>
+
+<h2 id="requirements">Requirements, trial and price</h2>
+<ul>
+<li>Windows 10/11 (x64), Ubuntu, Debian and Linux Mint (x86_64), Raspberry Pi OS 64-bit (arm64). No macOS build.</li>
+<li>Free 72-hour trial with every feature, no card. Then $19 USD one-time, 1 license = 1 device. All sales are final, so try it first.</li>
+<li>Step-by-step setup: <a href="/jackedin/for-agents/">JackedIN for AI agents</a>. Full agent notes: <a href="/jackedin/ai-agents/">Using JackedIN with AI agents</a>. Downloads: <a href="/jackedin/#download">JackedIN download</a>.</li>
+<li>Registry: <a href="https://registry.modelcontextprotocol.io/v0/servers?search=com.getpathprobe">MCP Registry (com.getpathprobe/jackedin)</a>.</li>
+</ul>
+
+</article>
+</main>
+<footer><div class="wrap"><span>Copyright © 2026 JackedIN. JackedIN, PathProbe and Tech Radio Pass and the JackedIN logo are trademarks of PathProbe.</span><a href="/jackedin/">JackedIN</a><a href="/blog/">Blog</a><a href="/techradiopass/">Tech Radio Pass (ham exam prep)</a><a href="https://www.youtube.com/@BeenThere.BuiltThat" rel="me noopener">YouTube: Been There, Built That</a><a href="https://hackaday.io/pathprobe.dev" rel="me noopener">Hackaday</a><a href="/privacy.html">Privacy</a><a href="/refund.html">Refunds</a><a href="/terms.html">Terms</a><a href="https://site-events.getpathprobe.workers.dev/dl/EULA.txt">EULA</a><a href="/feedback/?product=jackedin">Leave feedback / Report a problem</a><a href="mailto:service@getpathprobe.com">service@getpathprobe.com</a><a href="https://fazier.com/launches/getpathprobe.com" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width=120 alt="Fazier badge" /></a><span class="btbt-follow">Follow: <a href="https://x.com/BTBTchannel" target="_blank" rel="noopener">X @BTBTchannel</a> · <a href="https://www.youtube.com/@BeenThere.BuiltThat" target="_blank" rel="noopener">YouTube: Been There, Built That</a></span></div></footer>
+<script src="/pp-track.js" data-product="jackedin" data-sub="1" defer></script>
+</body>
+</html>

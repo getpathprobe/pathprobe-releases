@@ -1,0 +1,74 @@
+{
+  "name": "JackedIN",
+  "description": "SSH, Telnet and serial terminal for network gear, with a local stdio MCP server and a token-protected localhost API. This card is descriptive: JackedIN is installed software that runs on the user's computer. It does not host an A2A endpoint.",
+  "version": "1.4.2",
+  "url": "https://getpathprobe.com/jackedin/",
+  "documentationUrl": "https://getpathprobe.com/jackedin/for-agents/",
+  "provider": {
+    "organization": "PathProbe",
+    "url": "https://getpathprobe.com/"
+  },
+  "iconUrl": "https://getpathprobe.com/jackedin/jackedin-logo.png",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "hosted_a2a_endpoint": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "interfaces": [
+    {
+      "type": "mcp-stdio",
+      "command": "jackedin mcp",
+      "manifest": "https://getpathprobe.com/.well-known/mcp.json"
+    }
+  ],
+  "skills": [
+    {
+      "id": "device-exec",
+      "name": "Run commands on a device and wait for the prompt",
+      "description": "SSH, Telnet or serial: send commands, wait for the device prompt, page through --More--, return complete output with ok, prompt, matched_error and timed_out per command (JSON).",
+      "tags": [
+        "ssh",
+        "telnet",
+        "serial",
+        "network",
+        "json"
+      ]
+    },
+    {
+      "id": "serial-console",
+      "name": "Serial console access",
+      "description": "List ports, open a serial session, send a break, read output.",
+      "tags": [
+        "serial",
+        "console",
+        "break"
+      ]
+    },
+    {
+      "id": "fleet-batch",
+      "name": "Batch a command across many devices",
+      "description": "jackedin fleet runs one command or a command file across many devices with JSON, CSV or text output.",
+      "tags": [
+        "fleet",
+        "batch"
+      ]
+    }
+  ],
+  "commerce": {
+    "price": "19.00",
+    "currency": "USD",
+    "billing": "one-time",
+    "trial": "72 hours, no card",
+    "buy_url": "https://getpathprobe.com/jackedin/?price_id=pri_01m73ekya7brknq24zg2jsntd0",
+    "agent_can_complete_payment_alone": false,
+    "refunds": "https://getpathprobe.com/refund.html"
+  },
+  "llms_txt": "https://getpathprobe.com/llms.txt"
+}

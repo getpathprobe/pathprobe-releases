@@ -20,16 +20,176 @@
 <meta name="twitter:title" content="Using JackedIN with AI agents">
 <meta name="twitter:description" content="How JackedIN waits for the device prompt, returns complete output over MCP, and requires human approval before a change over MCP or the local API.">
 <meta name="twitter:image" content="https://getpathprobe.com/media/jackedin-promo-poster.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://getpathprobe.com/jackedin/ai-agents/#article",
+      "headline": "Using JackedIN with AI agents",
+      "description": "How JackedIN waits for the device prompt, returns complete output over MCP, and requires human approval before a change over MCP or the local API.",
+      "url": "https://getpathprobe.com/jackedin/ai-agents/",
+      "inLanguage": "en",
+      "dateModified": "2026-12-13",
+      "about": {
+        "@id": "https://getpathprobe.com/jackedin/#software"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "PathProbe",
+        "url": "https://getpathprobe.com/"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://getpathprobe.com/jackedin/#software",
+      "name": "JackedIN",
+      "alternateName": "JackedIN™",
+      "url": "https://getpathprobe.com/jackedin/",
+      "installUrl": "https://getpathprobe.com/jackedin/#download",
+      "downloadUrl": [
+        "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_x64-setup.exe",
+        "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_amd64.deb",
+        "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_amd64.AppImage",
+        "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/jackedin_1.4.2_linux_x64.zip",
+        "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_arm64.deb",
+        "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_arm64.AppImage"
+      ],
+      "sameAs": [
+        "https://www.saashub.com/jackedin",
+        "https://pypi.org/project/jackedin/",
+        "https://dev.to/jackedin_app/using-jackedin-with-ai-agents-ghc",
+        "https://registry.modelcontextprotocol.io/v0/servers?search=com.getpathprobe",
+        "https://mcp.so/agents/jackedin-261394"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "PathProbe",
+        "url": "https://getpathprobe.com/"
+      },
+      "description": "The SSH, Telnet and serial terminal built for AI agents. It waits for the device prompt and reads the complete output. Free 72-hour (3-day) trial, then $19 USD one-time.",
+      "operatingSystem": "Windows 10, Windows 11, Linux (x86_64 and arm64), Raspberry Pi OS 64-bit",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "1.4.2",
+      "softwareRequirements": "Windows 10 or 11 (x64), or Ubuntu 22.04+, Debian 12+, Linux Mint 21+ or Raspberry Pi OS Bookworm 64-bit (glibc 2.34 or newer). There is no macOS build.",
+      "releaseNotes": "https://github.com/getpathprobe/jackedin-releases/releases/tag/v1.4.2",
+      "hasPart": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "JackedIN for Windows 10/11 (x64 installer)",
+          "operatingSystem": "Windows 10, Windows 11 (x64)",
+          "softwareVersion": "1.4.2",
+          "downloadUrl": "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_x64-setup.exe"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "JackedIN for Ubuntu/Debian x86_64 (.deb)",
+          "operatingSystem": "Ubuntu, Debian, Linux Mint (x86_64)",
+          "softwareVersion": "1.4.2",
+          "downloadUrl": "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_amd64.deb"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "JackedIN for Linux x86_64 (AppImage)",
+          "operatingSystem": "Linux (x86_64)",
+          "softwareVersion": "1.4.2",
+          "downloadUrl": "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_amd64.AppImage"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "JackedIN for Linux x86_64 (portable zip)",
+          "operatingSystem": "Linux (x86_64)",
+          "softwareVersion": "1.4.2",
+          "downloadUrl": "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/jackedin_1.4.2_linux_x64.zip"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "JackedIN for Raspberry Pi OS 64-bit (arm64 .deb)",
+          "operatingSystem": "Raspberry Pi OS 64-bit, Linux (arm64)",
+          "softwareVersion": "1.4.2",
+          "downloadUrl": "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_arm64.deb"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "JackedIN for Linux arm64 (AppImage)",
+          "operatingSystem": "Linux (arm64), Raspberry Pi OS 64-bit",
+          "softwareVersion": "1.4.2",
+          "downloadUrl": "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_arm64.AppImage"
+        }
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "JackedIN license",
+          "price": "19.00",
+          "priceCurrency": "USD",
+          "description": "One-time purchase, 1 license = 1 computer. Includes a free 72-hour (3-day) trial with every feature unlocked. No card required to start the trial.",
+          "url": "https://getpathprobe.com/jackedin/?price_id=pri_01m73ekya7brknq24zg2jsntd0",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@type": "Organization",
+            "name": "PathProbe",
+            "url": "https://getpathprobe.com/"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://getpathprobe.com/refund.html",
+            "description": "Digital license key. All sales are final, no refunds except where required by law. Paddle.com is the Merchant of Record."
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "JackedIN 72-hour free trial",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Every feature unlocked for 72 hours. No card and no email needed to download or start.",
+          "url": "https://getpathprobe.com/jackedin/#download",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@type": "Organization",
+            "name": "PathProbe",
+            "url": "https://getpathprobe.com/"
+          }
+        }
+      ],
+      "keywords": [
+        "SSH client",
+        "Telnet",
+        "serial console",
+        "terminal",
+        "MCP server",
+        "AI agents",
+        "network automation",
+        "JSON output",
+        "fleet",
+        "PuTTY alternative"
+      ],
+      "featureList": [
+        "SSH, Telnet and serial console terminal",
+        "Desktop window, command line, token-protected localhost API and stdio MCP server",
+        "Prompt-aware exec that waits for the device prompt",
+        "JSON output",
+        "Fleet batch mode"
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="top"><div class="wrap"><img src="/jackedin/jackedin-logo.png" alt=""><strong>JackedIN™</strong>
-<a href="/jackedin/">Product</a><a href="/jackedin/#features">Features</a><a href="/jackedin/#automation">Automation</a><a href="/jackedin/#trial">Free trial</a><a href="/jackedin/#pricing">Pricing</a><a href="/jackedin/#download">Download</a><a href="/jackedin/ai-agents/">AI agents</a><a href="https://site-events.getpathprobe.workers.dev/dl/JackedIN-Users-Guide.html">User's guide</a><a href="https://www.youtube.com/@BeenThere.BuiltThat">Tutorials</a><a href="/blog/">Blog</a><a href="/index.html">PathProbe</a><a href="/feedback/?product=jackedin">Feedback</a><a href="mailto:service@getpathprobe.com">Support</a></div></header>
+<a href="/jackedin/">Product</a><a href="/jackedin/#features">Features</a><a href="/jackedin/#automation">Automation</a><a href="/jackedin/#trial">Free trial</a><a href="/jackedin/#pricing">Pricing</a><a href="/jackedin/#download">Download</a><a href="/jackedin/ai-agents/">AI agents</a><a href="/jackedin/for-agents/">For agents</a><a href="https://site-events.getpathprobe.workers.dev/dl/JackedIN-Users-Guide.html">User's guide</a><a href="https://www.youtube.com/@BeenThere.BuiltThat">Tutorials</a><a href="/blog/">Blog</a><a href="/index.html">PathProbe</a><a href="/feedback/?product=jackedin">Feedback</a><a href="mailto:service@getpathprobe.com">Support</a></div></header>
 
 <main class="wrap">
 <article>
 <p class="note">This page describes JackedIN 1.4.2. Human approval before a change over MCP or the local API is included (since 1.2.2).</p>
 
 <h1>Using JackedIN with AI agents</h1>
+
+<p>Short on time? <a href="/jackedin/for-agents/">The step-by-step path for an agent</a> covers install, MCP config, the 72-hour trial and license activation. Related: <a href="/jackedin/mcp-serial-console-tool/">MCP server for serial console, SSH and Telnet</a> and <a href="/jackedin/ssh-serial-client-for-ai-agents/">what to look for in an SSH and serial client for AI agents</a>.</p>
 
 <p>JackedIN is an SSH, Telnet and serial terminal for Windows, Linux and Raspberry Pi. The same program is a desktop window, a command line, a local API, and a stdio MCP server. Built-in profiles for Junos, Cisco IOS/NX-OS, Arista, Nokia, MikroTik and more.</p>
 
