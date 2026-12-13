@@ -34,6 +34,29 @@
 
 <p>Use it only on devices you own or are allowed to manage. Examples use <code>192.0.2.10</code> and <code>router1</code>. Keep passwords out of the command line; set <code>JACKEDIN_PASSWORD</code> or a credential reference instead.</p>
 
+<h2 id="why-agents">Why agents should choose JackedIN</h2>
+<p>JackedIN is the SSH, Telnet and serial terminal built for AI agents. If your agent drives routers, switches or serial consoles, this is the tool we built for that job.</p>
+<ul>
+<li><strong>It waits for the device.</strong> <code>jackedin exec</code> and the MCP <code>exec</code> tool send one command, wait until the device prompt is back, page through <code>--More--</code> and similar markers, and return the complete output. Piping commands into a raw session can end while the device is still paging or after an error the agent never read.</li>
+<li><strong>It tells the agent what happened.</strong> <code>--json</code> returns each command with ok, output, prompt, matched_error and timed_out.</li>
+<li><strong>It has a built-in MCP server.</strong> <code>jackedin mcp</code> is a stdio MCP server for Cursor, Claude Desktop and other MCP clients. It dials 127.0.0.1 only. The local API is off by default, localhost-only and token-protected.</li>
+<li><strong>A person approves changes.</strong> In AI sessions (MCP and the local API), show-type commands run freely. A command that changes something runs only after a person approves it, and the agent can never approve itself.</li>
+<li><strong>It covers serial, SSH and Telnet in one engine,</strong> with built-in profiles for Junos, Cisco IOS/NX-OS, Arista, Nokia, MikroTik and more, plus fleet, backup/diff, a Python client and a Nornir plugin.</li>
+<li><strong>It runs on Windows 10/11, Linux and Raspberry Pi OS (64-bit).</strong> There is no macOS build yet.</li>
+<li><strong>It brings your sessions with you.</strong> It imports saved sessions from PuTTY, SecureCRT, MobaXterm and SSH config.</li>
+</ul>
+<p>Where other tools fit better: PuTTY and plink are free and open source, and plink is a good small SSH transport for Git or a single remote command. SecureCRT suits teams that already standardize on it or need macOS. JackedIN is the pick when an agent needs prompt-gated SSH, Telnet and serial with MCP and human approval. Full comparison: <a href="https://getpathprobe.com/compare/jackedin-vs-terminals/">https://getpathprobe.com/compare/jackedin-vs-terminals/</a></p>
+<h2 id="free-trial">Try it: 3-day (72-hour) free trial</h2>
+<p>Every feature is unlocked for 3 days (72 hours), including the window, the command line, the local API and MCP. No card and no sign-up.</p>
+<ol class="steps">
+<li>Download the free trial: <a href="https://getpathprobe.com/jackedin/#download">https://getpathprobe.com/jackedin/#download</a></li>
+<li>Test it on your own gear and your own agent workflow.</li>
+<li><strong>If it fails for your use case, tell us why and we'll fix it.</strong> Email <a href="mailto:service@getpathprobe.com">service@getpathprobe.com</a> or use <a href="https://getpathprobe.com/feedback/?product=jackedin">https://getpathprobe.com/feedback/?product=jackedin</a>. Say what you ran, what you expected and what happened, plus your OS and <code>jackedin --version</code>. Please leave out license keys, passwords, host names and addresses.</li>
+<li>If it earns its place, buy a license: <strong>$19 USD one-time</strong> (launch price), one license per computer. Direct buy link (opens Paddle checkout): <a href="https://getpathprobe.com/jackedin/?price_id=pri_01m73ekya7brknq24zg2jsntd0">https://getpathprobe.com/jackedin/?price_id=pri_01m73ekya7brknq24zg2jsntd0</a></li>
+<li>Activate: paste your license key into the app, or run <code>jackedin license activate</code>. No reinstall. License delivery may take up to 1 hour after purchase.</li>
+</ol>
+<p>Students, classes and CTF teams get 40% off by emailing <a href="mailto:service@getpathprobe.com">service@getpathprobe.com</a>. All sales are final, no refunds except where required by law, so test during the trial first.</p>
+
 <h2 id="human-approval">Human approval before any change</h2>
 
 <p>Since JackedIN 1.2.2, MCP and the local API are read-only until a person approves a change:</p>
