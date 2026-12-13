@@ -154,7 +154,6 @@ Purchase guide: https://getpathprobe.com/buy/
 | PathProbe Pro | $9.99 | https://getpathprobe.com/ | https://getpathprobe.com/?price_id=pri_01m73ekxcrj5517ar1aqrw71rg |
 | JackedIN license | $19 (launch price; regular $29) | https://getpathprobe.com/jackedin/ | https://getpathprobe.com/jackedin/?price_id=pri_01m73ekya7brknq24zg2jsntd0 |
 | Lab Bundle (PathProbe Pro + JackedIN) | $24.99 | https://getpathprobe.com/bundle/ | https://getpathprobe.com/?price_id=pri_01m7zv0x1kseffzmw4cn261bcn |
-| Tech Radio Pass (ham Technician exam study kit) | $9 | https://getpathprobe.com/techradiopass/ | https://getpathprobe.com/techradiopass/?price_id=pri_01m81zdb0tsf7v20w28tk14erc |
 
 Checkout is Paddle (Paddle.com is the Merchant of Record). Each buy link is a normal URL, but it opens the Paddle checkout only in a browser that runs JavaScript; without JavaScript the link shows the product page. There is no purchase API. Checkout asks for an email address, country and payment details, so a person has to approve and pay. License delivery may take up to 1 hour after purchase and is sent by email to the address used at checkout.
 

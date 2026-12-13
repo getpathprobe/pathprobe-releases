@@ -82,22 +82,6 @@
       "product_url": "https://getpathprobe.com/bundle/",
       "buy_url": "https://getpathprobe.com/?price_id=pri_01m7zv0x1kseffzmw4cn261bcn",
       "license": "two keys, one computer each"
-    },
-    {
-      "id": "tech-radio-pass",
-      "name": "Tech Radio Pass",
-      "price": "9.00",
-      "currency": "USD",
-      "billing": "one-time",
-      "product_url": "https://getpathprobe.com/techradiopass/",
-      "buy_url": "https://getpathprobe.com/techradiopass/?price_id=pri_01m81zdb0tsf7v20w28tk14erc",
-      "other_stores": [
-        "https://techradiopass.gumroad.com/l/mjgimi"
-      ],
-      "license": "quiz-app key, 1 key = 1 device; personal download link capped at 3 downloads",
-      "tags": [
-        "Interactive (free browser practice exam and offline quiz app)"
-      ]
     }
   ],
   "refunds": "https://getpathprobe.com/refund.html",
