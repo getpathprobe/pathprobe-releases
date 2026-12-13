@@ -70,3 +70,5 @@ Students, classes and CTF teams get 40% off by emailing service@getpathprobe.com
 - Purchase guide for all products: https://getpathprobe.com/buy/
 - Machine-readable catalog: https://getpathprobe.com/products.json
 - Checkout is Paddle (Paddle.com is the Merchant of Record). Each buy link is a normal URL, but it opens the Paddle checkout only in a browser that runs JavaScript; without JavaScript the link shows the product page. There is no purchase API. Checkout asks for an email address, country and payment details, so a person has to approve and pay. License delivery may take up to 1 hour after purchase and is sent by email to the address used at checkout.
+
+Trademark notice: JackedIN, PathProbe and Tech Radio Pass and the JackedIN logo are trademarks of PathProbe. © 2026 PathProbe. All rights reserved.

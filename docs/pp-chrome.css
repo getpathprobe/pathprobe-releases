@@ -30,3 +30,6 @@ header.top nav{margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none
 header.top nav::-webkit-scrollbar{display:none}
 header.top ul{margin:0}
 header.top li a{padding:8px 9px;font-size:.92rem}
+
+/* Trademark symbol */
+sup.tm{font-size:.5em;line-height:0;vertical-align:super;font-weight:600;letter-spacing:0;margin-left:1px}

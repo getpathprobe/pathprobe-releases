@@ -42,3 +42,6 @@ article p{max-width:70ch}
 .dlbox summary{cursor:pointer;color:var(--g);font-weight:700;padding:6px 0;text-align:center}
 .dlbox details table{margin:10px 0}
 @media(max-width:700px){.dl-main{display:flex;padding:16px 18px;font-size:1.15em}.dlbox{padding:16px}.dlbox details table{display:block;overflow-x:auto}}
+
+/* Trademark symbol */
+sup.tm{font-size:.5em;line-height:0;vertical-align:super;font-weight:600;letter-spacing:0;margin-left:1px}

@@ -88,3 +88,5 @@ Checkout is Paddle (Paddle.com is the Merchant of Record). Each buy link is a no
 - [Terms](https://getpathprobe.com/terms.html): PathProbe, JackedIN, and Tech Radio Pass are proprietary. One license activates on one computer. Do not redistribute, resell, or reverse engineer the software or study files. See also the [PathProbe EULA](https://getpathprobe.com/LICENSE), the [JackedIN EULA](https://github.com/getpathprobe/jackedin-releases/blob/main/EULA.txt), and the [Tech Radio Pass EULA](https://getpathprobe.com/techradiopass/EULA.txt).
 - [Privacy](https://getpathprobe.com/privacy.html)
 - [Refunds](https://getpathprobe.com/refund.html)
+
+Trademark notice: JackedIN, PathProbe and Tech Radio Pass and the JackedIN logo are trademarks of PathProbe. © 2026 PathProbe. All rights reserved.

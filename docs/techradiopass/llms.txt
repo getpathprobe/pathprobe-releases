@@ -21,3 +21,5 @@ Tech Radio Pass is independent and is not affiliated with, endorsed by, or spons
 - [Machine-readable catalog](https://getpathprobe.com/products.json)
 - [Refunds](https://getpathprobe.com/refund.html)
 - [Site-wide llms.txt](https://getpathprobe.com/llms.txt)
+
+Trademark notice: JackedIN, PathProbe and Tech Radio Pass and the JackedIN logo are trademarks of PathProbe. © 2026 PathProbe. All rights reserved.
