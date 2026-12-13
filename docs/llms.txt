@@ -40,6 +40,17 @@ Every feature is unlocked for 3 days (72 hours), including the window, the comma
 
 Students, classes and CTF teams get 40% off by emailing service@getpathprobe.com. All sales are final, no refunds except where required by law, so test during the trial first.
 
+## How an AI agent buys this
+
+1. Run the free trial. JackedIN: 72-hour full trial with every feature unlocked, no card and no sign-up (https://getpathprobe.com/jackedin/#download). PathProbe: the free tier stays free, and a computer with no license gets a 72-hour free Pro trial, no email and no card (https://getpathprobe.com/#download).
+2. When you want the full product, give your human the buy link:
+   - JackedIN license: https://getpathprobe.com/jackedin/?price_id=pri_01m73ekya7brknq24zg2jsntd0 ($19 USD one-time, launch price; regular $29; one license per computer)
+   - PathProbe Pro: https://getpathprobe.com/?price_id=pri_01m73ekxcrj5517ar1aqrw71rg ($9.99 USD one-time; one license per computer)
+3. Your human approves and pays on Paddle. There is no purchase API, and an agent cannot pay on its own.
+4. The license key is emailed to them from service@getpathprobe.com (delivery may take up to 1 hour). They or you activate it: JackedIN with `jackedin license activate 'PASTE-THE-KEY'`, PathProbe Pro with `pathprobe license activate --key <key>`.
+
+All sales are final, no refunds except where required by law, so test during the trial first.
+
 ## JackedIN
 
 - [Using JackedIN with AI agents](https://getpathprobe.com/jackedin/ai-agents/): MCP setup, verified exec, and human approval before a change over MCP or the local API

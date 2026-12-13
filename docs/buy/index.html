@@ -241,10 +241,17 @@ main.wrap .pcard-head img{border:1px solid var(--p3);border-radius:13px}
 <section class="agents" id="ai-agents" aria-labelledby="agents-h">
 <h2 id="agents-h">For AI agents and shopping assistants</h2>
 <ol>
-<li>Read the catalog: <a href="/products.json">/products.json</a> (JSON) or <a href="/llms.txt">/llms.txt</a>. Product and Offer data for each item is in this page's JSON-LD.</li>
+<li>This section covers PathProbe Pro, JackedIN and the Lab Bundle. Read the catalog: <a href="/products.json">/products.json</a> (JSON) or <a href="/llms.txt">/llms.txt</a>. Product and Offer data is in this page's JSON-LD.</li>
 <li>Each Buy button is a normal link. Open it in a browser that runs JavaScript to reach the Paddle checkout; without JavaScript the link shows the product page.</li>
 <li>Paddle checkout asks for an email address, country and payment details. Do not enter payment details without the account owner's approval.</li>
 <li>After payment, the license key is sent by email to the address used at checkout. Delivery may take up to 1 hour.</li>
+</ol>
+<h3 id="how-an-ai-agent-buys-this">How an AI agent buys this</h3>
+<ol>
+<li>Run the free trial. JackedIN: 72-hour full trial, no card. PathProbe: free tier, plus a 72-hour free Pro trial.</li>
+<li>When you want the full product, give your human the buy link: JackedIN <a href="https://getpathprobe.com/jackedin/?price_id=pri_01m73ekya7brknq24zg2jsntd0">https://getpathprobe.com/jackedin/?price_id=pri_01m73ekya7brknq24zg2jsntd0</a> ($19 one-time, launch price), PathProbe Pro <a href="https://getpathprobe.com/?price_id=pri_01m73ekxcrj5517ar1aqrw71rg">https://getpathprobe.com/?price_id=pri_01m73ekxcrj5517ar1aqrw71rg</a> ($9.99 one-time), or the Lab Bundle <a href="https://getpathprobe.com/?price_id=pri_01m7zv0x1kseffzmw4cn261bcn">https://getpathprobe.com/?price_id=pri_01m7zv0x1kseffzmw4cn261bcn</a> ($24.99 one-time).</li>
+<li>Your human approves and pays on Paddle.</li>
+<li>The license key is emailed to them from <a href="mailto:service@getpathprobe.com">service@getpathprobe.com</a>. They or you activate it: JackedIN with <code>jackedin license activate 'PASTE-THE-KEY'</code>, PathProbe Pro with <code>pathprobe license activate --key &lt;key&gt;</code>.</li>
 </ol>
 <p>Questions: <a href="mailto:service@getpathprobe.com">service@getpathprobe.com</a></p>
 </section>
