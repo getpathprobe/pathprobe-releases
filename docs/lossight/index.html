@@ -18,25 +18,136 @@
   "@type": "Brand",
   "name": "PathProbe"
  },
- "offers": {
-  "@type": "Offer",
-  "price": "19.00",
-  "priceCurrency": "USD",
-  "availability": "https://schema.org/InStock",
-  "url": "https://getpathprobe.com/lossight/",
-  "seller": {
-   "@type": "Organization",
-   "name": "PathProbe",
-   "url": "https://getpathprobe.com/"
+ "offers": [
+  {
+   "@type": "Offer",
+   "name": "Lossight",
+   "price": "19.00",
+   "priceCurrency": "USD",
+   "availability": "https://schema.org/InStock",
+   "url": "https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg",
+   "seller": {
+    "@type": "Organization",
+    "name": "PathProbe",
+    "url": "https://getpathprobe.com/"
+   },
+   "priceSpecification": {
+    "@type": "UnitPriceSpecification",
+    "price": "14.99",
+    "priceCurrency": "USD",
+    "description": "Launch price with code LOSSIGHTLAUNCH (applied automatically by this buy link)"
+   }
+  },
+  {
+   "@type": "Offer",
+   "name": "PathProbe Pro + Lossight",
+   "price": "24.99",
+   "priceCurrency": "USD",
+   "availability": "https://schema.org/InStock",
+   "url": "https://getpathprobe.com/lossight/?price_id=pri_01m9raymacb5ttcny6r11dk88s",
+   "seller": {
+    "@type": "Organization",
+    "name": "PathProbe",
+    "url": "https://getpathprobe.com/"
+   }
+  },
+  {
+   "@type": "Offer",
+   "name": "Lab Bundle + Lossight (PathProbe Pro + JackedIN + Lossight)",
+   "price": "34.99",
+   "priceCurrency": "USD",
+   "availability": "https://schema.org/InStock",
+   "url": "https://getpathprobe.com/lossight/?price_id=pri_01m9rayngpe30gh22begy1mtna",
+   "seller": {
+    "@type": "Organization",
+    "name": "PathProbe",
+    "url": "https://getpathprobe.com/"
+   }
+  },
+  {
+   "@type": "Offer",
+   "name": "Lossight rule updates, 1 year",
+   "price": "6.99",
+   "priceCurrency": "USD",
+   "availability": "https://schema.org/InStock",
+   "url": "https://getpathprobe.com/rules/?price_id=pri_01m9razafspgq5wr2bf1q2d4m6",
+   "seller": {
+    "@type": "Organization",
+    "name": "PathProbe",
+    "url": "https://getpathprobe.com/"
+   }
   }
- }
+ ]
 }
 </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="bar"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34"><strong>PathProbe</strong></a><nav aria-label="Main"><ul><li class="keep"><a href="/#tap">Inline tap <span class="tagnew">New</span></a></li><li><a href="/#features">Features</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#download">Download</a></li><li><a href="/bundle/">Lab Bundle</a></li><li><a href="/jackedin/">JackedIN</a></li><li><a href="/blog/">Blog</a></li><li><a href="/tools/">Tools</a></li><li><a href="/compare/">Compare</a></li><li><a href="https://www.youtube.com/@BeenThere.BuiltThat">Tutorials</a></li><li><a href="/feedback/?product=pathprobe">Feedback</a></li><li><a href="mailto:service@getpathprobe.com">Support</a></li><li class="keep"><a href="/#pricing" class="cta">Buy Pro</a></li></ul></nav></div></header>
-<main id="main" class="wrap">
+<style>
+/* Lossight cards: the /buy/ product-card design (pcard) on the pp.css palette. */
+main.wrap.ls{max-width:1160px}
+.buy-grid{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:16px}
+.buy-grid>li{display:flex;margin:0;max-width:none}
+.buy-grid>li>.pcard{flex:1;width:100%}
+.pcard{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--p3);border-radius:14px;padding:20px 18px 18px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.pcard.best{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint),0 10px 34px rgba(62,224,143,.12)}
+.pcard .badge{position:absolute;top:-12px;right:16px;background:var(--mint);color:#04120a;font-weight:800;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.pcard-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.pcard-head .icon{flex:none;width:56px;height:56px;border-radius:13px;border:1px solid var(--p3);background:#000;object-fit:cover;display:block}
+main.wrap .pcard-head img{border:1px solid var(--p3);border-radius:13px}
+.pcard-head .icons{flex:none;display:flex;align-items:center}
+.pcard-head .icons img{width:48px;height:48px}
+.pcard-head .icons img+img{margin-left:-12px}
+.pcard h3{margin:0;font-size:1.25rem;line-height:1.2;color:var(--ink)}
+.pcard .kind{display:block;color:var(--mute);font-size:.82rem;margin-top:2px}
+.pcard .benefits{list-style:none;margin:0 0 14px;padding:0}
+.pcard .benefits li{margin:.3em 0;max-width:none;display:flex;gap:9px;line-height:1.45}
+.pcard .benefits li::before{content:"\2713";color:var(--mint);font-weight:800;flex:none}
+.pcard .price{margin:auto 0 2px;display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}
+.pcard .price .now{font-size:2.3rem;font-weight:800;line-height:1;color:#f0f8ff;letter-spacing:-.5px}
+.pcard .price s{color:var(--mute);font-size:1.15rem}
+.pcard .price .per{color:var(--mute);font-size:.9rem}
+.pcard .note-line{margin:4px 0 0;color:var(--mute);font-size:.86rem}
+.pcard .try{margin:8px 0 14px;color:var(--mute);font-size:.92rem}
+.pcard .btn.buybtn{margin-top:auto;display:block;width:100%;margin:0;text-align:center;padding:14px 18px;font-size:1.05rem;border-radius:10px}
+.pcard.best .btn.buybtn{background:var(--mint);border-color:var(--mint);color:#04120a}
+.trust{list-style:none;margin:22px 0 0;padding:14px 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;border:1px solid var(--p3);border-radius:12px;background:rgba(76,195,255,.05);color:var(--ink);font-size:.95rem}
+.trust li{margin:0;display:flex;align-items:center;gap:7px;max-width:none}
+.trust li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);flex:none}
+.trust .fine{flex-basis:100%;text-align:center;color:var(--mute);font-size:.88rem}
+.trust .fine::before{display:none}
+.dl-grid{display:grid;grid-template-columns:1fr;gap:16px;margin:18px 0}
+.dlcard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--p3);border-radius:14px;padding:20px 18px 16px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.dlcard .os{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.dlcard .os svg{width:34px;height:34px;color:var(--p);flex:none}
+.dlcard h3{margin:0;font-size:1.15rem;color:var(--ink)}
+.dlcard .kind{display:block;color:var(--mute);font-size:.82rem}
+.dlcard .file{margin:6px 0 12px;color:var(--mute);font-size:.86rem;word-break:break-all}
+.dlcard .btn.dlbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 10px;padding:13px 18px;font-size:1.05rem;border-radius:10px}
+.dlcard .btn.dlbtn svg{width:18px;height:18px}
+.dlcard details{margin-top:auto;border-top:1px solid var(--p3);padding-top:8px}
+.dlcard summary{cursor:pointer;color:var(--p);font-weight:600;font-size:.9rem}
+.dlcard details code{display:block;margin-top:6px;font-size:.74rem;word-break:break-all;line-height:1.45}
+.pp-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:8px 0 14px;padding:12px 16px;border:1px solid var(--p3);border-radius:12px;background:rgba(76,195,255,.04)}
+.pp-row .pp-label{font-weight:700;color:var(--ink)}
+.pp-row a.btn.ghost{margin:0;padding:7px 14px;font-size:.9rem;border-radius:8px}
+.pp-row details{flex-basis:100%}
+.pp-row summary{cursor:pointer;color:var(--p);font-size:.86rem}
+.pp-row .hashes{list-style:none;margin:6px 0 0;padding:0}
+.pp-row .hashes li{margin:.2em 0;max-width:none;font-size:.74rem;word-break:break-all}
+.rulepack{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:14px 0;padding:18px;background:var(--panel);border:1px solid var(--p3);border-radius:14px}
+.rulepack .rp-name{font-weight:700;color:var(--ink)}
+.rulepack .btn{margin:0}
+.rulepack details{flex-basis:100%}
+.rulepack summary{cursor:pointer;color:var(--p);font-size:.9rem}
+.rulepack code.sha{display:block;margin-top:6px;font-size:.74rem;word-break:break-all}
+.renew-card{max-width:420px}
+@media (min-width:760px){.buy-grid.three,.dl-grid{grid-template-columns:repeat(3,1fr);gap:20px}}
+@media (max-width:640px){.pcard .price .now{font-size:2.15rem}}
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.5l7.5-1v7H3zM12 4.3L21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.3z" fill="currentColor"/></symbol><symbol id="i-linux" viewBox="0 0 24 24"><path d="M4 6l5 6-5 6M12 18h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-pi" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h3v3H8zM14 9h2M14 12h2M8 15h8M2 9h2M2 13h2M20 9h2M20 13h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<main id="main" class="wrap ls">
 <section id="lossight">
 <h1>Lossight<sup class="tm">&#8482;</sup>: your packet capture, explained</h1>
 <p>Give Lossight a <code>.pcap</code> or <code>.pcapng</code> file and get plain-language findings with the evidence behind each one, as an HTML report you can hand to someone or JSON you can script. It runs on your computer. Your captures and reports are not uploaded anywhere.</p>
@@ -51,31 +162,90 @@
 </section>
 <section id="pricing">
 <h2>Pricing: one-time, no subscription</h2>
-<table>
-<thead><tr><th>Option</th><th>Price</th><th></th></tr></thead>
-<tbody>
-<tr><td><strong>Lossight</strong><br>1 year of rule updates included</td><td><s>$19</s> <strong>$14.99</strong><br>launch price</td><td><a class="btn buy-gated" hidden data-price="l" href="https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg">Buy Lossight, $14.99</a></td></tr>
-<tr><td><strong>PathProbe Pro + Lossight</strong><br>one key for both</td><td>$24.99</td><td><a class="btn buy-gated" hidden data-price="p" href="https://getpathprobe.com/lossight/?price_id=pri_01m9raymacb5ttcny6r11dk88s">Buy Pro + Lossight, $24.99</a></td></tr>
-<tr><td><strong>Lab Bundle + Lossight</strong><br>PathProbe Pro + JackedIN + Lossight</td><td>$34.99</td><td><a class="btn buy-gated" hidden data-price="b" href="https://getpathprobe.com/lossight/?price_id=pri_01m9rayngpe30gh22begy1mtna">Buy Lab Bundle + Lossight, $34.99</a></td></tr>
-</tbody></table>
-<p class="note">Rule updates are included for one year from the day you buy, including if you already own PathProbe Pro. Lossight keeps working after that; only new rule packs stop. Renew rule updates for $6.99 a year on the <a href="/rules/">rule updates page</a>. License delivery may take up to 1 hour after purchase. Check your inbox and spam folder.</p>
-<p class="note"><strong>One license = one computer</strong> (non-transferable). Activate once with internet; after that Lossight works offline.</p>
-<p class="note"><strong>Launch price:</strong> Lossight is $14.99 instead of $19 with code <code>LOSSIGHTLAUNCH</code>, applied automatically when you click Buy Lossight. The bundles are already discounted and do not take the code.</p>
+<ul class="buy-grid three" aria-label="Lossight pricing">
+<li><article class="pcard best" id="buy-lossight">
+<span class="badge">Launch deal</span>
+<div class="pcard-head"><img class="icon" src="/favicon.svg" alt="" width="56" height="56"><div><h3>Lossight<sup class="tm">&#8482;</sup></h3><span class="kind">Standalone pcap analyzer</span></div></div>
+<ul class="benefits">
+<li>1 year of rule updates included</li>
+<li>Full evidence and the HTML report</li>
+<li>JSON and NDJSON output, MCP server</li>
+<li>One license = one computer</li>
+</ul>
+<p class="price"><s><span class="visually-hidden">Regular price </span>$19</s> <span class="now">$14.99</span> <span class="per">one-time</span></p>
+<p class="note-line">Launch price with code <code>LOSSIGHTLAUNCH</code>, applied automatically.</p>
+<p class="try">Try first: free 72-hour full trial.</p>
+<a class="btn buybtn buy-gated" hidden data-price="l" href="https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg">Buy Lossight, $14.99</a>
+</article></li>
+<li><article class="pcard" id="buy-pro-lossight">
+<div class="pcard-head"><img class="icon" src="/favicon.svg" alt="" width="56" height="56"><div><h3>PathProbe Pro + Lossight</h3><span class="kind">One key for both</span></div></div>
+<ul class="benefits">
+<li>PathProbe Pro and Lossight on the same computer</li>
+<li>One key unlocks both</li>
+<li>1 year of Lossight rule updates included</li>
+<li>One license = one computer</li>
+</ul>
+<p class="price"><span class="now">$24.99</span> <span class="per">one-time</span></p>
+<p class="note-line">Bundle price.</p>
+<p class="try">Try first: free 72-hour full trial.</p>
+<a class="btn buybtn buy-gated" hidden data-price="p" href="https://getpathprobe.com/lossight/?price_id=pri_01m9raymacb5ttcny6r11dk88s">Buy Pro + Lossight, $24.99</a>
+</article></li>
+<li><article class="pcard" id="buy-lab-lossight">
+<div class="pcard-head"><span class="icons"><img src="/favicon.svg" alt="" width="48" height="48"><img src="/jackedin/jackedin-logo.png" alt="" width="48" height="48"></span><div><h3>Lab Bundle + Lossight</h3><span class="kind">PathProbe Pro + JackedIN<sup class="tm">&#8482;</sup> + Lossight</span></div></div>
+<ul class="benefits">
+<li>PathProbe Pro, JackedIN and Lossight</li>
+<li>Keys for PathProbe Pro + Lossight and for JackedIN, one computer each</li>
+<li>1 year of Lossight rule updates included</li>
+</ul>
+<p class="price"><span class="now">$34.99</span> <span class="per">one-time</span></p>
+<p class="note-line">Bundle price.</p>
+<p class="try">Try first: free 72-hour full trial.</p>
+<a class="btn buybtn buy-gated" hidden data-price="b" href="https://getpathprobe.com/lossight/?price_id=pri_01m9rayngpe30gh22begy1mtna">Buy Lab Bundle + Lossight, $34.99</a>
+</article></li>
+</ul>
+<ul class="trust" aria-label="Purchase details">
+<li>One-time purchase, no subscription</li>
+<li>Secure checkout by Paddle</li>
+<li>1 license = 1 computer</li>
+<li class="fine">Rule updates are included for one year from the day you buy, including if you already own PathProbe Pro. Lossight keeps working after that; only new rule packs stop. Renew rule updates for $6.99 a year on the <a href="/rules/">rule updates page</a>. License delivery may take up to 1 hour after purchase. Check your inbox and spam folder. Activate once with internet; after that Lossight works offline.</li>
+</ul>
 </section>
 <section id="download">
 <h2>Download</h2>
 <p>Lossight 0.1.0 for Windows 10/11 x64, Linux x64 and Linux arm64 (Raspberry Pi). One program file, no installer. A free 72-hour full trial starts the first time you run it.</p>
-<table>
-<thead><tr><th>File</th><th>Platform</th><th>SHA256</th></tr></thead>
-<tbody>
-<tr><td><a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/lossight-windows-amd64.exe">lossight-windows-amd64.exe</a></td><td>Lossight 0.1.0, Windows 10/11 x64</td><td><code style="word-break:break-all">76aade6e545c897c970f7890fab7986b86883b8a948c2877d9d1742f4949cbf9</code></td></tr>
-<tr><td><a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/lossight-linux-amd64">lossight-linux-amd64</a></td><td>Lossight 0.1.0, Linux x64</td><td><code style="word-break:break-all">cf92fb6cfef0490b2dccfab0067bf4eb87e5ac8eacf954e7052603fd293bf6a4</code></td></tr>
-<tr><td><a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/lossight-linux-arm64">lossight-linux-arm64</a></td><td>Lossight 0.1.0, Linux arm64 (Raspberry Pi)</td><td><code style="word-break:break-all">5828c459dcde140534433bf766e9e853fbf56d13dbc804420757c82769f14630</code></td></tr>
-<tr><td><a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/pathprobe-windows-amd64.exe">pathprobe-windows-amd64.exe</a></td><td>PathProbe 1.3.0, Windows 10/11 x64</td><td><code style="word-break:break-all">96d5594576d2decbb1a81aef22564e654fb1f071127534d335bfce15d8146a54</code></td></tr>
-<tr><td><a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/pathprobe-linux-amd64">pathprobe-linux-amd64</a></td><td>PathProbe 1.3.0, Linux x64</td><td><code style="word-break:break-all">96b9e5302e9df2be15d89f633fe4eaf2bab52a95d80cc7f3fd2472e795247ab1</code></td></tr>
-<tr><td><a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/pathprobe-linux-arm64">pathprobe-linux-arm64</a></td><td>PathProbe 1.3.0, Linux arm64</td><td><code style="word-break:break-all">4eb49f96941f23c01270c57ec0d964f643d3c80dbdf8e90de5a76563d82a429a</code></td></tr>
-</tbody></table>
-<p class="note">PathProbe 1.3.0 is here for PathProbe Pro + Lossight and Lab Bundle + Lossight buyers: it is the PathProbe version that accepts the combined key. On Linux run <code>chmod +x lossight-linux-amd64</code> first. Check files with <code>sha256sum -c --ignore-missing SHA256SUMS</code>: <a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/SHA256SUMS">SHA256SUMS</a>, <a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/SHA256SUMS.sig">SHA256SUMS.sig</a>, <a href="https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.1.0">release page</a>.</p>
+<div class="dl-grid">
+<div class="dlcard">
+<div class="os"><svg aria-hidden="true"><use href="#i-win"/></svg><div><h3>Windows 10/11</h3><span class="kind">x64, one .exe file</span></div></div>
+<p class="file"><code>lossight-windows-amd64.exe</code></p>
+<a class="btn dlbtn" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/lossight-windows-amd64.exe"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Windows</a>
+<details><summary>Verify download</summary><code>SHA256 76aade6e545c897c970f7890fab7986b86883b8a948c2877d9d1742f4949cbf9</code></details>
+</div>
+<div class="dlcard">
+<div class="os"><svg aria-hidden="true"><use href="#i-linux"/></svg><div><h3>Linux</h3><span class="kind">x64</span></div></div>
+<p class="file"><code>lossight-linux-amd64</code></p>
+<a class="btn dlbtn" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/lossight-linux-amd64"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Linux x64</a>
+<details><summary>Verify download</summary><code>SHA256 cf92fb6cfef0490b2dccfab0067bf4eb87e5ac8eacf954e7052603fd293bf6a4</code></details>
+</div>
+<div class="dlcard">
+<div class="os"><svg aria-hidden="true"><use href="#i-pi"/></svg><div><h3>Raspberry Pi</h3><span class="kind">Linux arm64</span></div></div>
+<p class="file"><code>lossight-linux-arm64</code></p>
+<a class="btn dlbtn" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/lossight-linux-arm64"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for arm64</a>
+<details><summary>Verify download</summary><code>SHA256 5828c459dcde140534433bf766e9e853fbf56d13dbc804420757c82769f14630</code></details>
+</div>
+</div>
+<p class="note">On Linux run <code>chmod +x lossight-linux-amd64</code> (or <code>chmod +x lossight-linux-arm64</code>) first. Check files with <code>sha256sum -c --ignore-missing SHA256SUMS</code>: <a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/SHA256SUMS">SHA256SUMS</a>, <a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/SHA256SUMS.sig">SHA256SUMS.sig</a>, <a href="https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.1.0">release page</a>.</p>
+<div class="pp-row" id="pathprobe-130">
+<span class="pp-label">PathProbe 1.3.0</span>
+<a class="btn ghost" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/pathprobe-windows-amd64.exe">Windows 10/11</a>
+<a class="btn ghost" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/pathprobe-linux-amd64">Linux x64</a>
+<a class="btn ghost" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/pathprobe-linux-arm64">Linux arm64</a>
+<details><summary>Verify download</summary><ul class="hashes">
+<li><code>pathprobe-windows-amd64.exe: 96d5594576d2decbb1a81aef22564e654fb1f071127534d335bfce15d8146a54</code></li>
+<li><code>pathprobe-linux-amd64: 96b9e5302e9df2be15d89f633fe4eaf2bab52a95d80cc7f3fd2472e795247ab1</code></li>
+<li><code>pathprobe-linux-arm64: 4eb49f96941f23c01270c57ec0d964f643d3c80dbdf8e90de5a76563d82a429a</code></li>
+</ul></details>
+</div>
+<p class="note">PathProbe 1.3.0 is here for PathProbe Pro + Lossight and Lab Bundle + Lossight buyers: it is the PathProbe version that accepts the combined key.</p>
 </section>
 <section id="quick">
 <h2>Try it in one minute</h2>

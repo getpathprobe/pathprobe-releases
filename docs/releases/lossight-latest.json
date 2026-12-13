@@ -28,5 +28,54 @@
    "sha256": "4eb49f96941f23c01270c57ec0d964f643d3c80dbdf8e90de5a76563d82a429a"
   }
  },
- "sha256sums": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/SHA256SUMS"
+ "sha256sums": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/SHA256SUMS",
+ "downloads_page": "https://getpathprobe.com/lossight/#download",
+ "platforms": {
+  "lossight-windows-amd64.exe": [
+   "windows-10-x64",
+   "windows-11-x64"
+  ],
+  "lossight-linux-amd64": [
+   "linux-x64"
+  ],
+  "lossight-linux-arm64": [
+   "linux-arm64"
+  ],
+  "pathprobe-windows-amd64.exe": [
+   "windows-10-x64",
+   "windows-11-x64"
+  ],
+  "pathprobe-linux-amd64": [
+   "linux-x64"
+  ],
+  "pathprobe-linux-arm64": [
+   "linux-arm64"
+  ]
+ },
+ "checksums_signature_url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/SHA256SUMS.sig",
+ "rule_pack": {
+  "url": "https://getpathprobe.com/rules/lossight-rules-latest.lrp",
+  "version": "2026.12.13.1",
+  "sha256": "10feefa3393f09e038f459c556d2954a349dc2e96938a30d8effbd46d3cd1040"
+ },
+ "buy": {
+  "lossight": {
+   "price": "19.00",
+   "launch_price": "14.99",
+   "launch_code": "LOSSIGHTLAUNCH",
+   "buy_url": "https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg"
+  },
+  "pathprobe-pro-lossight": {
+   "price": "24.99",
+   "buy_url": "https://getpathprobe.com/lossight/?price_id=pri_01m9raymacb5ttcny6r11dk88s"
+  },
+  "lab-bundle-lossight": {
+   "price": "34.99",
+   "buy_url": "https://getpathprobe.com/lossight/?price_id=pri_01m9rayngpe30gh22begy1mtna"
+  },
+  "lossight-rules-renewal": {
+   "price": "6.99",
+   "buy_url": "https://getpathprobe.com/rules/?price_id=pri_01m9razafspgq5wr2bf1q2d4m6"
+  }
+ }
 }
