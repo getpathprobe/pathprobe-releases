@@ -162,4 +162,10 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://getpathprobe.com/lossight/</loc>
+  </url>
+  <url>
+    <loc>https://getpathprobe.com/rules/</loc>
+  </url>
 </urlset>
