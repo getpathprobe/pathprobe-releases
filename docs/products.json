@@ -102,8 +102,13 @@
       "currency": "USD",
       "billing": "one-time",
       "product_url": "https://getpathprobe.com/lossight/",
-      "buy_url": "https://getpathprobe.com/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg",
-      "license": "one key, one computer; 1 year of rule updates included"
+      "buy_url": "https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg",
+      "license": "one key, one computer; 1 year of rule updates included",
+      "launch_price": "14.99",
+      "launch_code": "LOSSIGHTLAUNCH",
+      "launch_code_note": "applied automatically by buy_url; $4.01 off the $19 price",
+      "download_url": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.1.0",
+      "platforms": ["windows-10-x64", "windows-11-x64", "linux-x64", "linux-arm64"]
     },
     {
       "id": "pathprobe-pro-lossight",
@@ -112,7 +117,7 @@
       "currency": "USD",
       "billing": "one-time",
       "product_url": "https://getpathprobe.com/lossight/",
-      "buy_url": "https://getpathprobe.com/?price_id=pri_01m9raymacb5ttcny6r11dk88s",
+      "buy_url": "https://getpathprobe.com/lossight/?price_id=pri_01m9raymacb5ttcny6r11dk88s",
       "license": "one key, one computer"
     },
     {
@@ -122,7 +127,7 @@
       "currency": "USD",
       "billing": "one-time",
       "product_url": "https://getpathprobe.com/lossight/",
-      "buy_url": "https://getpathprobe.com/?price_id=pri_01m9rayngpe30gh22begy1mtna",
+      "buy_url": "https://getpathprobe.com/lossight/?price_id=pri_01m9rayngpe30gh22begy1mtna",
       "license": "keys for PathProbe Pro+Lossight and JackedIN, one computer each"
     },
     {
@@ -132,7 +137,7 @@
       "currency": "USD",
       "billing": "one-time",
       "product_url": "https://getpathprobe.com/rules/",
-      "buy_url": "https://getpathprobe.com/?price_id=pri_01m9razafspgq5wr2bf1q2d4m6",
+      "buy_url": "https://getpathprobe.com/rules/?price_id=pri_01m9razafspgq5wr2bf1q2d4m6",
       "license": "extends rule updates by one year"
     }
   ],
