@@ -81,7 +81,7 @@ The PuTTY manual documents `plink -m` as reading a command file, and says that m
 
 `jackedin exec` (and the MCP `exec` tool) sends one command, waits until the prompt on `router1` is back, then sends the next. Optional `--json` reports whether each command succeeded. If you already have PuTTY sessions, JackedIN can import them.
 
-Keep plink for Git and for a single remote command on a Unix server. Use JackedIN for device CLI, serial consoles, and agents. Since 1.2.2: human approval before any change (show-type commands run freely; the agent cannot approve a change itself), and jackedin plink accepts the common PuTTY plink flags.
+Keep plink for Git and for a single remote command on a Unix server. Use JackedIN for device CLI, serial consoles, and agents. Since 1.2.2: over MCP and the local API, a person approves changes (show-type commands run freely; the agent cannot approve a change itself). `jackedin exec` and `jackedin plink` run from a shell are not gated; an agent that calls them directly can run write commands. jackedin plink accepts common PuTTY plink flags such as -ssh, -P, -l, -pw, -pwfile, -i, -batch, -m and -hostkey. The long forms --hostkey, --accept-new and --trust-host-key are not supported yet, and plink mode returns 0 or 1 rather than the remote command's exit code.
 
 ### Local API and MCP
 
@@ -112,7 +112,7 @@ Client snippet (Cursor, Claude Desktop, and other stdio clients):
 }
 ```
 
-Shipped in 1.2.2: in AI sessions (MCP and the local API), show-type commands run freely. A command that changes something runs only after a person approves it in the window or on the jackedin headless terminal. A denial or 60 seconds with no answer means it is not sent. The agent can never approve itself. Treat “human approval before any change” as the headline.
+Shipped in 1.2.2: in AI sessions (MCP and the local API), show-type commands run freely. A command that changes something runs only after a person approves it in the window or on the jackedin headless terminal. A denial or 60 seconds with no answer means it is not sent. The agent can never approve itself. `jackedin exec` and `jackedin plink` run from a shell are not gated; an agent that calls them directly can run write commands. Treat “human approval before a change over MCP or the local API” as the headline.
 
 ### Downloads and checksums
 

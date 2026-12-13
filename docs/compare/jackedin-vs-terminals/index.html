@@ -160,7 +160,7 @@
 <tr><th>Serial console</th><td>Yes, in PuTTY.</td><td>Not a first-class SuperPuTTY feature in the official docs we reviewed — SuperPuTTY’s job is to host PuTTY (and optional other tools).</td><td>Yes, as part of the commercial client.</td><td>Yes, as part of the Windows toolbox.</td><td>Built-in serial (COM / <code>/dev/tty*</code>), defaults 9600 8N1, plus <code>jackedin ports</code>.</td></tr>
 <tr><th>Tabs / sessions</th><td>One window per session in classic PuTTY.</td><td>Tabs, docking layouts, session import/export.</td><td>Mature session management — a common reason shops already pay for it.</td><td>Session management plus a large set of extra tools.</td><td>Tabs, split panes, a saved-session tree, recents, reconnect. Can import PuTTY, SecureCRT, MobaXterm, and SSH-config sessions.</td></tr>
 <tr><th>Sending commands</th><td>plink can send a command or a file. On a slow console, a whole file can land faster than the device can swallow it.</td><td>A command bar and script editor pass keystrokes or a list through to the embedded session. Official docs do not describe wait-for-prompt.</td><td>Long-standing commercial scripting.</td><td>Macros and a broad Windows feature set.</td><td>Prompt-gated: send a command, wait until the device prompt is back, then send the next. Line/character delays, pager handling, vendor profiles (Junos, Cisco IOS/NX-OS, Arista, Nokia, MikroTik, and more).</td></tr>
-<tr><th>Automation</th><td>plink in scripts.</td><td>A simple scripting language for basic tasks.</td><td>Commercial scripting and support.</td><td>Macros and tooling on Windows.</td><td>CLI with JSON, fleet (with dry-run), backup/diff, SFTP, a token-protected localhost API (off by default), an MCP server, a Python client, and a Nornir plugin. In AI sessions, a command that changes something runs only after a person approves it.</td></tr>
+<tr><th>Automation</th><td>plink in scripts.</td><td>A simple scripting language for basic tasks.</td><td>Commercial scripting and support.</td><td>Macros and tooling on Windows.</td><td>CLI with JSON, fleet (with dry-run), backup/diff, SFTP, a token-protected localhost API (off by default), an MCP server, a Python client, and a Nornir plugin. In MCP and local API sessions, a command that changes something runs only after a person approves it.</td></tr>
 <tr><th>Extra protocols</th><td>SSH, Telnet, serial, plus related PuTTY tools.</td><td>Can also host RDP and, optionally, VNC, MinTTY, PowerShell, or KiTTY.</td><td>See VanDyke’s feature list.</td><td>SSH, Telnet, RDP, VNC, X11, and more on Windows.</td><td>SSH, Telnet, serial, and SFTP. No RDP, VNC, or X server.</td></tr>
 </tbody>
 </table>
@@ -254,7 +254,7 @@
 <th scope="row">AI agents (MCP)</th>
 <td>Not described on the official SecureCRT page we checked</td>
 <td>Not described on the official PuTTY pages we checked</td>
-<td><code>jackedin mcp</code>, a stdio MCP server that dials 127.0.0.1 only. Since 1.2.2, in AI sessions a command that changes something runs only after a person approves it.</td>
+<td><code>jackedin mcp</code>, a stdio MCP server that dials 127.0.0.1 only. Since 1.2.2, in MCP and local API sessions a command that changes something runs only after a person approves it.</td>
 </tr>
 <tr>
 <th scope="row">Session import</th>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Using JackedIN with AI agents | JackedIN</title>
-<meta name="description" content="How JackedIN waits for the device prompt, returns complete output over MCP, and requires human approval before any change.">
+<meta name="description" content="How JackedIN waits for the device prompt, returns complete output over MCP, and requires human approval before a change over MCP or the local API.">
 <link rel="canonical" href="https://getpathprobe.com/jackedin/ai-agents/">
 <link rel="alternate" type="text/plain" href="https://getpathprobe.com/jackedin/llms.txt" title="JackedIN llms.txt">
 <link rel="icon" href="/jackedin/favicon.png">
@@ -13,12 +13,12 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="JackedIN">
 <meta property="og:title" content="Using JackedIN with AI agents">
-<meta property="og:description" content="How JackedIN waits for the device prompt, returns complete output over MCP, and requires human approval before any change.">
+<meta property="og:description" content="How JackedIN waits for the device prompt, returns complete output over MCP, and requires human approval before a change over MCP or the local API.">
 <meta property="og:url" content="https://getpathprobe.com/jackedin/ai-agents/">
 <meta property="og:image" content="https://getpathprobe.com/media/jackedin-promo-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Using JackedIN with AI agents">
-<meta name="twitter:description" content="How JackedIN waits for the device prompt, returns complete output over MCP, and requires human approval before any change.">
+<meta name="twitter:description" content="How JackedIN waits for the device prompt, returns complete output over MCP, and requires human approval before a change over MCP or the local API.">
 <meta name="twitter:image" content="https://getpathprobe.com/media/jackedin-promo-poster.jpg">
 </head>
 <body>
@@ -27,7 +27,7 @@
 
 <main class="wrap">
 <article>
-<p class="note">This page describes JackedIN 1.4.2. Human approval before any change is included (since 1.2.2).</p>
+<p class="note">This page describes JackedIN 1.4.2. Human approval before a change over MCP or the local API is included (since 1.2.2).</p>
 
 <h1>Using JackedIN with AI agents</h1>
 
@@ -66,7 +66,7 @@
 <li>A command that changes something waits until a person approves it in the window or, for <code>jackedin headless</code>, by typing <code>allow</code> on the terminal. A denial, or 60 seconds with no answer, means it is not sent.</li>
 <li>The agent can never approve itself. There is no MCP tool or API field that grants approval.</li>
 </ul>
-<p>This is a Pro feature, included with the 72-hour trial and with a license. <code>jackedin exec</code> and the window itself are not limited by it.</p>
+<p>This is a Pro feature, included with the 72-hour trial and with a license. <code>jackedin exec</code> and the window itself are not limited by it. <code>jackedin exec</code> and <code>jackedin plink</code> run from a shell are not gated; an agent that calls them directly can run write commands.</p>
 
 <h2 id="the-problem">The problem agents hit</h2>
 
@@ -97,7 +97,7 @@
 <p>Plink is a fine, free SSH command-line tool. It is the wrong shape for an AI agent talking to a switch.</p>
 <p>The PuTTY manual documents <code>plink -m</code> as reading a command file, and says that multi-line files are known not to work with certain embedded servers, such as Cisco routers. Plink can also take commands on stdin. In both cases it does not wait for the device prompt or page through <code>--More--</code>. The usual workaround is <code>timeout</code>, <code>pause</code>, or <code>sleep</code> between lines.</p>
 <p><code>jackedin exec</code> (and the MCP <code>exec</code> tool) sends one command, waits until the prompt on <code>router1</code> is back, then sends the next. Optional <code>--json</code> reports whether each command succeeded. If you already have PuTTY sessions, JackedIN can import them.</p>
-<p>Keep plink for Git and for a single remote command on a Unix server. Use JackedIN for device CLI, serial consoles, and agents. Since 1.2.2, <code>jackedin plink</code> accepts the common PuTTY plink flags, so a script can switch by changing one word, and agents get human approval before any change.</p>
+<p>Keep plink for Git and for a single remote command on a Unix server. Use JackedIN for device CLI, serial consoles, and agents. Since 1.2.2, <code>jackedin plink</code> accepts common PuTTY plink flags such as <code>-ssh</code>, <code>-P</code>, <code>-l</code>, <code>-pw</code>, <code>-pwfile</code>, <code>-i</code>, <code>-batch</code>, <code>-m</code> and <code>-hostkey</code>. The long forms <code>--hostkey</code>, <code>--accept-new</code> and <code>--trust-host-key</code> are not supported yet, and plink mode returns 0 or 1 rather than the remote command's exit code.</p>
 <p>Comparing terminals side by side? See <a href="/compare/jackedin-vs-terminals/">JackedIN vs PuTTY, SecureCRT, SuperPuTTY and MobaXterm</a>.</p>
 
 <h2 id="json">JSON output</h2>
@@ -143,7 +143,7 @@
 </ul>
 
 <h2 id="coming-next">Human approval before any change, in short</h2>
-<p>The same rule as the headline above, shipped in 1.2.2: in AI sessions, show-type commands run freely; a command that changes something waits for a person; the agent cannot approve its own change.</p>
+<p>The same rule as the headline above, shipped in 1.2.2: in AI sessions over MCP or the local API, show-type commands run freely; a command that changes something waits for a person; the agent cannot approve its own change.</p>
 
 <h2 id="try-it">Try it</h2>
 <p>Download: <a href="/jackedin/#download">getpathprobe.com/jackedin/#download</a><br>
