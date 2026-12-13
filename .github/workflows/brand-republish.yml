@@ -1,0 +1,68 @@
+name: brand-republish
+# Re-creates ONE existing release under the Actions bot: same tag, same name/body/flags/assets.
+on:
+  workflow_dispatch:
+    inputs:
+      phase:    { description: "create (draft only) or swap (verify draft, delete old release object, publish draft)", required: true }
+      tag:      { description: "existing tag, e.g. v1.4.2", required: true }
+      sha256s:  { description: "expected sha256 list (sha256sum format) from the verified backup", required: true }
+      draft_id: { description: "swap phase: id of the bot-authored draft", required: false, default: "" }
+      latest:   { description: "true only for the release that is currently Latest", required: false, default: "false" }
+permissions:
+  contents: write
+concurrency: brand-republish
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+      PHASE: ${{ inputs.phase }}
+      EXPECTED: ${{ inputs.sha256s }}
+      DRAFT_ID: ${{ inputs.draft_id }}
+      LATEST: ${{ inputs.latest }}
+    steps:
+      - name: create draft
+        if: ${{ inputs.phase == 'create' }}
+        run: |
+          set -euo pipefail
+          mkdir work && cd work
+          printf '%s\n' "$EXPECTED" > expected.txt
+          gh api "repos/$R/releases/tags/$TAG" > old.json
+          [ "$(jq -r .draft old.json)" = "false" ]
+          gh release download "$TAG" -R "$R" -D assets
+          (cd assets && sha256sum -c ../expected.txt)
+          test "$(ls assets | wc -l)" = "$(grep -c . expected.txt)"
+          test "$(jq '.assets|length' old.json)" = "$(grep -c . expected.txt)"
+          jq -j '.body // ""' old.json > body.md
+          NEW=$(gh api -X POST "repos/$R/releases" -f tag_name="$TAG" -f name="$(jq -r .name old.json)" -F body=@body.md -F draft=true -F prerelease="$(jq -r .prerelease old.json)" -f make_latest=false --jq .id)
+          echo "new draft id: $NEW"
+          jq -c '.assets[]|{name,label,content_type}' old.json | while read -r a; do
+            n=$(jq -r .name <<<"$a"); l=$(jq -r '.label // ""' <<<"$a"); ct=$(jq -r .content_type <<<"$a")
+            q="name=$(jq -rn --arg v "$n" '$v|@uri')"; [ -n "$l" ] && q="$q&label=$(jq -rn --arg v "$l" '$v|@uri')"
+            gh api -X POST "https://uploads.github.com/repos/$R/releases/$NEW/assets?$q" -H "Content-Type: $ct" --input "assets/$n" > /dev/null
+          done
+          gh api "repos/$R/releases/$NEW" --jq '"draft author=\(.author.login) assets=\(.assets|length) uploaders=\([.assets[].uploader.login]|unique|join(","))"'
+      - name: swap
+        if: ${{ inputs.phase == 'swap' }}
+        run: |
+          set -euo pipefail
+          mkdir work && cd work
+          printf '%s\n' "$EXPECTED" > expected.txt
+          gh api "repos/$R/releases/$DRAFT_ID" > new.json
+          [ "$(jq -r .draft new.json)" = "true" ]; [ "$(jq -r .tag_name new.json)" = "$TAG" ]; [ "$(jq -r .author.login new.json)" = "github-actions[bot]" ]
+          gh api "repos/$R/releases/tags/$TAG" > old.json
+          OLD=$(jq -r .id old.json); [ "$OLD" != "$DRAFT_ID" ]; [ "$(jq -r .draft old.json)" = "false" ]
+          test "$(jq '.assets|length' new.json)" = "$(grep -c . expected.txt)"
+          mkdir chk
+          jq -r '.assets[]|"\(.id) \(.name)"' new.json | while read -r id n; do gh api -H "Accept: application/octet-stream" "repos/$R/releases/assets/$id" > "chk/$n"; done
+          (cd chk && sha256sum -c ../expected.txt)
+          [ "$(jq -r .name old.json)" = "$(jq -r .name new.json)" ]; [ "$(jq -r .body old.json)" = "$(jq -r .body new.json)" ]; [ "$(jq -r .prerelease old.json)" = "$(jq -r .prerelease new.json)" ]
+          TAGSHA=$(gh api "repos/$R/git/ref/tags/$TAG" --jq .object.sha)
+          echo "tag sha before: $TAGSHA; deleting old release object $OLD (tag kept)"
+          gh api -X DELETE "repos/$R/releases/$OLD"
+          ok=0; for i in 1 2 3 4 5; do if gh api -X PATCH "repos/$R/releases/$DRAFT_ID" -F draft=false -f make_latest="$LATEST" --jq '"published author=\(.author.login) tag=\(.tag_name) at=\(.published_at)"'; then ok=1; break; fi; sleep 1; done
+          [ $ok = 1 ] || { echo "PUBLISH FAILED - draft $DRAFT_ID kept, restore needed"; exit 1; }
+          echo "tag sha after: $(gh api "repos/$R/git/ref/tags/$TAG" --jq .object.sha)"
+
