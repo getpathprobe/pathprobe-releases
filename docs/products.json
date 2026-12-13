@@ -94,6 +94,46 @@
       "product_url": "https://getpathprobe.com/bundle/",
       "buy_url": "https://getpathprobe.com/?price_id=pri_01m7zv0x1kseffzmw4cn261bcn",
       "license": "two keys, one computer each"
+    },
+    {
+      "id": "lossight",
+      "name": "Lossight",
+      "price": "19.00",
+      "currency": "USD",
+      "billing": "one-time",
+      "product_url": "https://getpathprobe.com/lossight/",
+      "buy_url": "https://getpathprobe.com/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg",
+      "license": "one key, one computer; 1 year of rule updates included"
+    },
+    {
+      "id": "pathprobe-pro-lossight",
+      "name": "PathProbe Pro + Lossight",
+      "price": "24.99",
+      "currency": "USD",
+      "billing": "one-time",
+      "product_url": "https://getpathprobe.com/lossight/",
+      "buy_url": "https://getpathprobe.com/?price_id=pri_01m9raymacb5ttcny6r11dk88s",
+      "license": "one key, one computer"
+    },
+    {
+      "id": "lab-bundle-lossight",
+      "name": "Lab Bundle + Lossight (PathProbe Pro + JackedIN + Lossight)",
+      "price": "34.99",
+      "currency": "USD",
+      "billing": "one-time",
+      "product_url": "https://getpathprobe.com/lossight/",
+      "buy_url": "https://getpathprobe.com/?price_id=pri_01m9rayngpe30gh22begy1mtna",
+      "license": "keys for PathProbe Pro+Lossight and JackedIN, one computer each"
+    },
+    {
+      "id": "lossight-rules-renewal",
+      "name": "Lossight rule updates, 1 year",
+      "price": "6.99",
+      "currency": "USD",
+      "billing": "one-time",
+      "product_url": "https://getpathprobe.com/rules/",
+      "buy_url": "https://getpathprobe.com/?price_id=pri_01m9razafspgq5wr2bf1q2d4m6",
+      "license": "extends rule updates by one year"
     }
   ],
   "refunds": "https://getpathprobe.com/refund.html",

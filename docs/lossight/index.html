@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lossight — pcap analyzer, plain-language findings, from $19</title>
+<meta name="description" content="Lossight reads a pcap or pcapng and explains what it found, offline on your computer. $19 one-time with one year of rule updates.">
+<link rel="canonical" href="https://getpathprobe.com/lossight/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark"><link rel="stylesheet" href="/pp-chrome.css"><link rel="stylesheet" href="/pp.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "PathProbe Lossight",
+ "description": "Offline pcap and pcapng analyzer that turns a capture into plain-language findings. $19 one-time with one year of rule updates.",
+ "url": "https://getpathprobe.com/lossight/",
+ "brand": {
+  "@type": "Brand",
+  "name": "PathProbe"
+ },
+ "offers": {
+  "@type": "Offer",
+  "price": "19.00",
+  "priceCurrency": "USD",
+  "availability": "https://schema.org/PreOrder",
+  "url": "https://getpathprobe.com/lossight/",
+  "seller": {
+   "@type": "Organization",
+   "name": "PathProbe",
+   "url": "https://getpathprobe.com/"
+  }
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="bar"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34"><strong>PathProbe</strong></a><nav aria-label="Main"><ul><li class="keep"><a href="/#tap">Inline tap <span class="tagnew">New</span></a></li><li><a href="/#features">Features</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#download">Download</a></li><li><a href="/bundle/">Lab Bundle</a></li><li><a href="/jackedin/">JackedIN</a></li><li><a href="/blog/">Blog</a></li><li><a href="/tools/">Tools</a></li><li><a href="/compare/">Compare</a></li><li><a href="https://www.youtube.com/@BeenThere.BuiltThat">Tutorials</a></li><li><a href="/feedback/?product=pathprobe">Feedback</a></li><li><a href="mailto:service@getpathprobe.com">Support</a></li><li class="keep"><a href="/#pricing" class="cta">Buy Pro</a></li></ul></nav></div></header>
+<main id="main" class="wrap">
+<section id="lossight">
+<h1>Lossight<sup class="tm">&#8482;</sup>: your packet capture, explained</h1>
+<p>Give Lossight a <code>.pcap</code> or <code>.pcapng</code> file and get plain-language findings with the evidence behind each one, as an HTML report you can hand to someone or JSON you can script. It runs on your computer. Your captures and reports are not uploaded anywhere.</p>
+<ul>
+<li><strong>No admin rights, no Npcap, no Wireshark needed.</strong> One program file for Windows 10/11 (x64) or Linux (x64 and arm64, including Raspberry Pi).</li>
+<li><strong>Free to try:</strong> the free version analyzes your capture and shows a findings summary. The full evidence and the HTML report need a license.</li>
+<li><strong>Private by default:</strong> reports redact addresses unless you ask otherwise.</li>
+<li><strong>Built for scripts and AI agents:</strong> <code>--json</code>, <code>--ndjson</code>, <code>--fail-on</code> exit codes for CI, and an MCP server (<code>lossight mcp</code>).</li>
+<li><strong>Signed rule updates:</strong> detection rules arrive as signed packs, and <code>lossight verify</code> checks a report was not altered.</li>
+<li>VLAN filtering, VXLAN and Geneve decapsulation, custom policies, saved profiles, and MAC vendor lookup.</li>
+</ul>
+</section>
+<section id="pricing">
+<h2>Pricing: one-time, no subscription</h2>
+<table>
+<thead><tr><th>Option</th><th>Price</th><th></th></tr></thead>
+<tbody>
+<tr><td><strong>Lossight</strong><br>1 year of rule updates included</td><td>$19</td><td><a class="btn buy-gated" hidden data-price="l" href="https://getpathprobe.com/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg">Buy Lossight, $19</a></td></tr>
+<tr><td><strong>PathProbe Pro + Lossight</strong><br>one key for both</td><td>$24.99</td><td><a class="btn buy-gated" hidden data-price="p" href="https://getpathprobe.com/?price_id=pri_01m9raymacb5ttcny6r11dk88s">Buy Pro + Lossight, $24.99</a></td></tr>
+<tr><td><strong>Lab Bundle + Lossight</strong><br>PathProbe Pro + JackedIN + Lossight</td><td>$34.99</td><td><a class="btn buy-gated" hidden data-price="b" href="https://getpathprobe.com/?price_id=pri_01m9rayngpe30gh22begy1mtna">Buy Lab Bundle + Lossight, $34.99</a></td></tr>
+</tbody></table>
+<p class="note">Rule updates are included for one year from the day you buy, including if you already own PathProbe Pro. Lossight keeps working after that; only new rule packs stop. Renew rule updates for $6.99 a year on the <a href="/rules/">rule updates page</a>. License delivery may take up to 1 hour after purchase. Check your inbox and spam folder.</p>
+<p class="note"><strong>One license = one computer</strong> (non-transferable). Activate once with internet; after that Lossight works offline.</p>
+<!-- GO-LIVE: show LOSSIGHTLAUNCH price here only after Jack approves enabling the discount ($4.01 off the $19 price = $14.99). -->
+</section>
+<section id="download" hidden>
+<h2>Download</h2>
+<!-- GO-LIVE: fill from the published getpathprobe/pathprobe-releases Lossight release (file names + SHA256), remove hidden. -->
+<p>Windows 10/11 x64, Linux x64, Linux arm64. Verify the SHA256 on the release page.</p>
+</section>
+<section id="quick">
+<h2>Try it in one minute</h2>
+<pre>lossight analyze capture.pcapng --report report.html
+lossight analyze capture.pcapng --json --fail-on high</pre>
+<p>Exit codes: 0 nothing at or above <code>--fail-on</code>, 1 findings, 2 input error, 3 license needed for the full detail.</p>
+<p><em>Use only on captures you are authorized to analyze.</em></p>
+</section>
+<p>Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns. See <a href="https://www.paddle.com/legal/checkout-buyer-terms">Paddle's Checkout Buyer Terms</a>.</p>
+</main>
+<footer class="site"><div class="inner"><div class="cols"><div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><strong>PathProbe</strong></a><p>Command-line network testing for Linux, Windows and Raspberry Pi.</p></div><div><h4>Product</h4><ul><li><a href="/#tap">Inline tap</a></li><li><a href="/#features">Features</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#download">Download</a></li><li><a href="/tap-guide.html">Tap guide</a></li><li><a href="/bundle/">Lab Bundle</a></li></ul></div><div><h4>Learn</h4><ul><li><a href="/blog/">Blog</a></li><li><a href="https://www.youtube.com/@BeenThere.BuiltThat" rel="me noopener">YouTube: Been There, Built That</a></li><li><a href="https://hackaday.io/pathprobe.dev" rel="me noopener">Hackaday</a></li><li><a href="/techradiopass/">Tech Radio Pass (ham exam prep)</a></li><li><a href="/jackedin/">JackedIN</a></li></ul></div><div><h4>Support</h4><ul><li><a href="/feedback/?product=pathprobe">Leave feedback / Report a problem</a></li><li><a href="mailto:service@getpathprobe.com">service@getpathprobe.com</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/terms.html">Terms</a></li></ul></div></div><div class="badges" style="margin:18px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:14px"><a href="https://fazier.com/launches/getpathprobe.com" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width=120 alt="Fazier badge" /></a><span class="btbt-follow">Follow: <a href="https://x.com/BTBTchannel" target="_blank" rel="noopener">X @BTBTchannel</a> · <a href="https://www.youtube.com/@BeenThere.BuiltThat" target="_blank" rel="noopener">YouTube: Been There, Built That</a></span></div><div class="legal"><span>© 2026 PathProbe. All rights reserved. JackedIN, PathProbe and Tech Radio Pass and the JackedIN logo are trademarks of PathProbe.</span><span>Payments by Paddle.com, Merchant of Record.</span></div></div></footer>
+<script>
+// GO-LIVE SWITCH: keep false until Jack approves launch. While false, buy buttons stay hidden and Paddle.js is not loaded.
+var SALES_ENABLED = false;
+if (SALES_ENABLED) {
+  document.querySelectorAll(".buy-gated").forEach(function (el) { el.hidden = false; });
+  var s = document.createElement("script");
+  s.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+  s.onload = function () {
+    var PRICES = {"l": "pri_01m9rayk9hhrqpw7dxyvannxgg", "p": "pri_01m9raymacb5ttcny6r11dk88s", "b": "pri_01m9rayngpe30gh22begy1mtna"};
+    var ALLOWED = {};
+    Object.keys(PRICES).forEach(function (k) { ALLOWED[PRICES[k]] = true; });
+    Paddle.Initialize({ token: "live_9b8a5e5f51fc332803a10dc562e" });
+    function openCheckout(priceId, ev) {
+      if (ev) ev.preventDefault();
+      if (!ALLOWED[priceId]) return;
+      var code = new URLSearchParams(window.location.search).get("code");
+      var opts = { items: [{ priceId: priceId, quantity: 1 }], settings: { displayMode: "overlay", theme: "light", successUrl: "https://getpathprobe.com/thanks-lossight.html" } };
+      if (code) { opts.discountCode = code; }
+      Paddle.Checkout.open(opts);
+    }
+    document.querySelectorAll("[data-price]").forEach(function (el) {
+      el.addEventListener("click", function (e) { openCheckout(PRICES[el.getAttribute("data-price")], e); });
+    });
+    var q = new URLSearchParams(window.location.search);
+    if (!q.get("_ptxn")) { var pid = q.get("price_id") || q.get("priceId"); if (pid && ALLOWED[pid]) openCheckout(pid); }
+  };
+  document.head.appendChild(s);
+}
+</script>
+<script src="/pp-track.js" data-product="pathprobe" data-sub="1" defer></script>
+</body></html>
