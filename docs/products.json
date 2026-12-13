@@ -1,0 +1,104 @@
+{
+  "catalog_version": "2026-12-12",
+  "seller": {
+    "name": "PathProbe",
+    "url": "https://getpathprobe.com/",
+    "support_email": "service@getpathprobe.com"
+  },
+  "merchant_of_record": "Paddle.com",
+  "currency": "USD",
+  "purchase": {
+    "method": "Paddle overlay checkout opened by the buy_url in a browser with JavaScript",
+    "purchase_api": null,
+    "agent_can_complete_payment_alone": false,
+    "note": "Checkout is Paddle (Paddle.com is the Merchant of Record). Each buy link is a normal URL, but it opens the Paddle checkout only in a browser that runs JavaScript; without JavaScript the link shows the product page. There is no purchase API. Checkout asks for an email address, country and payment details, so a person has to approve and pay. License delivery may take up to 1 hour after purchase and is sent by email to the address used at checkout.",
+    "human_purchase_guide": "https://getpathprobe.com/buy/"
+  },
+  "license_delivery": {
+    "channel": "email",
+    "timing": "may take up to 1 hour after purchase",
+    "note": "The key is emailed to the address entered at checkout. An agent can activate a key from the command line only after it can read that email."
+  },
+  "products": [
+    {
+      "id": "pathprobe-free",
+      "name": "PathProbe Free",
+      "price": "0",
+      "currency": "USD",
+      "product_url": "https://getpathprobe.com/",
+      "download_url": "https://getpathprobe.com/#download",
+      "tags": [
+        "JSON output",
+        "Command line"
+      ]
+    },
+    {
+      "id": "pathprobe-pro",
+      "name": "PathProbe Pro",
+      "price": "9.99",
+      "currency": "USD",
+      "billing": "one-time",
+      "trial": "72-hour free Pro trial",
+      "product_url": "https://getpathprobe.com/",
+      "buy_url": "https://getpathprobe.com/?price_id=pri_01m73ekxcrj5517ar1aqrw71rg",
+      "license": "1 license = 1 computer; activate with: pathprobe license activate --key <key>",
+      "tags": [
+        "MCP supported (Pro)",
+        "JSON output",
+        "Command line"
+      ]
+    },
+    {
+      "id": "jackedin",
+      "name": "JackedIN",
+      "price": "19.00",
+      "currency": "USD",
+      "billing": "one-time (launch price; regular 29.00)",
+      "trial": "72-hour full trial, no card",
+      "product_url": "https://getpathprobe.com/jackedin/",
+      "buy_url": "https://getpathprobe.com/jackedin/?price_id=pri_01m73ekya7brknq24zg2jsntd0",
+      "license": "1 license = 1 computer; activate with: jackedin license activate <key>",
+      "interfaces": [
+        "desktop window",
+        "CLI",
+        "localhost API (off by default, token-protected)",
+        "stdio MCP server (jackedin mcp)"
+      ],
+      "mcp_registry": "com.getpathprobe/jackedin",
+      "tags": [
+        "AI-agent ready",
+        "MCP supported",
+        "Interactive (desktop window)",
+        "JSON output"
+      ]
+    },
+    {
+      "id": "lab-bundle",
+      "name": "Lab Bundle: PathProbe Pro + JackedIN",
+      "price": "24.99",
+      "currency": "USD",
+      "billing": "one-time",
+      "product_url": "https://getpathprobe.com/bundle/",
+      "buy_url": "https://getpathprobe.com/?price_id=pri_01m7zv0x1kseffzmw4cn261bcn",
+      "license": "two keys, one computer each"
+    },
+    {
+      "id": "tech-radio-pass",
+      "name": "Tech Radio Pass",
+      "price": "9.00",
+      "currency": "USD",
+      "billing": "one-time",
+      "product_url": "https://getpathprobe.com/techradiopass/",
+      "buy_url": "https://getpathprobe.com/techradiopass/?price_id=pri_01m81zdb0tsf7v20w28tk14erc",
+      "other_stores": [
+        "https://techradiopass.gumroad.com/l/mjgimi"
+      ],
+      "license": "quiz-app key, 1 key = 1 device; personal download link capped at 3 downloads",
+      "tags": [
+        "Interactive (free browser practice exam and offline quiz app)"
+      ]
+    }
+  ],
+  "refunds": "https://getpathprobe.com/refund.html",
+  "terms": "https://getpathprobe.com/terms.html"
+}

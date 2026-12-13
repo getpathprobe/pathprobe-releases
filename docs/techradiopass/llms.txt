@@ -1,0 +1,23 @@
+# Tech Radio Pass
+
+> Study kit for the US amateur radio Technician (Element 2) exam, 2026-2030 NCVEC question pool. All 409 questions explained, 12 practice exams, 45 quick quizzes, cheat sheets, an offline quiz app and an Anki deck. $9 USD one-time download.
+
+Product page: https://getpathprobe.com/techradiopass/
+Buy link (opens Paddle checkout in a browser with JavaScript): https://getpathprobe.com/techradiopass/?price_id=pri_01m81zdb0tsf7v20w28tk14erc
+Also sold on Gumroad: https://techradiopass.gumroad.com/l/mjgimi
+Free interactive 35-question practice exam: https://getpathprobe.com/techradiopass/practice/
+Support: service@getpathprobe.com
+
+Checkout is Paddle (Paddle.com is the Merchant of Record). Each buy link is a normal URL, but it opens the Paddle checkout only in a browser that runs JavaScript; without JavaScript the link shows the product page. There is no purchase API. Checkout asks for an email address, country and payment details, so a person has to approve and pay. License delivery may take up to 1 hour after purchase and is sent by email to the address used at checkout.
+
+After purchase, the personal download link and quiz-app license key arrive by email from service@getpathprobe.com. The quiz app needs the key and a one-time online activation; 1 key = 1 device (one browser). 3 downloads per order.
+
+Tech Radio Pass is independent and is not affiliated with, endorsed by, or sponsored by the FCC, the ARRL or the NCVEC.
+
+## Links
+
+- [End User License Agreement](https://getpathprobe.com/techradiopass/EULA.txt)
+- [Purchase guide](https://getpathprobe.com/buy/)
+- [Machine-readable catalog](https://getpathprobe.com/products.json)
+- [Refunds](https://getpathprobe.com/refund.html)
+- [Site-wide llms.txt](https://getpathprobe.com/llms.txt)
