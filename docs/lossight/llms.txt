@@ -21,7 +21,8 @@ Buy (opens the Paddle checkout in a browser that runs JavaScript; a person appro
 
 The license key is emailed after payment (delivery may take up to 1 hour). Activate: `lossight license activate --key <key>`.
 
-Downloads (0.1.0): https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.1.0
+Downloads (0.2.0): https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.2.0
+What's new in 0.2.0: weak or outdated encryption per client (TLS, SSH, QUIC), cleartext Telnet/FTP/HTTP Basic/SNMP/POP3/IMAP detection without copying credentials, RTP/MPEG-TS/UDP gap and jitter findings (--seq-field), TCP retransmission/reset/handshake and QUIC findings, lossight mac update for the IEEE vendor list, Windows file properties show 0.2.0. Previous release 0.1.0: https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.1.0
 Checksums and manifest: https://getpathprobe.com/releases/lossight-latest.json
 Signed rule pack: https://getpathprobe.com/rules/lossight-rules-latest.lrp
 

@@ -38,17 +38,17 @@
   "image": "https://getpathprobe.com/media/lossight-social.jpg",
   "installUrl": "https://getpathprobe.com/lossight/#download",
   "downloadUrl": [
-    "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/lossight-windows-amd64.exe",
-    "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/lossight-linux-amd64",
-    "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/lossight-linux-arm64"
+    "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.2.0/lossight-windows-amd64.exe",
+    "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.2.0/lossight-linux-amd64",
+    "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.2.0/lossight-linux-arm64"
   ],
   "description": "Offline pcap and pcapng analyzer that turns a capture into plain-language findings with the evidence behind each one, as an HTML report or JSON. $19 one-time with one year of rule updates; free 72-hour full trial.",
   "operatingSystem": "Windows 10, Windows 11, Linux (x86_64 and arm64), Raspberry Pi OS 64-bit",
   "applicationCategory": "DeveloperApplication",
   "applicationSubCategory": "Network packet capture analysis",
-  "softwareVersion": "0.1.0",
+  "softwareVersion": "0.2.0",
   "softwareRequirements": "Windows 10 or 11 (x64), or 64-bit Linux (x64 or arm64, including Raspberry Pi). One program file; no admin rights, Npcap or Wireshark needed.",
-  "releaseNotes": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.1.0",
+  "releaseNotes": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.2.0",
   "publisher": {
     "@type": "Organization",
     "name": "PathProbe",
@@ -98,22 +98,22 @@
       "@type": "SoftwareApplication",
       "name": "Lossight for Windows 10/11 (x64)",
       "operatingSystem": "Windows 10, Windows 11 (x64)",
-      "softwareVersion": "0.1.0",
-      "downloadUrl": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/lossight-windows-amd64.exe"
+      "softwareVersion": "0.2.0",
+      "downloadUrl": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.2.0/lossight-windows-amd64.exe"
     },
     {
       "@type": "SoftwareApplication",
       "name": "Lossight for Linux x64",
       "operatingSystem": "Linux (x86_64)",
-      "softwareVersion": "0.1.0",
-      "downloadUrl": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/lossight-linux-amd64"
+      "softwareVersion": "0.2.0",
+      "downloadUrl": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.2.0/lossight-linux-amd64"
     },
     {
       "@type": "SoftwareApplication",
       "name": "Lossight for Linux arm64 (Raspberry Pi)",
       "operatingSystem": "Linux (arm64), Raspberry Pi OS 64-bit",
-      "softwareVersion": "0.1.0",
-      "downloadUrl": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/lossight-linux-arm64"
+      "softwareVersion": "0.2.0",
+      "downloadUrl": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.2.0/lossight-linux-arm64"
     }
   ],
   "offers": [
@@ -377,6 +377,12 @@ main.wrap .pcard-head img{border:1px solid var(--p3);border-radius:13px}
 .pp-row summary{cursor:pointer;color:var(--p);font-size:.86rem}
 .pp-row .hashes{list-style:none;margin:6px 0 0;padding:0}
 .pp-row .hashes li{margin:.2em 0;max-width:none;font-size:.74rem;word-break:break-all}
+.new-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:16px 0}
+.newcard{background:var(--panel);border:1px solid var(--p3);border-radius:14px;padding:16px 18px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.newcard h3{margin:0 0 6px;font-size:1.05rem;color:var(--ink)}
+.newcard p{margin:0;color:var(--mute);font-size:.93rem;max-width:none}
+.newcard .tag{display:inline-block;margin-bottom:8px;padding:2px 9px;border-radius:999px;background:rgba(76,195,255,.12);color:var(--p);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+@media (min-width:760px){.new-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
 .rulepack{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:14px 0;padding:18px;background:var(--panel);border:1px solid var(--p3);border-radius:14px}
 .rulepack .rp-name{font-weight:700;color:var(--ink)}
 .rulepack .btn{margin:0}
@@ -415,7 +421,7 @@ main.wrap .pcard-head img{border:1px solid var(--p3);border-radius:13px}
 <li><strong>Private by default:</strong> reports redact addresses unless you ask otherwise.</li>
 <li><strong>Built for scripts and AI agents:</strong> <code>--json</code>, <code>--ndjson</code>, <code>--fail-on</code> exit codes for CI, and an MCP server (<code>lossight mcp</code>).</li>
 <li><strong>Signed rule updates:</strong> detection rules arrive as signed packs, and <code>lossight verify</code> checks a report was not altered.</li>
-<li>VLAN filtering, VXLAN and Geneve decapsulation, custom policies, saved profiles, and MAC vendor lookup.</li>
+<li>VLAN filtering, VXLAN and Geneve decapsulation, custom policies, saved profiles, and MAC vendor lookup (run <code>lossight mac update</code> once to fetch the IEEE vendor list).</li>
 </ul>
 </section>
 <section id="pricing">
@@ -468,39 +474,51 @@ main.wrap .pcard-head img{border:1px solid var(--p3);border-radius:13px}
 <li class="fine">Rule updates are included for one year from the day you buy, including if you already own PathProbe Pro. Lossight keeps working after that; only new rule packs stop. Renew rule updates for $6.99 a year on the <a href="/rules/">rule updates page</a>. License delivery may take up to 1 hour after purchase. Check your inbox and spam folder. Activate once with internet; after that Lossight works offline.</li>
 </ul>
 </section>
+<section id="whatsnew">
+<h2>What's new in 0.2.0</h2>
+<div class="new-grid">
+<article class="newcard"><span class="tag">Encryption</span><h3>Weak or outdated encryption</h3><p>Lists each client that uses old TLS versions, weak cipher suites, SHA-1 or expired certificates, and legacy SSH algorithms, with the frames as evidence. TLS 1.3 certificates are hidden by the protocol, so Lossight says it did not guess.</p></article>
+<article class="newcard"><span class="tag">Cleartext</span><h3>Cleartext logins spotted</h3><p>Finds Telnet, FTP, HTTP Basic, SNMP v1/v2c and POP3 or IMAP without STARTTLS by what the traffic looks like, not by port. Passwords and community strings are never copied into the report.</p></article>
+<article class="newcard"><span class="tag">Streams</span><h3>RTP, video and UDP gaps</h3><p>Finds RTP sequence gaps, duplicates, reordering and jitter, MPEG-TS continuity errors, and timing gaps on steady UDP streams. Late packets are not miscounted as loss, and --seq-field lets you pick the sequence type.</p></article>
+<article class="newcard"><span class="tag">TCP and QUIC</span><h3>Retransmissions and resets</h3><p>Reports retransmissions, duplicate ACKs, zero windows, resets and failed handshakes, plus QUIC version negotiation, Retry and unanswered Initials. Capture-offload segments are not counted as retransmissions.</p></article>
+<article class="newcard"><span class="tag">Lookup</span><h3>MAC vendor lookup</h3><p>Run lossight mac update once and MAC addresses show their maker, using the IEEE list downloaded on your own computer. Without it Lossight says vendor unknown.</p></article>
+<article class="newcard"><span class="tag">Windows</span><h3>Clear file properties</h3><p>The Windows program now shows Lossight 0.2.0 and PathProbe as the company in its file properties.</p></article>
+</div>
+<p class="note">Licensing, activation and prices are unchanged. Free and expired-trial copies still show finding counts only; a license unlocks the full evidence and HTML report. <a href="https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.2.0">Full release notes</a>.</p>
+</section>
 <section id="download">
 <h2>Download</h2>
-<p>Lossight 0.1.0 for Windows 10/11 x64, Linux x64 and Linux arm64 (Raspberry Pi). One program file, no installer. A free 72-hour full trial starts the first time you run it.</p>
+<p>Lossight 0.2.0 for Windows 10/11 x64, Linux x64 and Linux arm64 (Raspberry Pi). One program file, no installer. A free 72-hour full trial starts the first time you run it.</p>
 <div class="dl-grid">
 <div class="dlcard">
 <div class="os"><svg aria-hidden="true"><use href="#i-win"/></svg><div><h3>Windows 10/11</h3><span class="kind">x64, one .exe file</span></div></div>
 <p class="file"><code>lossight-windows-amd64.exe</code></p>
-<a class="btn dlbtn" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/lossight-windows-amd64.exe"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Windows</a>
-<details><summary>Verify download</summary><code>SHA256 76aade6e545c897c970f7890fab7986b86883b8a948c2877d9d1742f4949cbf9</code></details>
+<a class="btn dlbtn" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.2.0/lossight-windows-amd64.exe"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Windows</a>
+<details><summary>Verify download</summary><code>SHA256 248d495bd342718021f2351ec2abb463168beae9076ad8e0a12dfa3958676064</code></details>
 </div>
 <div class="dlcard">
 <div class="os"><svg aria-hidden="true"><use href="#i-linux"/></svg><div><h3>Linux</h3><span class="kind">x64</span></div></div>
 <p class="file"><code>lossight-linux-amd64</code></p>
-<a class="btn dlbtn" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/lossight-linux-amd64"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Linux x64</a>
-<details><summary>Verify download</summary><code>SHA256 cf92fb6cfef0490b2dccfab0067bf4eb87e5ac8eacf954e7052603fd293bf6a4</code></details>
+<a class="btn dlbtn" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.2.0/lossight-linux-amd64"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Linux x64</a>
+<details><summary>Verify download</summary><code>SHA256 80adbbb247f2bf4db6faa2712ac69616751c0790a327fc6a552c35fda9238ff9</code></details>
 </div>
 <div class="dlcard">
 <div class="os"><svg aria-hidden="true"><use href="#i-pi"/></svg><div><h3>Raspberry Pi</h3><span class="kind">Linux arm64</span></div></div>
 <p class="file"><code>lossight-linux-arm64</code></p>
-<a class="btn dlbtn" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/lossight-linux-arm64"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for arm64</a>
-<details><summary>Verify download</summary><code>SHA256 5828c459dcde140534433bf766e9e853fbf56d13dbc804420757c82769f14630</code></details>
+<a class="btn dlbtn" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.2.0/lossight-linux-arm64"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for arm64</a>
+<details><summary>Verify download</summary><code>SHA256 4602c45692ed23c956f374a93615885f375733d53f7b700256c52bc3cbac3122</code></details>
 </div>
 </div>
-<p class="note">On Linux run <code>chmod +x lossight-linux-amd64</code> (or <code>chmod +x lossight-linux-arm64</code>) first. Check files with <code>sha256sum -c --ignore-missing SHA256SUMS</code>: <a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/SHA256SUMS">SHA256SUMS</a>, <a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/SHA256SUMS.sig">SHA256SUMS.sig</a>, <a href="https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.1.0">release page</a>.</p>
+<p class="note">On Linux run <code>chmod +x lossight-linux-amd64</code> (or <code>chmod +x lossight-linux-arm64</code>) first. Check files with <code>sha256sum -c --ignore-missing SHA256SUMS</code>: <a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.2.0/SHA256SUMS">SHA256SUMS</a>, <a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.2.0/SHA256SUMS.sig">SHA256SUMS.sig</a>, <a href="https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.2.0">release page</a>. Need the earlier version? <a href="https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.1.0">Lossight 0.1.0</a> stays available.</p>
 <div class="pp-row" id="pathprobe-130">
 <span class="pp-label">PathProbe 1.3.0</span>
-<a class="btn ghost" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/pathprobe-windows-amd64.exe">Windows 10/11</a>
-<a class="btn ghost" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/pathprobe-linux-amd64">Linux x64</a>
-<a class="btn ghost" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.1.0/pathprobe-linux-arm64">Linux arm64</a>
+<a class="btn ghost" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.2.0/pathprobe-windows-amd64.exe">Windows 10/11</a>
+<a class="btn ghost" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.2.0/pathprobe-linux-amd64">Linux x64</a>
+<a class="btn ghost" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.2.0/pathprobe-linux-arm64">Linux arm64</a>
 <details><summary>Verify download</summary><ul class="hashes">
-<li><code>pathprobe-windows-amd64.exe: 96d5594576d2decbb1a81aef22564e654fb1f071127534d335bfce15d8146a54</code></li>
-<li><code>pathprobe-linux-amd64: 96b9e5302e9df2be15d89f633fe4eaf2bab52a95d80cc7f3fd2472e795247ab1</code></li>
-<li><code>pathprobe-linux-arm64: 4eb49f96941f23c01270c57ec0d964f643d3c80dbdf8e90de5a76563d82a429a</code></li>
+<li><code>pathprobe-windows-amd64.exe: e13826d1fb1f3414d0ea7dc2ae5afec4eb3b3a7f11d9e7c1dace0a16505212c9</code></li>
+<li><code>pathprobe-linux-amd64: c31f5aa060ea8c8b39d4eb23e2fe2d0f99c04255e4170057bc3590994ce6691c</code></li>
+<li><code>pathprobe-linux-arm64: 6d68a9f2a6900aff6248585593e4fc316e02ff52ca821bf7eeedc6ef8d0140b8</code></li>
 </ul></details>
 </div>
 <p class="note">PathProbe 1.3.0 is here for PathProbe Pro + Lossight and Lab Bundle + Lossight buyers: it is the PathProbe version that accepts the combined key.</p>
