@@ -168,7 +168,7 @@
       "name": "com.getpathprobe/lossight",
       "title": "Lossight",
       "description": "Offline pcap/pcapng analyzer with a local stdio MCP server (lossight mcp): 13 read-only tools for plain-language findings, capture compare and packet find.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "websiteUrl": "https://getpathprobe.com/lossight/",
       "vendor": {
         "name": "PathProbe",
@@ -216,18 +216,18 @@
         "find_packets"
       ],
       "install": {
-        "version": "0.3.0",
-        "release": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.0",
-        "checksums": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/SHA256SUMS",
+        "version": "0.3.1",
+        "release": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.1",
+        "checksums": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/SHA256SUMS",
         "downloads": {
-          "Windows 10, Windows 11 (x64)": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/lossight-windows-amd64.exe",
-          "Linux (x86_64)": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/lossight-linux-amd64",
-          "Linux (arm64), Raspberry Pi OS 64-bit": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/lossight-linux-arm64"
+          "Windows 10, Windows 11 (x64)": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-windows-amd64.exe",
+          "Linux (x86_64)": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-linux-amd64",
+          "Linux (arm64), Raspberry Pi OS 64-bit": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-linux-arm64"
         },
         "sha256": {
-          "lossight-windows-amd64.exe": "66a74f710bb1cd3e50266acb2a059fd9945e5284a6e7b0c61e31fc37a8b3a037",
-          "lossight-linux-amd64": "4db89b313861bf3e1f10bf5164f118657a2781bbdc0b1fe4de3aa3d598012800",
-          "lossight-linux-arm64": "e4cdc301505ed4955f65a43d507d63ec3021922cc575845e424d6bb01a5ca7f1"
+          "lossight-windows-amd64.exe": "0f683330ce2c4ac282f96dc65389a4d8183d563e639e7cac9f8d0c89e7949d1c",
+          "lossight-linux-amd64": "18edc86912c839d96ff77afb46da78e53c97c1ed0495bfd3cacf38b3ec37eeba",
+          "lossight-linux-arm64": "705e9f68216aeb0ff1a2e761c2030537bf9b636b955bca9cfc93e6f9940db424"
         },
         "platforms": "Windows 10/11 x64, Linux x64, Linux arm64 including Raspberry Pi OS 64-bit. One program file, no installer. No macOS build.",
         "windows_note": "The Windows file is not code-signed yet; SmartScreen may show 'Windows protected your PC'. Click More info, then Run anyway, and check the file against SHA256SUMS."

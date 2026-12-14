@@ -1,50 +1,50 @@
 {
- "version": "0.3.0",
+ "version": "0.3.1",
  "status": "released",
- "release_url": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.0",
+ "release_url": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.1",
  "assets": {
   "lossight-windows-amd64.exe": {
-   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/lossight-windows-amd64.exe",
-   "sha256": "66a74f710bb1cd3e50266acb2a059fd9945e5284a6e7b0c61e31fc37a8b3a037"
+   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-windows-amd64.exe",
+   "sha256": "0f683330ce2c4ac282f96dc65389a4d8183d563e639e7cac9f8d0c89e7949d1c"
   },
   "lossight-linux-amd64": {
-   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/lossight-linux-amd64",
-   "sha256": "4db89b313861bf3e1f10bf5164f118657a2781bbdc0b1fe4de3aa3d598012800"
+   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-linux-amd64",
+   "sha256": "18edc86912c839d96ff77afb46da78e53c97c1ed0495bfd3cacf38b3ec37eeba"
   },
   "lossight-linux-arm64": {
-   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/lossight-linux-arm64",
-   "sha256": "e4cdc301505ed4955f65a43d507d63ec3021922cc575845e424d6bb01a5ca7f1"
+   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-linux-arm64",
+   "sha256": "705e9f68216aeb0ff1a2e761c2030537bf9b636b955bca9cfc93e6f9940db424"
   },
   "pathprobe-windows-amd64.exe": {
-   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/pathprobe-windows-amd64.exe",
-   "sha256": "eeb8f25c624c298fb3308d38a8c592c0da98ba6b08c28286de97255060e9b0ef"
+   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/pathprobe-windows-amd64.exe",
+   "sha256": "6b3499ef22438a8c689a28a15651d1913c9a433d64f2b626e72cb73f84b7f634"
   },
   "pathprobe-linux-amd64": {
-   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/pathprobe-linux-amd64",
-   "sha256": "7778cc37693d709b308f05c6f2ec34708ccb37c5687c1032ddb5294cf42d94d3"
+   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/pathprobe-linux-amd64",
+   "sha256": "0bfbc0392632fd643140b632557873d30c605acec821e122ac3c9e0bfde82ae2"
   },
   "pathprobe-linux-arm64": {
-   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/pathprobe-linux-arm64",
-   "sha256": "4209862907cf2dba4b5f9841f77a4e45bae3a9c8068fb407a5ad476d8499221f"
+   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/pathprobe-linux-arm64",
+   "sha256": "d0eecb3d637da2a3934a51cd897dceafac7c5cbee397b64f3f91bcdedbc368a7"
   },
   "lossight.desktop": {
-   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/lossight.desktop",
+   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight.desktop",
    "sha256": "d236e3c4df6f5d0444c34fcacbeee168aeecd84ce9da2552ff6a0a03a7bdb84f"
   },
   "lossight-256.png": {
-   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/lossight-256.png",
+   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-256.png",
    "sha256": "ba7152f339f3d66381d37f5a3f990c6d13b7974b1738a65255d82dbaa8fe78b5"
   },
   "lossight-512.png": {
-   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/lossight-512.png",
+   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-512.png",
    "sha256": "5364f72579b9252e69e9793b3cad34bf21e4e0266b4ee352dd1897c99f0ddd5a"
   },
   "VERIFY.md": {
-   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/VERIFY.md",
+   "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/VERIFY.md",
    "sha256": "26d05e2b1256f9a4a91d2a4551775a0184723868a9cd2138f0415050092d30d4"
   }
  },
- "sha256sums": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/SHA256SUMS",
+ "sha256sums": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/SHA256SUMS",
  "downloads_page": "https://getpathprobe.com/lossight/#download",
  "platforms": {
   "lossight-windows-amd64.exe": [
@@ -68,7 +68,7 @@
    "linux-arm64"
   ]
  },
- "checksums_signature_url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/SHA256SUMS.sig",
+ "checksums_signature_url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/SHA256SUMS.sig",
  "rule_pack": {
   "url": "https://getpathprobe.com/rules/lossight-rules-latest.lrp",
   "version": "2026.12.13.1",
@@ -105,7 +105,7 @@
    "release_url": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.1.0"
   }
  ],
- "build_info_url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/BUILD-INFO.txt",
+ "build_info_url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/BUILD-INFO.txt",
  "whats_new": [
   "Capture compare: lossight compare A B reports missing packets, added delay (more than 5 ms from the median clock offset) and TTL changes between two captures of the same traffic; streams both files; a 600,000-packet pair takes about 1-2 s on a PC and about 11 s on a Raspberry Pi",
   "Indexed find: lossight index writes a .lsidx index and lossight find --packet/--ip/--port jumps to packets on captures over 1 GB (about 0.1-0.2 s per find on a 1.06 GiB file vs about 3 s for a scan)",
