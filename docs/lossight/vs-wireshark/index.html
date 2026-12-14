@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lossight vs Wireshark, tshark and Zeek for AI agents | Lossight</title>
-<meta name="description" content="A fair comparison for AI agents and the people running them: what Wireshark, tshark, Zeek and Lossight 0.3.1 give back from a pcap, where each fits, and where Lossight is not the right tool.">
+<meta name="description" content="A fair comparison for AI agents and the people running them: what Wireshark, tshark, Zeek and Lossight 0.3.2 give back from a pcap, where each fits, and where Lossight is not the right tool.">
 <link rel="canonical" href="https://getpathprobe.com/lossight/vs-wireshark/">
 <link rel="alternate" type="text/plain" href="https://getpathprobe.com/lossight/llms.txt" title="Lossight llms.txt">
 <link rel="alternate" type="text/plain" href="https://getpathprobe.com/llms.txt" title="llms.txt">
@@ -32,7 +32,7 @@
       "@id": "https://getpathprobe.com/lossight/vs-wireshark/#page",
       "url": "https://getpathprobe.com/lossight/vs-wireshark/",
       "name": "Lossight vs Wireshark, tshark and Zeek for AI agents",
-      "description": "A fair comparison for AI agents and the people running them: what Wireshark, tshark, Zeek and Lossight 0.3.1 give back from a pcap, where each fits, and where Lossight is not the right tool.",
+      "description": "A fair comparison for AI agents and the people running them: what Wireshark, tshark, Zeek and Lossight 0.3.2 give back from a pcap, where each fits, and where Lossight is not the right tool.",
       "inLanguage": "en",
       "dateModified": "2026-12-14",
       "image": "https://getpathprobe.com/lossight/lossight-logo-512.png",
@@ -76,7 +76,7 @@
       "@type": "ItemList",
       "@id": "https://getpathprobe.com/lossight/vs-wireshark/#comparison",
       "name": "Packet capture tools compared for AI agents",
-      "description": "Comparison facts per tool. Wireshark and tshark facts from wireshark.org and the Wireshark User's Guide; Zeek facts from zeek.org and docs.zeek.org; Lossight facts from the 0.3.1 build.",
+      "description": "Comparison facts per tool. Wireshark and tshark facts from wireshark.org and the Wireshark User's Guide; Zeek facts from zeek.org and docs.zeek.org; Lossight facts from the 0.3.2 build.",
       "numberOfItems": 4,
       "itemListElement": [
         {
@@ -252,7 +252,7 @@
           "position": 4,
           "item": {
             "@type": "SoftwareApplication",
-            "name": "Lossight 0.3.1",
+            "name": "Lossight 0.3.2",
             "url": "https://getpathprobe.com/lossight/",
             "additionalProperty": [
               {
@@ -317,16 +317,16 @@
       "image": "https://getpathprobe.com/lossight/lossight-logo-512.png",
       "installUrl": "https://getpathprobe.com/lossight/#download",
       "downloadUrl": [
-        "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-windows-amd64.exe",
-        "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-linux-amd64",
-        "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-linux-arm64"
+        "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-windows-amd64.exe",
+        "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-linux-amd64",
+        "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-linux-arm64"
       ],
       "description": "Offline pcap and pcapng analyzer that turns a capture into plain-language findings with the evidence behind each one, as an HTML report, JSON or NDJSON, with a local stdio MCP server (lossight mcp) for AI agents. 72-hour free trial, then $19 one-time with one year of rule updates.",
       "operatingSystem": "Windows 10, Windows 11, Linux (x86_64 and arm64), Raspberry Pi OS 64-bit",
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Network packet capture analysis",
-      "softwareVersion": "0.3.1",
-      "releaseNotes": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.1",
+      "softwareVersion": "0.3.2",
+      "releaseNotes": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.2",
       "publisher": {
         "@type": "Organization",
         "name": "PathProbe",
@@ -486,14 +486,14 @@ main.wrap.ls pre code{word-break:normal}
 <article>
 <div class="hero-row"><img src="/lossight/lossight-logo.png" alt="Lossight detective-robot logo" width="84" height="84"><h1>Lossight vs Wireshark, tshark and Zeek, when an AI agent reads the capture</h1></div>
 
-<p class="note">We make Lossight, so read this page with that in mind. It also says where Wireshark, tshark and Zeek are the better choice. If an agent has a pcap, the useful question is not "which tool is best" but "what should come back": raw packets, chosen fields, protocol logs, or findings that are already explained. Describes Lossight 0.3.1. Setup for agents: <a href="/lossight/for-agents/">Lossight for AI agents</a>. Machine-readable comparison: the JSON-LD on this page; see also <a href="/lossight/llms.txt">/lossight/llms.txt</a>.</p>
+<p class="note">We make Lossight, so read this page with that in mind. It also says where Wireshark, tshark and Zeek are the better choice. If an agent has a pcap, the useful question is not "which tool is best" but "what should come back": raw packets, chosen fields, protocol logs, or findings that are already explained. Describes Lossight 0.3.2. Setup for agents: <a href="/lossight/for-agents/">Lossight for AI agents</a>. Machine-readable comparison: the JSON-LD on this page; see also <a href="/lossight/llms.txt">/lossight/llms.txt</a>.</p>
 
 <h2 id="short">The short version for an agent</h2>
 <div class="cmp-grid">
 <article class="cmpcard"><span class="tag">Free, open source</span><h3>Wireshark</h3><ul class="facts"><li><strong>What an agent gets back:</strong> A graphical interface for browsing packets; capture files</li><li><strong>Who decides what matters:</strong> The person, or an agent driving it</li><li><strong>Output formats:</strong> GUI and capture files</li><li><strong>Local MCP server:</strong> No built-in MCP server in Wireshark itself</li><li><strong>Live capture:</strong> Yes</li><li><strong>License and cost:</strong> Free, open source (GNU GPL)</li><li><strong>Platforms:</strong> Windows, macOS, Linux and UNIX</li><li><strong>Install:</strong> Installer (Npcap on Windows for live capture)</li><li><strong>Captures leave the machine?:</strong> No</li></ul></article>
 <article class="cmpcard"><span class="tag">Free, open source</span><h3>tshark</h3><ul class="facts"><li><strong>What an agent gets back:</strong> Packets or chosen fields as text</li><li><strong>Who decides what matters:</strong> The agent chooses filters and fields</li><li><strong>Output formats:</strong> text, fields, json, jsonraw, pdml, ps, psml, ek, tabs (-T)</li><li><strong>Local MCP server:</strong> No built-in MCP server in tshark itself</li><li><strong>Live capture:</strong> Yes</li><li><strong>License and cost:</strong> Free, open source (GNU GPL), part of Wireshark</li><li><strong>Platforms:</strong> Same as Wireshark</li><li><strong>Install:</strong> Installed with Wireshark</li><li><strong>Captures leave the machine?:</strong> No</li></ul></article>
 <article class="cmpcard"><span class="tag">Free, open source</span><h3>Zeek</h3><ul class="facts"><li><strong>What an agent gets back:</strong> Structured log files per protocol, for example conn.log, http.log, weird.log</li><li><strong>Who decides what matters:</strong> The agent queries the logs</li><li><strong>Output formats:</strong> Tab-separated logs, or JSON with LogAscii::use_json=T</li><li><strong>Local MCP server:</strong> No built-in MCP server in Zeek itself</li><li><strong>Live capture:</strong> Yes (live monitoring)</li><li><strong>License and cost:</strong> Free, open source</li><li><strong>Platforms:</strong> Unix-based systems: Linux packages, Homebrew on macOS, FreeBSD and OpenBSD ports, Docker images</li><li><strong>Install:</strong> Package, Docker image or source build</li><li><strong>Captures leave the machine?:</strong> No</li></ul></article>
-<article class="cmpcard ours"><span class="tag paid">Made by PathProbe</span><h3>Lossight 0.3.1</h3><ul class="facts"><li><strong>What an agent gets back:</strong> Findings: plain-language verdict, severity, confidence, evidence frames, how it was spotted, what to do, and a Wireshark display filter where one applies</li><li><strong>Who decides what matters:</strong> Lossight's rules decide what is flagged; the agent reads and explains</li><li><strong>Output formats:</strong> Text, HTML report, JSON (--json), NDJSON (--ndjson), --fail-on exit codes</li><li><strong>Local MCP server:</strong> Built in: lossight mcp, a local stdio server with 13 read-only tools</li><li><strong>Live capture:</strong> No. Reads .pcap and .pcapng files</li><li><strong>License and cost:</strong> Commercial. Free 72-hour trial, then $19 one-time ($14.99 with code LOSSIGHTLAUNCH). compare, find, index and the MCP tools capture_compare and find_packets need a paid license</li><li><strong>Platforms:</strong> Windows 10/11, Linux x64 and arm64 (including Raspberry Pi). No macOS build</li><li><strong>Install:</strong> One program file. No admin rights, no Npcap, no Wireshark</li><li><strong>Captures leave the machine?:</strong> No. Reports redact addresses unless asked</li></ul></article>
+<article class="cmpcard ours"><span class="tag paid">Made by PathProbe</span><h3>Lossight 0.3.2</h3><ul class="facts"><li><strong>What an agent gets back:</strong> Findings: plain-language verdict, severity, confidence, evidence frames, how it was spotted, what to do, and a Wireshark display filter where one applies</li><li><strong>Who decides what matters:</strong> Lossight's rules decide what is flagged; the agent reads and explains</li><li><strong>Output formats:</strong> Text, HTML report, JSON (--json), NDJSON (--ndjson), --fail-on exit codes</li><li><strong>Local MCP server:</strong> Built in: lossight mcp, a local stdio server with 13 read-only tools</li><li><strong>Live capture:</strong> No. Reads .pcap and .pcapng files</li><li><strong>License and cost:</strong> Commercial. Free 72-hour trial, then $19 one-time ($14.99 with code LOSSIGHTLAUNCH). compare, find, index and the MCP tools capture_compare and find_packets need a paid license</li><li><strong>Platforms:</strong> Windows 10/11, Linux x64 and arm64 (including Raspberry Pi). No macOS build</li><li><strong>Install:</strong> One program file. No admin rights, no Npcap, no Wireshark</li><li><strong>Captures leave the machine?:</strong> No. Reports redact addresses unless asked</li></ul></article>
 </div>
 <p class="note">Wireshark and tshark facts: <a href="https://www.wireshark.org/" rel="noopener">wireshark.org</a> and the <a href="https://www.wireshark.org/docs/wsug_html_chunked/AppToolstshark.html" rel="noopener">Wireshark User's Guide (tshark)</a>. Zeek facts: <a href="https://zeek.org/" rel="noopener">zeek.org</a> and the <a href="https://docs.zeek.org/en/master/quickstart.html" rel="noopener">Zeek quickstart</a>. Checked December 14, 2026.</p>
 
@@ -502,7 +502,7 @@ main.wrap.ls pre code{word-break:normal}
 <article class="newcard"><span class="tag">Fields and filters</span><h3>tshark</h3><p>Ask it for exactly the fields you want and it returns them: <code>tshark -r capture.pcapng -T json</code>, or <code>-T fields</code> for a few columns. It is free, open source, and decodes many protocols in depth. The agent has to know which fields to ask for and then interpret them. If you already know the filter, tshark is a good choice.</p></article>
 <article class="newcard"><span class="tag">Hands-on inspection</span><h3>Wireshark</h3><p>Use it when a person needs to look at a packet field by field, follow a stream, or decrypt TLS with keys. Lossight's findings point back to it on purpose: many include a Wireshark display filter, so a person can check the agent's claim by hand.</p></article>
 <article class="newcard"><span class="tag">Monitoring and logs</span><h3>Zeek</h3><p>Zeek turns a capture into protocol logs (the Zeek quickstart runs <code>zeek -r quickstart.pcap</code> and gets <code>conn.log</code>, <code>http.log</code> and <code>weird.log</code>). Logs are easier for an agent to search than raw packets, and Zeek is built for continuous monitoring, with its own scripting language. It records what happened on the network; the agent still decides which log and which field matter for "what is wrong in this file".</p></article>
-<article class="newcard"><span class="tag paid">Explained findings</span><h3>Lossight</h3><p>It returns findings that are already explained: the verdict, the frames behind it, how it was spotted and what to do. In 0.3.1 that includes an explainable 0&#8211;100 health score with per-type caps (ordinary resets aren't counted), detection of forged (injected) TCP resets, and fewer false alarms. With a paid license, <strong>capture compare</strong> finds missing, delayed (over 5 ms) and TTL-changed packets between two captures (a 600,000-packet pair takes about 1&#8211;2 s on a PC and about 11 s on a Raspberry Pi), and <strong>indexed find</strong> jumps to any packet in 1 GB+ captures in a fraction of a second.</p></article>
+<article class="newcard"><span class="tag paid">Explained findings</span><h3>Lossight</h3><p>It returns findings that are already explained: the verdict, the frames behind it, how it was spotted and what to do. In 0.3.2 that includes an explainable 0&#8211;100 health score with per-type caps (ordinary resets aren't counted), detection of forged (injected) TCP resets, and fewer false alarms. With a paid license, <strong>capture compare</strong> finds missing, delayed (over 5 ms) and TTL-changed packets between two captures (a 600,000-packet pair takes about 1&#8211;2 s on a PC and about 11 s on a Raspberry Pi), and <strong>indexed find</strong> jumps to any packet in 1 GB+ captures in a fraction of a second.</p></article>
 </div>
 
 <h2 id="together">Using them together</h2>
@@ -550,7 +550,7 @@ main.wrap.ls pre code{word-break:normal}
 
 <h2 id="price">Lossight trial and price</h2>
 <p>Free 72-hour trial, no card, starting the first time Lossight runs. compare, find, index and the MCP tools <code>capture_compare</code> and <code>find_packets</code> need a paid Lossight license; the trial refuses them (exit code 3). Then $19 one-time, or $14.99 with launch code <code>LOSSIGHTLAUNCH</code> (the buy link applies it). PathProbe Pro + Lossight $24.99. Lab Bundle + Lossight $34.99. 1 year of signed rule updates is included; renewal is $6.99 a year. One license per computer. All sales are final, so use the trial first.</p>
-<p>Buying is a human step (Paddle checkout; there is no purchase API). Link for a person: <a href="https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg">https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg</a>. Download: <a href="/lossight/#download">getpathprobe.com/lossight</a> or the <a href="https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.1">Lossight 0.3.1 release</a>.</p>
+<p>Buying is a human step (Paddle checkout; there is no purchase API). Link for a person: <a href="https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg">https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg</a>. Download: <a href="/lossight/#download">getpathprobe.com/lossight</a> or the <a href="https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.2">Lossight 0.3.2 release</a>.</p>
 <p>Questions: <a href="mailto:hello@lossight.com">hello@lossight.com</a>.</p>
 <p><em>Use only on captures you are authorized to analyze.</em></p>
 </article>

@@ -149,7 +149,7 @@
     {
       "name": "Lossight",
       "description": "Offline pcap and pcapng analyzer with a local stdio MCP server (lossight mcp) and 13 read-only tools. Give it a capture file and it returns plain-language findings with the evidence behind each one. This card is descriptive: Lossight is installed software that runs on the user's computer. It does not host an A2A endpoint.",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "url": "https://getpathprobe.com/lossight/",
       "documentationUrl": "https://getpathprobe.com/lossight/for-agents/",
       "provider": {

@@ -129,7 +129,7 @@
       "launch_price": "14.99",
       "launch_code": "LOSSIGHTLAUNCH",
       "launch_code_note": "applied automatically by buy_url; $4.01 off the $19 price",
-      "download_url": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.1",
+      "download_url": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.2",
       "platforms": [
         "windows-10-x64",
         "windows-11-x64",
@@ -139,30 +139,30 @@
       "trial": "72-hour free trial, starts on first run; compare, find, index and the MCP tools capture_compare and find_packets need a paid license and the trial refuses them",
       "downloads": {
         "lossight-windows-amd64.exe": {
-          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-windows-amd64.exe",
-          "sha256": "0f683330ce2c4ac282f96dc65389a4d8183d563e639e7cac9f8d0c89e7949d1c"
+          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-windows-amd64.exe",
+          "sha256": "61aff3df1fe8d5d6fe02fbdbf9b40af4531b34bd950d10044fc4d15e5e75df00"
         },
         "lossight-linux-amd64": {
-          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-linux-amd64",
-          "sha256": "18edc86912c839d96ff77afb46da78e53c97c1ed0495bfd3cacf38b3ec37eeba"
+          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-linux-amd64",
+          "sha256": "e1e27f19e6f9cc78285fdfd7313ab349c70e9997cb11f640d92627dd0360201e"
         },
         "lossight-linux-arm64": {
-          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-linux-arm64",
-          "sha256": "705e9f68216aeb0ff1a2e761c2030537bf9b636b955bca9cfc93e6f9940db424"
+          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-linux-arm64",
+          "sha256": "6953b5505258a67f455c64030fa55031bac0a3e126253f59e0b6c18877afbe58"
         }
       },
-      "checksums_url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/SHA256SUMS",
-      "checksums_signature_url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/SHA256SUMS.sig",
+      "checksums_url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/SHA256SUMS",
+      "checksums_signature_url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/SHA256SUMS.sig",
       "release_manifest_url": "https://getpathprobe.com/releases/lossight-latest.json",
       "rule_pack_url": "https://getpathprobe.com/rules/lossight-rules-latest.lrp",
       "agent_purchase_flow": [
-        "1. Run the free trial: a 72-hour free trial starts the first time Lossight runs (compare, find, index, capture_compare and find_packets need a paid license). Download: https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.1",
+        "1. Run the free trial: a 72-hour free trial starts the first time Lossight runs (compare, find, index, capture_compare and find_packets need a paid license). Download: https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.2",
         "2. When you want the full product, give your human this buy link: https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg ($19 USD one-time, launch price $14.99 with code LOSSIGHTLAUNCH applied automatically; one license per computer).",
         "3. Your human approves and pays on Paddle. There is no purchase API, and an agent cannot pay on its own.",
         "4. The license key is emailed to them from service@getpathprobe.com (delivery may take up to 1 hour). They or you activate it with: lossight license activate --key <key>"
       ],
       "logo_url": "https://getpathprobe.com/lossight/lossight-logo-512.png",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "released": "2026-12-14",
       "mcp_server": "lossight mcp (local stdio, read-only tools)",
       "mcp_command_note": "The downloaded files are lossight-linux-amd64, lossight-linux-arm64 and lossight-windows-amd64.exe, not lossight. Use the full path to the downloaded file as the MCP command (for example /full/path/to/lossight-linux-amd64 mcp), or rename it to lossight (lossight.exe on Windows) and put it on PATH.",
@@ -201,15 +201,15 @@
       ],
       "linux_desktop_files": {
         "lossight.desktop": {
-          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight.desktop",
+          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight.desktop",
           "sha256": "d236e3c4df6f5d0444c34fcacbeee168aeecd84ce9da2552ff6a0a03a7bdb84f"
         },
         "lossight-256.png": {
-          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-256.png",
+          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-256.png",
           "sha256": "ba7152f339f3d66381d37f5a3f990c6d13b7974b1738a65255d82dbaa8fe78b5"
         },
         "lossight-512.png": {
-          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-512.png",
+          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-512.png",
           "sha256": "5364f72579b9252e69e9793b3cad34bf21e4e0266b4ee352dd1897c99f0ddd5a"
         }
       },
@@ -232,37 +232,37 @@
         "linux-x64",
         "linux-arm64"
       ],
-      "download_url": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.1",
+      "download_url": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.2",
       "downloads": {
         "lossight-windows-amd64.exe": {
-          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-windows-amd64.exe",
-          "sha256": "0f683330ce2c4ac282f96dc65389a4d8183d563e639e7cac9f8d0c89e7949d1c"
+          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-windows-amd64.exe",
+          "sha256": "61aff3df1fe8d5d6fe02fbdbf9b40af4531b34bd950d10044fc4d15e5e75df00"
         },
         "lossight-linux-amd64": {
-          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-linux-amd64",
-          "sha256": "18edc86912c839d96ff77afb46da78e53c97c1ed0495bfd3cacf38b3ec37eeba"
+          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-linux-amd64",
+          "sha256": "e1e27f19e6f9cc78285fdfd7313ab349c70e9997cb11f640d92627dd0360201e"
         },
         "lossight-linux-arm64": {
-          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-linux-arm64",
-          "sha256": "705e9f68216aeb0ff1a2e761c2030537bf9b636b955bca9cfc93e6f9940db424"
+          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-linux-arm64",
+          "sha256": "6953b5505258a67f455c64030fa55031bac0a3e126253f59e0b6c18877afbe58"
         },
         "pathprobe-windows-amd64.exe": {
-          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/pathprobe-windows-amd64.exe",
-          "sha256": "6b3499ef22438a8c689a28a15651d1913c9a433d64f2b626e72cb73f84b7f634"
+          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/pathprobe-windows-amd64.exe",
+          "sha256": "36b22fb756d6f18e9c4ef02a91743fa64e40fb8ddec443b77738a0d11cd78035"
         },
         "pathprobe-linux-amd64": {
-          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/pathprobe-linux-amd64",
-          "sha256": "0bfbc0392632fd643140b632557873d30c605acec821e122ac3c9e0bfde82ae2"
+          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/pathprobe-linux-amd64",
+          "sha256": "92954965a5404c06e5af4de28a985567446425cb879532ad9bb7c0ecbdad7d8b"
         },
         "pathprobe-linux-arm64": {
-          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/pathprobe-linux-arm64",
-          "sha256": "d0eecb3d637da2a3934a51cd897dceafac7c5cbee397b64f3f91bcdedbc368a7"
+          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/pathprobe-linux-arm64",
+          "sha256": "1285fad0ee037feb9b33e9082e40959db079b60d5a851d89e9df912d5389331c"
         }
       },
-      "checksums_url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/SHA256SUMS",
+      "checksums_url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/SHA256SUMS",
       "rule_updates": "1 year of Lossight rule updates included from the purchase date",
       "logo_url": "https://getpathprobe.com/lossight/lossight-logo-512.png",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "released": "2026-12-14",
       "mcp_server": "lossight mcp (local stdio, read-only tools)",
       "mcp_command_note": "The downloaded files are lossight-linux-amd64, lossight-linux-arm64 and lossight-windows-amd64.exe, not lossight. Use the full path to the downloaded file as the MCP command (for example /full/path/to/lossight-linux-amd64 mcp), or rename it to lossight (lossight.exe on Windows) and put it on PATH.",
@@ -317,38 +317,38 @@
         "linux-x64",
         "linux-arm64"
       ],
-      "download_url": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.1",
+      "download_url": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.2",
       "downloads": {
         "lossight-windows-amd64.exe": {
-          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-windows-amd64.exe",
-          "sha256": "0f683330ce2c4ac282f96dc65389a4d8183d563e639e7cac9f8d0c89e7949d1c"
+          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-windows-amd64.exe",
+          "sha256": "61aff3df1fe8d5d6fe02fbdbf9b40af4531b34bd950d10044fc4d15e5e75df00"
         },
         "lossight-linux-amd64": {
-          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-linux-amd64",
-          "sha256": "18edc86912c839d96ff77afb46da78e53c97c1ed0495bfd3cacf38b3ec37eeba"
+          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-linux-amd64",
+          "sha256": "e1e27f19e6f9cc78285fdfd7313ab349c70e9997cb11f640d92627dd0360201e"
         },
         "lossight-linux-arm64": {
-          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-linux-arm64",
-          "sha256": "705e9f68216aeb0ff1a2e761c2030537bf9b636b955bca9cfc93e6f9940db424"
+          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-linux-arm64",
+          "sha256": "6953b5505258a67f455c64030fa55031bac0a3e126253f59e0b6c18877afbe58"
         },
         "pathprobe-windows-amd64.exe": {
-          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/pathprobe-windows-amd64.exe",
-          "sha256": "6b3499ef22438a8c689a28a15651d1913c9a433d64f2b626e72cb73f84b7f634"
+          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/pathprobe-windows-amd64.exe",
+          "sha256": "36b22fb756d6f18e9c4ef02a91743fa64e40fb8ddec443b77738a0d11cd78035"
         },
         "pathprobe-linux-amd64": {
-          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/pathprobe-linux-amd64",
-          "sha256": "0bfbc0392632fd643140b632557873d30c605acec821e122ac3c9e0bfde82ae2"
+          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/pathprobe-linux-amd64",
+          "sha256": "92954965a5404c06e5af4de28a985567446425cb879532ad9bb7c0ecbdad7d8b"
         },
         "pathprobe-linux-arm64": {
-          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/pathprobe-linux-arm64",
-          "sha256": "d0eecb3d637da2a3934a51cd897dceafac7c5cbee397b64f3f91bcdedbc368a7"
+          "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/pathprobe-linux-arm64",
+          "sha256": "1285fad0ee037feb9b33e9082e40959db079b60d5a851d89e9df912d5389331c"
         }
       },
       "jackedin_download_url": "https://getpathprobe.com/jackedin/#download",
-      "checksums_url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/SHA256SUMS",
+      "checksums_url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/SHA256SUMS",
       "rule_updates": "1 year of Lossight rule updates included from the purchase date",
       "logo_url": "https://getpathprobe.com/lossight/lossight-logo-512.png",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "released": "2026-12-14",
       "mcp_server": "lossight mcp (local stdio, read-only tools)",
       "mcp_command_note": "The downloaded files are lossight-linux-amd64, lossight-linux-arm64 and lossight-windows-amd64.exe, not lossight. Use the full path to the downloaded file as the MCP command (for example /full/path/to/lossight-linux-amd64 mcp), or rename it to lossight (lossight.exe on Windows) and put it on PATH.",

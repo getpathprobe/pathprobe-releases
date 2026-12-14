@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lossight for AI agents: try it free for 72 hours | Lossight</title>
-<meta name="description" content="Step-by-step for an AI agent or the person running it: download Lossight 0.3.1, check the SHA-256, use the CLI with JSON, NDJSON and exit codes, connect the local MCP server (13 read-only tools), use the free 72-hour trial, then $19 one-time ($14.99 with LOSSIGHTLAUNCH).">
+<meta name="description" content="Step-by-step for an AI agent or the person running it: download Lossight 0.3.2, check the SHA-256, use the CLI with JSON, NDJSON and exit codes, connect the local MCP server (13 read-only tools), use the free 72-hour trial, then $19 one-time ($14.99 with LOSSIGHTLAUNCH).">
 <link rel="canonical" href="https://getpathprobe.com/lossight/for-agents/">
 <link rel="alternate" type="text/plain" href="https://getpathprobe.com/lossight/llms.txt" title="Lossight llms.txt">
 <link rel="alternate" type="text/plain" href="https://getpathprobe.com/llms.txt" title="llms.txt">
@@ -31,7 +31,7 @@
       "@type": ["TechArticle", "HowTo"],
       "@id": "https://getpathprobe.com/lossight/for-agents/#article",
       "headline": "Lossight for AI agents: try it free for 72 hours",
-      "description": "Step-by-step for an AI agent or the person running it: download Lossight 0.3.1, use the CLI with JSON, NDJSON and exit codes, connect the local MCP server (13 read-only tools), use the free 72-hour trial, then $19 one-time ($14.99 with LOSSIGHTLAUNCH). Says which steps need a person.",
+      "description": "Step-by-step for an AI agent or the person running it: download Lossight 0.3.2, use the CLI with JSON, NDJSON and exit codes, connect the local MCP server (13 read-only tools), use the free 72-hour trial, then $19 one-time ($14.99 with LOSSIGHTLAUNCH). Says which steps need a person.",
       "url": "https://getpathprobe.com/lossight/for-agents/",
       "inLanguage": "en",
       "dateModified": "2026-12-14",
@@ -40,7 +40,7 @@
       "publisher": { "@type": "Organization", "name": "PathProbe", "url": "https://getpathprobe.com/" },
       "name": "Set up Lossight for an AI agent",
       "step": [
-        { "@type": "HowToStep", "position": 1, "name": "Download and check", "text": "Download the Lossight 0.3.1 program file for the computer (Windows 10/11 x64, Linux x64 or Linux arm64) and check its SHA-256 against SHA256SUMS. No installer and no admin rights.", "url": "https://getpathprobe.com/lossight/for-agents/#install" },
+        { "@type": "HowToStep", "position": 1, "name": "Download and check", "text": "Download the Lossight 0.3.2 program file for the computer (Windows 10/11 x64, Linux x64 or Linux arm64) and check its SHA-256 against SHA256SUMS. No installer and no admin rights.", "url": "https://getpathprobe.com/lossight/for-agents/#install" },
         { "@type": "HowToStep", "position": 2, "name": "Start the 72-hour trial", "text": "The free 72-hour trial starts the first time Lossight runs. No card. compare, find, index and the MCP tools capture_compare and find_packets need a paid license; the trial refuses them.", "url": "https://getpathprobe.com/lossight/for-agents/#trial" },
         { "@type": "HowToStep", "position": 3, "name": "Analyze from the command line", "text": "Run lossight analyze capture.pcapng --json (or --ndjson). Exit codes: 0 nothing at or above --fail-on, 1 findings, 2 input error, 3 license needed for the full detail.", "url": "https://getpathprobe.com/lossight/for-agents/#cli" },
         { "@type": "HowToStep", "position": 4, "name": "Connect an MCP client", "text": "Add the local stdio server lossight mcp to the MCP client config. It has 13 read-only tools and reads only capture files under its working directory or LOSSIGHT_ALLOW_DIRS.", "url": "https://getpathprobe.com/lossight/for-agents/#mcp" },
@@ -56,16 +56,16 @@
       "image": "https://getpathprobe.com/lossight/lossight-logo-512.png",
       "installUrl": "https://getpathprobe.com/lossight/#download",
       "downloadUrl": [
-        "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-windows-amd64.exe",
-        "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-linux-amd64",
-        "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-linux-arm64"
+        "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-windows-amd64.exe",
+        "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-linux-amd64",
+        "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-linux-arm64"
       ],
       "description": "Offline pcap and pcapng analyzer that turns a capture into plain-language findings with the evidence behind each one, as an HTML report, JSON or NDJSON, with a local stdio MCP server (lossight mcp) for AI agents. 72-hour free trial, then $19 one-time with one year of rule updates.",
       "operatingSystem": "Windows 10, Windows 11, Linux (x86_64 and arm64), Raspberry Pi OS 64-bit",
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Network packet capture analysis",
-      "softwareVersion": "0.3.1",
-      "releaseNotes": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.1",
+      "softwareVersion": "0.3.2",
+      "releaseNotes": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.2",
       "publisher": { "@type": "Organization", "name": "PathProbe", "url": "https://getpathprobe.com/" },
       "featureList": [
         "Reads .pcap and .pcapng captures and explains findings in plain language with evidence",
@@ -168,7 +168,7 @@ main.wrap.ls pre code{word-break:normal}
 <article>
 <div class="hero-row"><img src="/lossight/lossight-logo.png" alt="Lossight detective-robot logo" width="84" height="84"><h1>Lossight for AI agents: try it free for 72 hours</h1></div>
 
-<p class="note">Describes Lossight 0.3.1. Machine-readable versions: <a href="/lossight/llms.txt">/lossight/llms.txt</a>, <a href="/llms.txt">/llms.txt</a>, <a href="/products.json">/products.json</a>, <a href="/releases/lossight-latest.json">/releases/lossight-latest.json</a>, <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>. Official MCP Registry: <a href="https://registry.modelcontextprotocol.io/v0/servers?search=lossight"><code>com.getpathprobe/lossight</code></a>. Comparing tools? See <a href="/lossight/vs-wireshark/">Lossight vs Wireshark, tshark and Zeek for AI agents</a>. MCP docs and config examples: <a href="https://github.com/pathprobe-dev/lossight-mcp">github.com/pathprobe-dev/lossight-mcp</a>.</p>
+<p class="note">Describes Lossight 0.3.2. Machine-readable versions: <a href="/lossight/llms.txt">/lossight/llms.txt</a>, <a href="/llms.txt">/llms.txt</a>, <a href="/products.json">/products.json</a>, <a href="/releases/lossight-latest.json">/releases/lossight-latest.json</a>, <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>. Official MCP Registry: <a href="https://registry.modelcontextprotocol.io/v0/servers?search=lossight"><code>com.getpathprobe/lossight</code></a>. Comparing tools? See <a href="/lossight/vs-wireshark/">Lossight vs Wireshark, tshark and Zeek for AI agents</a>. MCP docs and config examples: <a href="https://github.com/pathprobe-dev/lossight-mcp">github.com/pathprobe-dev/lossight-mcp</a>.</p>
 
 <p>Lossight is an offline pcap and pcapng analyzer. Give it a capture file and it returns plain-language findings with the evidence behind each one: the frame numbers, and a Wireshark display filter where one applies. Every finding explains how it was spotted and what to do. Output comes as text, an HTML report, JSON or NDJSON. It is also a local stdio MCP server (<code>lossight mcp</code>) with 13 read-only tools. Everything runs on the computer where the capture already is. Captures and reports are not uploaded anywhere. This page is the shortest path from "nothing installed" to "agent has findings", and it says plainly which steps a person has to do.</p>
 
@@ -212,8 +212,10 @@ main.wrap.ls pre code{word-break:normal}
 <li><strong>Extracting files, credentials or payloads from traffic</strong> (network forensics carving). That is NetworkMiner's job, and Lossight deliberately never copies passwords or community strings into its reports.</li>
 </ul>
 
-<h2 id="whatsnew">What's new in 0.3.1 and 0.3.0</h2>
+<h2 id="whatsnew">What's new in 0.3.2, 0.3.1 and 0.3.0</h2>
 <div class="new-grid two">
+<article class="newcard"><span class="tag">Output</span><h3>A shorter, clearer terminal report</h3><p>Repeated findings are grouped into one line each with a count and the hosts, the summary comes first, and advice appears once per finding type. The weak-crypto line fits 80 columns, and Telnet counts clients only. The full per-host detail stays in --verbose, --html and --json.</p></article>
+<article class="newcard"><span class="tag">Security</span><h3>Signed Windows builds</h3><p>The Windows program is Authenticode-signed with a trusted timestamp. It checks its own signature offline at startup, with no extra steps, and refuses a copy that was altered.</p></article>
 <article class="newcard"><span class="tag">Fix</span><h3>MCP works when PowerShell adds a BOM</h3><p>Some Windows PowerShell setups put an invisible byte-order mark before the first line they pipe in. lossight mcp now skips it, so the first request gets a normal reply. Nothing else about the tools changed.</p></article>
 <article class="newcard"><span class="tag paid">Paid license</span><h3>Capture compare</h3><p>Finds missing, delayed (over 5 ms) and TTL-changed packets between two captures. A 600,000-packet pair takes about 1&#8211;2 s on a PC and about 11 s on a Raspberry Pi.</p></article>
 <article class="newcard"><span class="tag paid">Paid license</span><h3>Indexed find</h3><p>Jumps to any packet in 1 GB+ captures in a fraction of a second.</p></article>
@@ -222,31 +224,31 @@ main.wrap.ls pre code{word-break:normal}
 <article class="newcard"><span class="tag">Clarity</span><h3>Fewer false alarms</h3><p>Every finding explains how it was spotted and what to do.</p></article>
 <article class="newcard"><span class="tag">AI agents</span><h3>13 MCP tools</h3><p><code>lossight mcp</code> gives agents 13 read-only tools, including <code>capture_compare</code> and <code>find_packets</code> (paid license).</p></article>
 </div>
-<p class="note">Compare, find, index and the MCP tools capture_compare and find_packets need a paid Lossight license; the 72-hour trial refuses them. <a href="https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.1">Full release notes</a>.</p>
+<p class="note">Compare, find, index and the MCP tools capture_compare and find_packets need a paid Lossight license; the 72-hour trial refuses them. <a href="https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.2">Full release notes</a>.</p>
 
 <h2 id="install">1. Download and install</h2>
-<p>Current public version: 0.3.1. Files come from the <a href="https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.1">GitHub release</a>. Checksums are in <a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/SHA256SUMS">SHA256SUMS</a>, and <a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/SHA256SUMS.sig">SHA256SUMS.sig</a> is an Ed25519 signature over it. The machine-readable manifest is <a href="https://getpathprobe.com/releases/lossight-latest.json">https://getpathprobe.com/releases/lossight-latest.json</a>.</p>
+<p>Current public version: 0.3.2. Files come from the <a href="https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.2">GitHub release</a>. Checksums are in <a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/SHA256SUMS">SHA256SUMS</a>, and <a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/SHA256SUMS.sig">SHA256SUMS.sig</a> is an Ed25519 signature over it. The machine-readable manifest is <a href="https://getpathprobe.com/releases/lossight-latest.json">https://getpathprobe.com/releases/lossight-latest.json</a>.</p>
 <div class="dl-grid">
 <div class="dlcard">
 <div class="os"><svg aria-hidden="true"><use href="#i-win"/></svg><div><h3>Windows 10/11</h3><span class="kind">x64, one .exe file</span></div></div>
 <p class="file"><code>lossight-windows-amd64.exe</code></p>
-<a class="btn dlbtn" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-windows-amd64.exe"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Windows</a>
-<details><summary>SHA-256 (0.3.1)</summary><code>0f683330ce2c4ac282f96dc65389a4d8183d563e639e7cac9f8d0c89e7949d1c</code></details>
+<a class="btn dlbtn" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-windows-amd64.exe"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Windows</a>
+<details><summary>SHA-256 (0.3.2)</summary><code>61aff3df1fe8d5d6fe02fbdbf9b40af4531b34bd950d10044fc4d15e5e75df00</code></details>
 </div>
 <div class="dlcard">
 <div class="os"><svg aria-hidden="true"><use href="#i-linux"/></svg><div><h3>Linux</h3><span class="kind">x64</span></div></div>
 <p class="file"><code>lossight-linux-amd64</code></p>
-<a class="btn dlbtn" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-linux-amd64"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Linux x64</a>
-<details><summary>SHA-256 (0.3.1)</summary><code>18edc86912c839d96ff77afb46da78e53c97c1ed0495bfd3cacf38b3ec37eeba</code></details>
+<a class="btn dlbtn" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-linux-amd64"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Linux x64</a>
+<details><summary>SHA-256 (0.3.2)</summary><code>e1e27f19e6f9cc78285fdfd7313ab349c70e9997cb11f640d92627dd0360201e</code></details>
 </div>
 <div class="dlcard">
 <div class="os"><svg aria-hidden="true"><use href="#i-pi"/></svg><div><h3>Raspberry Pi</h3><span class="kind">Linux arm64</span></div></div>
 <p class="file"><code>lossight-linux-arm64</code></p>
-<a class="btn dlbtn" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/lossight-linux-arm64"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for arm64</a>
-<details><summary>SHA-256 (0.3.1)</summary><code>705e9f68216aeb0ff1a2e761c2030537bf9b636b955bca9cfc93e6f9940db424</code></details>
+<a class="btn dlbtn" href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/lossight-linux-arm64"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for arm64</a>
+<details><summary>SHA-256 (0.3.2)</summary><code>6953b5505258a67f455c64030fa55031bac0a3e126253f59e0b6c18877afbe58</code></details>
 </div>
 </div>
-<div class="note-card" id="windows-smartscreen"><p><strong>Windows:</strong> download <code>lossight-windows-amd64.exe</code>. There is no installer. The Windows file is not code-signed yet, so SmartScreen may show "Windows protected your PC". If it does, click <strong>More info</strong>, then <strong>Run anyway</strong>. To confirm the file is the one PathProbe published, compare its SHA-256 with <a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.1/SHA256SUMS">SHA256SUMS</a> (PowerShell: <code>Get-FileHash .\lossight-windows-amd64.exe -Algorithm SHA256</code>), or run <code>.\lossight-windows-amd64.exe verify</code> with no file name, which checks that the program itself is unmodified.</p></div>
+<div class="note-card" id="windows-smartscreen"><p><strong>Windows:</strong> download <code>lossight-windows-amd64.exe</code>. There is no installer. The Windows file is not code-signed yet, so SmartScreen may show "Windows protected your PC". If it does, click <strong>More info</strong>, then <strong>Run anyway</strong>. To confirm the file is the one PathProbe published, compare its SHA-256 with <a href="https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.2/SHA256SUMS">SHA256SUMS</a> (PowerShell: <code>Get-FileHash .\lossight-windows-amd64.exe -Algorithm SHA256</code>), or run <code>.\lossight-windows-amd64.exe verify</code> with no file name, which checks that the program itself is unmodified.</p></div>
 <p>Linux and Raspberry Pi:</p>
 <pre><code>chmod +x lossight-linux-amd64      # or lossight-linux-arm64
 sha256sum -c --ignore-missing SHA256SUMS
@@ -267,7 +269,7 @@ lossight analyze capture.pcapng --ndjson                 # one JSON object per l
 lossight analyze capture.pcapng --json --fail-on high    # CI: exit 1 if any finding is high or worse
 lossight verify report.html                              # check a report was not altered</code></pre>
 <p>Exit codes for <code>analyze</code>: 0 means nothing at or above <code>--fail-on</code>, 1 means findings, 2 means an input error, and 3 means a license is needed for the full detail.</p>
-<p>Other flags from <code>lossight --help</code> (0.3.1): <code>--modules a,b</code>, <code>--skip id</code>, <code>--profile NAME</code>, <code>--policy file</code>, <code>--vlan 10|100/200</code>, <code>--decap vxlan|geneve</code>, <code>--seq-field auto|rtp|mpegts|pw|timing</code>, <code>--max-findings N</code>, <code>--no-redact</code>, <code>--no-rules-update</code>.</p>
+<p>Other flags from <code>lossight --help</code> (0.3.2): <code>--modules a,b</code>, <code>--skip id</code>, <code>--profile NAME</code>, <code>--policy file</code>, <code>--vlan 10|100/200</code>, <code>--decap vxlan|geneve</code>, <code>--seq-field auto|rtp|mpegts|pw|timing</code>, <code>--max-findings N</code>, <code>--no-redact</code>, <code>--no-rules-update</code>.</p>
 <p>Other commands: <code>lossight mac update</code> (downloads the IEEE vendor list on your own computer), <code>lossight mac lookup MAC</code>, <code>lossight rules status|update|import FILE|rollback</code>, <code>lossight profile list|save</code>.</p>
 <p>Paid-license commands (the 72-hour trial refuses them with exit code 3):</p>
 <pre><code>lossight compare A.pcap B.pcap [--window 2s] [--json] [--ndjson]
@@ -276,20 +278,20 @@ lossight find FILE [--packet N] [--from TIME] [--to TIME] [--ip A] [--port N]
           [--proto 6|17] [--flow A:port-B:port] [--limit N] [--index] [--json] [--ndjson]</code></pre>
 
 <h3>What the output looks like</h3>
-<p>Text output from 0.3.1 on a small synthetic test capture (addresses redacted):</p>
+<p>Text output from 0.3.2 on a small synthetic test capture (addresses redacted):</p>
 <pre><code>Health score: 97
   Each finding type is capped: critical 40, high 30, medium 15, low 6. Informational findings subtract 0.
-  gaps-reorder: -3 (cap 6, 1 findings)
+  gaps-reorder: -3 (cap 6, 1 finding)
   jitter-rtp: 0 (informational)
 ...
 Low gaps-0001 ip-1 to ip-2 VLAN 10 reordered 1 packet(s). A late packet closed the gap, so it is not counted as lost.
   How we spotted it: A sequence number arrived late and closed a hole, so the packet was not lost.
   What to do: Treat this as reordering. Do not add it to the loss count.</code></pre>
-<p>JSON from 0.3.1 on a small synthetic test capture (shortened):</p>
+<p>JSON from 0.3.2 on a small synthetic test capture (shortened):</p>
 <pre><code>{
   "tool": "PathProbe Lossight",
   "schema": "pathprobe.capture.v1",
-  "engine": "0.3.1",
+  "engine": "0.3.2",
   "detail": "full",
   "health": { "score": 100 },
   "findings": [
@@ -396,7 +398,7 @@ lossight license status</code></pre></li>
 
 <h2 id="how-an-ai-agent-buys-this">How an AI agent buys this</h2>
 <ol class="steps">
-<li>Run the free trial: a 72-hour trial starts the first time Lossight runs, and no card is needed. Download: <a href="https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.1">https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.1</a></li>
+<li>Run the free trial: a 72-hour trial starts the first time Lossight runs, and no card is needed. Download: <a href="https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.2">https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.2</a></li>
 <li>When you want the full product, give your human this buy link: <a href="https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg">https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg</a> ($19 USD one-time, launch price $14.99 with code LOSSIGHTLAUNCH applied automatically; one license per computer).</li>
 <li>Your human approves and pays on Paddle. There is no purchase API, and an agent cannot pay on its own.</li>
 <li>The license key is emailed to them (delivery may take up to 1 hour). They or you activate it with <code>lossight license activate --key &lt;key&gt;</code>.</li>
