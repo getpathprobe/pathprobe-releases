@@ -168,7 +168,7 @@ main.wrap.ls pre code{word-break:normal}
 <article>
 <div class="hero-row"><img src="/lossight/lossight-logo.png" alt="Lossight detective-robot logo" width="84" height="84"><h1>Lossight for AI agents: try it free for 72 hours</h1></div>
 
-<p class="note">Describes Lossight 0.3.0. Machine-readable versions: <a href="/lossight/llms.txt">/lossight/llms.txt</a>, <a href="/llms.txt">/llms.txt</a>, <a href="/products.json">/products.json</a>, <a href="/releases/lossight-latest.json">/releases/lossight-latest.json</a>, <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>. Official MCP Registry: <a href="https://registry.modelcontextprotocol.io/v0/servers?search=lossight"><code>com.getpathprobe/lossight</code></a>.</p>
+<p class="note">Describes Lossight 0.3.0. Machine-readable versions: <a href="/lossight/llms.txt">/lossight/llms.txt</a>, <a href="/llms.txt">/llms.txt</a>, <a href="/products.json">/products.json</a>, <a href="/releases/lossight-latest.json">/releases/lossight-latest.json</a>, <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>. Official MCP Registry: <a href="https://registry.modelcontextprotocol.io/v0/servers?search=lossight"><code>com.getpathprobe/lossight</code></a>. Comparing tools? See <a href="/lossight/vs-wireshark/">Lossight vs Wireshark, tshark and Zeek for AI agents</a>.</p>
 
 <p>Lossight is an offline pcap and pcapng analyzer. Give it a capture file and it returns plain-language findings with the evidence behind each one: the frame numbers, and a Wireshark display filter where one applies. Every finding explains how it was spotted and what to do. Output comes as text, an HTML report, JSON or NDJSON. It is also a local stdio MCP server (<code>lossight mcp</code>) with 13 read-only tools. Everything runs on the computer where the capture already is. Captures and reports are not uploaded anywhere. This page is the shortest path from "nothing installed" to "agent has findings", and it says plainly which steps a person has to do.</p>
 
@@ -250,7 +250,7 @@ main.wrap.ls pre code{word-break:normal}
 <pre><code>chmod +x lossight-linux-amd64      # or lossight-linux-arm64
 sha256sum -c --ignore-missing SHA256SUMS
 ./lossight-linux-amd64 version</code></pre>
-<p>Put the file on your PATH (for example as <code>lossight</code>) if you want the MCP config below to use a bare command name.</p>
+<p>The downloads are not named <code>lossight</code>. Either use the full path to the file in the MCP config below, or rename it to <code>lossight</code> (<code>lossight.exe</code> on Windows) and put it on PATH.</p>
 
 <h2 id="trial">2. Trial: no card</h2>
 <p>The 72-hour trial starts the first time Lossight runs on the computer. Check it any time:</p>
@@ -311,11 +311,12 @@ Low gaps-0001 ip-1 to ip-2 VLAN 10 reordered 1 packet(s). A late packet closed t
 
 <h2 id="mcp">4. Connect an MCP client</h2>
 <p><code>lossight mcp</code> is a local stdio MCP server. There is no hosted or remote endpoint, and no API token is needed. It reads only capture files under its working directory or under the directories listed in <code>LOSSIGHT_ALLOW_DIRS</code>. All tools are read-only. Official MCP Registry name: <code>com.getpathprobe/lossight</code>.</p>
+<p><strong>Use the full path to the program file as <code>command</code>.</strong> The downloads are named <code>lossight-linux-amd64</code>, <code>lossight-linux-arm64</code> and <code>lossight-windows-amd64.exe</code>, not <code>lossight</code>, so a bare <code>"command": "lossight"</code> only works after the file is renamed to <code>lossight</code> (<code>lossight.exe</code> on Windows) and put on PATH. The examples below use the Linux x64 path <code>/full/path/to/lossight-linux-amd64</code>; on arm64 use the full path to <code>lossight-linux-arm64</code>. On Windows use the full path to the .exe with doubled backslashes in JSON, for example <code>"command": "C:\\Tools\\lossight-windows-amd64.exe"</code>.</p>
 <p>Claude Desktop (<code>claude_desktop_config.json</code>) and Cursor (<code>.cursor/mcp.json</code>):</p>
 <pre><code>{
   "mcpServers": {
     "lossight": {
-      "command": "lossight",
+      "command": "/full/path/to/lossight-linux-amd64",
       "args": ["mcp"],
       "env": {
         "LOSSIGHT_ALLOW_DIRS": "/path/to/captures"
@@ -328,7 +329,7 @@ Low gaps-0001 ip-1 to ip-2 VLAN 10 reordered 1 packet(s). A late packet closed t
   "servers": {
     "lossight": {
       "type": "stdio",
-      "command": "lossight",
+      "command": "/full/path/to/lossight-linux-amd64",
       "args": ["mcp"],
       "env": {
         "LOSSIGHT_ALLOW_DIRS": "/path/to/captures"
@@ -336,7 +337,9 @@ Low gaps-0001 ip-1 to ip-2 VLAN 10 reordered 1 packet(s). A late packet closed t
     }
   }
 }</code></pre>
-<p>If <code>lossight</code> is not on PATH, use the full path to the program file as <code>command</code>. On Windows that is the full path to <code>lossight-windows-amd64.exe</code>, unless the file was renamed to <code>lossight.exe</code>.</p>
+<p>Claude Code command line, with the full path:</p>
+<pre><code>claude mcp add lossight -- /full/path/to/lossight-linux-amd64 mcp</code></pre>
+<p>On Windows (PowerShell): <code>claude mcp add lossight -- "C:\Tools\lossight-windows-amd64.exe" mcp</code>. The bare-name form <code>claude mcp add lossight -- lossight mcp</code> only works if a file named <code>lossight</code> is on PATH.</p>
 
 <h3 id="tools">MCP tools (13)</h3>
 <div class="tool-grid">

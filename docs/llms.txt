@@ -103,6 +103,7 @@ Use only on captures you are authorized to analyze. Questions: hello@lossight.co
 - [Product page and download](https://getpathprobe.com/lossight/): Lossight 0.3.0, an offline pcap/pcapng analyzer with plain-language findings and the evidence behind each one; HTML, JSON and NDJSON output; 72-hour free trial, then $19 one-time (launch price $14.99 with code LOSSIGHTLAUNCH, applied automatically)
 - [Lossight for AI agents](https://getpathprobe.com/lossight/for-agents/): download, CLI and JSON use, MCP config, the 13 MCP tools, the 72-hour trial, then one license per computer; says which steps need a person (payment)
 - [Lossight llms.txt](https://getpathprobe.com/lossight/llms.txt): Lossight-only index with the full FAQ, buy links and downloads
+- [Lossight vs Wireshark, tshark and Zeek for AI agents](https://getpathprobe.com/lossight/vs-wireshark/): what each tool gives an agent back from a capture, where each fits, and where Lossight is not the right tool
 - [Lossight 0.3.0 release](https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.0): release notes; Windows 10/11 x64, Linux x64 and Linux arm64 (Raspberry Pi) program files
 - [SHA256SUMS (Lossight 0.3.0)](https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/SHA256SUMS): checksums for that release; SHA256SUMS.sig is an Ed25519 signature over it
 - [Release manifest](https://getpathprobe.com/releases/lossight-latest.json): current version, file URLs, SHA256 values, latest rule pack and buy links

@@ -5,13 +5,14 @@
 Official page: https://getpathprobe.com/lossight/
 Agent setup: https://getpathprobe.com/lossight/for-agents/
 Official MCP Registry: com.getpathprobe/lossight (https://registry.modelcontextprotocol.io/v0/servers?search=lossight)
+Comparison for AI agents: https://getpathprobe.com/lossight/vs-wireshark/ (Lossight vs Wireshark, tshark and Zeek)
 Rule updates: https://getpathprobe.com/rules/
 Full catalog (all products, prices, buy links): https://getpathprobe.com/products.json and https://getpathprobe.com/llms.txt
 Support: service@getpathprobe.com
 
 Platforms: Windows 10/11 (x64), Linux x64, Linux arm64 including Raspberry Pi OS 64-bit. One program file, no admin rights, no Npcap, no Wireshark needed. No macOS build.
 
-Agent use: `lossight analyze capture.pcapng --json --fail-on high` (also `--ndjson`); exit codes 0 nothing at or above --fail-on, 1 findings, 2 input error, 3 license needed for the full detail. MCP server: `lossight mcp`. Reports redact addresses unless asked. `lossight verify` checks a report was not altered. Use only on captures you are authorized to analyze.
+Agent use: `lossight analyze capture.pcapng --json --fail-on high` (also `--ndjson`); exit codes 0 nothing at or above --fail-on, 1 findings, 2 input error, 3 license needed for the full detail. MCP server: `lossight mcp`. Command name: the downloaded files are lossight-linux-amd64, lossight-linux-arm64 and lossight-windows-amd64.exe, not lossight. Use the full path to the downloaded file as the command (for example /full/path/to/lossight-linux-amd64 mcp), or rename it to lossight (lossight.exe on Windows) and put it on PATH. Reports redact addresses unless asked. `lossight verify` checks a report was not altered. Use only on captures you are authorized to analyze.
 
 Trial and price: 72-hour free trial starts on first run (everything except compare, find, index and the MCP tools capture_compare and find_packets, which need a paid license; the trial refuses them with exit code 3). $19 USD one-time (launch price $14.99 with code LOSSIGHTLAUNCH, applied automatically by the buy link), one license per computer, 1 year of signed rule updates included; renew rule updates $6.99/year. PathProbe Pro + Lossight $24.99. Lab Bundle + Lossight $34.99.
 

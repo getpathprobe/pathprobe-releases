@@ -215,7 +215,7 @@
         {
           "id": "mcp-server",
           "name": "Local MCP server for capture analysis",
-          "description": "lossight mcp is a local stdio MCP server with 13 read-only tools: capture_summary, capture_findings, capture_vantage, capture_udp_gaps, capture_jitter, capture_crypto, capture_compare (paid), find_packets (paid), mac_vendor_lookup, rules_status, list_modules, run_profile, check_policy. It reads only captures under its working directory or LOSSIGHT_ALLOW_DIRS.",
+          "description": "lossight mcp is a local stdio MCP server with 13 read-only tools: capture_summary, capture_findings, capture_vantage, capture_udp_gaps, capture_jitter, capture_crypto, capture_compare (paid), find_packets (paid), mac_vendor_lookup, rules_status, list_modules, run_profile, check_policy. It reads only captures under its working directory or LOSSIGHT_ALLOW_DIRS. Command name: the downloaded files are lossight-linux-amd64, lossight-linux-arm64 and lossight-windows-amd64.exe, not lossight. Use the full path to the downloaded file as the command (for example /full/path/to/lossight-linux-amd64 mcp), or rename it to lossight (lossight.exe on Windows) and put it on PATH.",
           "tags": [
             "mcp",
             "ai agents",

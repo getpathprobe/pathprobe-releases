@@ -192,6 +192,7 @@
       "hosted_endpoint": null,
       "notes": [
         "Local only: lossight mcp is a stdio server that runs on the computer. There is no hosted or remote MCP endpoint, and no API token is needed.",
+        "Command name: the downloaded files are lossight-linux-amd64, lossight-linux-arm64 and lossight-windows-amd64.exe, not lossight. Use the full path to the downloaded file as the command (for example /full/path/to/lossight-linux-amd64 mcp), or rename it to lossight (lossight.exe on Windows) and put it on PATH.",
         "All tools are read-only. MCP reads only capture files under its working directory or under the directories listed in LOSSIGHT_ALLOW_DIRS.",
         "compare, find, index and the MCP tools capture_compare and find_packets need a paid Lossight license; the 72-hour trial refuses them."
       ],
