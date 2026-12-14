@@ -27,3 +27,40 @@ Signed rule pack: https://getpathprobe.com/rules/lossight-rules-latest.lrp
 
 All sales are final, no refunds except where required by law: https://getpathprobe.com/refund.html
 Lossight, PathProbe and JackedIN are trademarks of PathProbe. © 2026 PathProbe. All rights reserved.
+
+## FAQ
+
+Full FAQ: https://getpathprobe.com/lossight/#faq . Questions: hello@lossight.com
+
+Q: What does Lossight do?
+A: Lossight™ by PathProbe reads a .pcap or .pcapng capture and explains what it found in plain language, with the evidence behind each finding. You get an HTML report you can hand to someone, or JSON you can script.
+
+Q: Does Lossight upload my capture?
+A: No. Lossight runs offline on your computer, and your captures and reports are not uploaded anywhere. Reports also redact addresses unless you ask otherwise. You activate a license once with internet; after that Lossight works offline.
+
+Q: Which computers does Lossight run on?
+A: Windows 10 and Windows 11 (x64), Linux x64, and Linux arm64, including Raspberry Pi OS 64-bit. It is one program file, with no admin rights, Npcap or Wireshark needed. There is no macOS build.
+
+Q: Which capture files can Lossight read?
+A: Lossight reads .pcap and .pcapng files, the capture file formats used by tools such as Wireshark and by the PathProbe inline tap. Use only on captures you are authorized to analyze.
+
+Q: Is Lossight free, a trial, or paid?
+A: There is a free 72-hour full trial that starts the first time you run Lossight, and no card is needed. After the trial, the free version still analyzes your capture and shows a findings summary; the full evidence and the HTML report need a license. A license is a one-time purchase, no subscription: Lossight is $19, or $14.99 with the launch code LOSSIGHTLAUNCH, which the buy link applies automatically. PathProbe Pro + Lossight is $24.99, and Lab Bundle + Lossight (PathProbe Pro + JackedIN + Lossight) is $34.99.
+
+Q: Can I use one license on more than one computer?
+A: No. One license = one computer, and the license is non-transferable: it is locked to the computer where it is activated. Another computer needs its own license.
+
+Q: How do I get my license key?
+A: Your license key is emailed to the address you used at checkout, usually within minutes and always within about 1 hour. Check your spam folder too. When it arrives, activate it once with internet: lossight license activate --key followed by your key. If no email arrives after 1 hour, contact support with your Paddle order number and the key will be resent.
+
+Q: Does my PathProbe Pro license include Lossight?
+A: Lossight is sold on its own and in two bundles that include it: PathProbe Pro + Lossight ($24.99, one key unlocks both) and Lab Bundle + Lossight ($34.99, PathProbe Pro + JackedIN + Lossight). If you already own PathProbe Pro and add Lossight, your year of rule updates starts the day you buy Lossight. PathProbe Pro + Lossight and Lab Bundle + Lossight buyers also get PathProbe 1.3.0, the PathProbe version that accepts the combined key.
+
+Q: How do rule updates work, and what happens after the first year?
+A: Every Lossight license includes one year of signed rule updates from the purchase date. Lossight never stops working: after your year ends it still analyzes captures with the rules you have, and only new rule packs stop. You can renew rule updates for $6.99 a year on the rule updates page, before or after your year ends. Use the same email address you bought with; the new key is emailed, and you activate it once on the same computer.
+
+Q: Can scripts and AI agents use Lossight?
+A: Yes. Lossight is a command-line program with --json and --ndjson output and --fail-on exit codes for scripts and CI: 0 means nothing at or above the chosen level, 1 means findings, 2 means an input error, and 3 means a license is needed for the full detail. It also includes an MCP server (lossight mcp) for AI agents.
+
+Q: What is the refund policy?
+A: All sales are final, no refunds except where required by law. Paddle.com is the Merchant of Record for all orders. See the Refund Policy.
