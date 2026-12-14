@@ -189,7 +189,8 @@
           "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/lossight-512.png",
           "sha256": "5364f72579b9252e69e9793b3cad34bf21e4e0266b4ee352dd1897c99f0ddd5a"
         }
-      }
+      },
+      "mcp_registry": "com.getpathprobe/lossight"
     },
     {
       "id": "pathprobe-pro-lossight",
@@ -271,7 +272,8 @@
         "How we spotted it and What to do on every finding in text, JSON and HTML reports",
         "Robot app icon: Windows exe icon, HTML report favicon, Linux lossight.desktop with 256 px and 512 px icons",
         "Paid-only: compare, find, index and the MCP tools capture_compare and find_packets need a paid Lossight license; the 72-hour trial refuses them"
-      ]
+      ],
+      "mcp_registry": "com.getpathprobe/lossight"
     },
     {
       "id": "lab-bundle-lossight",
@@ -354,7 +356,8 @@
         "How we spotted it and What to do on every finding in text, JSON and HTML reports",
         "Robot app icon: Windows exe icon, HTML report favicon, Linux lossight.desktop with 256 px and 512 px icons",
         "Paid-only: compare, find, index and the MCP tools capture_compare and find_packets need a paid Lossight license; the 72-hour trial refuses them"
-      ]
+      ],
+      "mcp_registry": "com.getpathprobe/lossight"
     },
     {
       "id": "lossight-rules-renewal",
