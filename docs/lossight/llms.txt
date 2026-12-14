@@ -21,8 +21,11 @@ Buy (opens the Paddle checkout in a browser that runs JavaScript; a person appro
 
 The license key is emailed after payment (delivery may take up to 1 hour). Activate: `lossight license activate --key <key>`.
 
-Downloads (0.2.0): https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.2.0
-What's new in 0.2.0: weak or outdated encryption per client (TLS, SSH, QUIC), cleartext Telnet/FTP/HTTP Basic/SNMP/POP3/IMAP detection without copying credentials, RTP/MPEG-TS/UDP gap and jitter findings (--seq-field), TCP retransmission/reset/handshake and QUIC findings, lossight mac update for the IEEE vendor list, Windows file properties show 0.2.0. Previous release 0.1.0: https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.1.0
+Downloads (0.3.0): https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.0
+What's new in 0.3.0: capture compare (missing, delayed >5 ms and TTL-changed packets between two captures; a 600,000-packet pair in about 1-2 s on a PC, about 11 s on a Raspberry Pi), lossight index + lossight find for instant packet lookup on captures over 1 GB, path-health findings with an explainable 0-100 health score (per-type caps, ordinary resets not scored), injected-RST/tamper detection, fewer false alarms (checksum offload, FCS, bad SYN-ACK, pcapng byte order), How we spotted it / What to do on every finding, robot app icon (Windows exe icon, report favicon, Linux lossight.desktop + 256/512 px icons). Paid-only: compare, find, index and the MCP tools capture_compare and find_packets need a paid Lossight license; the 72-hour trial refuses them.
+MCP tools (lossight mcp, read-only): capture_summary, capture_findings, capture_vantage, capture_udp_gaps, capture_jitter, capture_crypto, capture_compare, find_packets, mac_vendor_lookup, rules_status, list_modules, run_profile, check_policy
+Paid-only: compare, find, index and the MCP tools capture_compare and find_packets need a paid Lossight license; the 72-hour trial refuses them.
+Previous releases: 0.2.0 https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.2.0 , 0.1.0 https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.1.0
 Checksums and manifest: https://getpathprobe.com/releases/lossight-latest.json
 Signed rule pack: https://getpathprobe.com/rules/lossight-rules-latest.lrp
 Logo: https://getpathprobe.com/lossight/lossight-logo-512.png
