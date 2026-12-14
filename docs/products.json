@@ -249,6 +249,8 @@
   "agent_discovery": {
     "mcp_manifest": "https://getpathprobe.com/.well-known/mcp.json",
     "agent_card": "https://getpathprobe.com/.well-known/agent-card.json",
-    "llms_txt": "https://getpathprobe.com/llms.txt"
+    "llms_txt": "https://getpathprobe.com/llms.txt",
+    "lossight_llms_txt": "https://getpathprobe.com/lossight/llms.txt",
+    "lossight_release_manifest": "https://getpathprobe.com/releases/lossight-latest.json"
   }
 }

@@ -5,6 +5,7 @@
 Official website: https://getpathprobe.com/jackedin/
 The current product page is served at https://getpathprobe.com/jackedin/ (getjackedin.com redirects there).
 Support: service@getpathprobe.com
+Also from PathProbe: Lossight, an offline pcap/pcapng analyzer with an MCP server: https://getpathprobe.com/lossight/ (catalog: https://getpathprobe.com/llms.txt)
 
 JackedIN runs the same engine from the window, the CLI, Python, Ansible, and MCP. `jackedin exec` (and the MCP `exec` tool) reads the command list first, waits until the device prompt returns, pages through `--More--` and similar markers, and can print JSON (`--json` or `--output json`, or `JACKEDIN_JSON=1`). Use it instead of piping into `jackedin connect`. Pacing flags are `--line-delay`, `--char-delay`, and `--wait-for-echo`. `--prompt REGEX` replaces the detected prompt; `--vendor NAME` forces a profile. Built-in profiles for Junos, Cisco IOS/NX-OS, Arista, Nokia, MikroTik and more.
 

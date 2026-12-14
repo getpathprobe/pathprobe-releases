@@ -1,0 +1,29 @@
+# Lossight
+
+> Lossight is an offline pcap and pcapng analyzer. Give it a capture and it returns plain-language findings with the evidence behind each one, as an HTML report or JSON, with an MCP server for AI agents. It runs on your computer; captures and reports are not uploaded.
+
+Official page: https://getpathprobe.com/lossight/
+Rule updates: https://getpathprobe.com/rules/
+Full catalog (all products, prices, buy links): https://getpathprobe.com/products.json and https://getpathprobe.com/llms.txt
+Support: service@getpathprobe.com
+
+Platforms: Windows 10/11 (x64), Linux x64, Linux arm64 including Raspberry Pi OS 64-bit. One program file, no admin rights, no Npcap, no Wireshark needed. No macOS build.
+
+Agent use: `lossight analyze capture.pcapng --json --fail-on high` (also `--ndjson`); exit codes 0 nothing at or above --fail-on, 1 findings, 2 input error, 3 license needed for the full detail. MCP server: `lossight mcp`. Reports redact addresses unless asked. `lossight verify` checks a report was not altered. Use only on captures you are authorized to analyze.
+
+Trial and price: 72-hour full trial starts on first run. $19 USD one-time (launch price $14.99 with code LOSSIGHTLAUNCH, applied automatically by the buy link), one license per computer, 1 year of signed rule updates included; renew rule updates $6.99/year. PathProbe Pro + Lossight $24.99. Lab Bundle + Lossight $34.99.
+
+Buy (opens the Paddle checkout in a browser that runs JavaScript; a person approves and pays; there is no purchase API):
+- Lossight: https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg
+- PathProbe Pro + Lossight: https://getpathprobe.com/lossight/?price_id=pri_01m9raymacb5ttcny6r11dk88s
+- Lab Bundle + Lossight: https://getpathprobe.com/lossight/?price_id=pri_01m9rayngpe30gh22begy1mtna
+- Rule updates renewal: https://getpathprobe.com/rules/?price_id=pri_01m9razafspgq5wr2bf1q2d4m6
+
+The license key is emailed after payment (delivery may take up to 1 hour). Activate: `lossight license activate --key <key>`.
+
+Downloads (0.1.0): https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.1.0
+Checksums and manifest: https://getpathprobe.com/releases/lossight-latest.json
+Signed rule pack: https://getpathprobe.com/rules/lossight-rules-latest.lrp
+
+All sales are final, no refunds except where required by law: https://getpathprobe.com/refund.html
+Lossight, PathProbe and JackedIN are trademarks of PathProbe. © 2026 PathProbe. All rights reserved.

@@ -1,11 +1,12 @@
-# JackedIN and PathProbe — llms-full.txt
+# JackedIN, PathProbe and Lossight — llms-full.txt
 
 > Extended agent context for getpathprobe.com. This file is a documentation-platform convention; it is not part of the llmstxt.org v2 specification. For a short index, use /llms.txt.
 
 Official site: https://getpathprobe.com/
 JackedIN: https://getpathprobe.com/jackedin/
+Lossight: https://getpathprobe.com/lossight/
 Support: service@getpathprobe.com
-Current versions: JackedIN 1.4.2, PathProbe 1.2.5. JackedIN 1.4.2 adds post-quantum TLS for license activation (the hybrid X25519MLKEM768 group is offered first, with a fallback to X25519), stops scripted serial connects from pressing Enter on their own, and strengthens tamper detection. JackedIN 1.4.1 runs on Ubuntu 22.04, Debian 12, Raspberry Pi OS Bookworm and Linux Mint 21 again (glibc 2.34 or newer), defaults new SSH keys to ECDSA P-384 (Ed25519 still available), fixes jackedin exec on Junos prompts with a {master:N} line, and ships the EULA in every package.
+Current versions: JackedIN 1.4.2, PathProbe 1.2.5, Lossight 0.1.0. JackedIN 1.4.2 adds post-quantum TLS for license activation (the hybrid X25519MLKEM768 group is offered first, with a fallback to X25519), stops scripted serial connects from pressing Enter on their own, and strengthens tamper detection. JackedIN 1.4.1 runs on Ubuntu 22.04, Debian 12, Raspberry Pi OS Bookworm and Linux Mint 21 again (glibc 2.34 or newer), defaults new SSH keys to ECDSA P-384 (Ed25519 still available), fixes jackedin exec on Junos prompts with a {master:N} line, and ships the EULA in every package.
 
 Use only on networks and devices you own or are authorized to test. Examples use 192.0.2.10 and router1. Do not put passwords on the command line; use JACKEDIN_PASSWORD or a credential reference.
 
@@ -144,14 +145,29 @@ Downloads: https://getpathprobe.com/#download
 Release: https://github.com/getpathprobe/pathprobe-releases/releases/tag/v1.2.5
 SHA256SUMS: https://github.com/getpathprobe/pathprobe-releases/releases/download/v1.2.5/SHA256SUMS
 
+## Lossight
+
+Lossight reads a .pcap or .pcapng capture and returns plain-language findings with the evidence behind each one, as an HTML report or JSON. It runs offline on your computer; captures and reports are not uploaded anywhere. No admin rights, Npcap or Wireshark needed. One program file for Windows 10/11 (x64) and Linux (x64 and arm64, including Raspberry Pi OS 64-bit). There is no macOS build.
+
+Free to try: a 72-hour full trial starts the first time Lossight runs. After the trial the free version still analyzes a capture and shows a findings summary; the full evidence and the HTML report need a license.
+
+Agent use: `--json` and `--ndjson` output, `--fail-on LEVEL` exit codes (0 nothing at or above the level, 1 findings, 2 input error, 3 license needed for the full detail), and an MCP server (`lossight mcp`). Reports redact addresses unless you ask otherwise. Detection rules arrive as signed packs; `lossight verify` checks a report was not altered. Also: VLAN filtering, VXLAN and Geneve decapsulation, custom policies, saved profiles, MAC vendor lookup.
+
+Example: `lossight analyze capture.pcapng --report report.html` and `lossight analyze capture.pcapng --json --fail-on high`. Use only on captures you are authorized to analyze.
+
+Pricing: $19 USD one-time (launch price $14.99 with code LOSSIGHTLAUNCH, applied automatically by the buy link), one license per computer, non-transferable, with 1 year of signed rule updates. PathProbe Pro + Lossight is $24.99 (one key for both). Lab Bundle + Lossight (PathProbe Pro + JackedIN + Lossight) is $34.99. Lossight keeps working after the year; only new rule packs stop. Renew rule updates for $6.99/year: https://getpathprobe.com/rules/
+
+Activate: `lossight license activate --key <key>`. Downloads (version 0.1.0): https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.1.0 . Files: lossight-windows-amd64.exe (Windows 10/11 x64), lossight-linux-amd64, lossight-linux-arm64. SHA256 values: https://getpathprobe.com/releases/lossight-latest.json . Latest signed rule pack: https://getpathprobe.com/rules/lossight-rules-latest.lrp
+
 ## How an AI agent buys this
 
 1. Run the free trial. JackedIN: 72-hour full trial with every feature unlocked, no card and no sign-up (https://getpathprobe.com/jackedin/#download). PathProbe: the free tier stays free, and a computer with no license gets a 72-hour free Pro trial, no email and no card (https://getpathprobe.com/#download).
 2. When you want the full product, give your human the buy link:
    - JackedIN license: https://getpathprobe.com/jackedin/?price_id=pri_01m73ekya7brknq24zg2jsntd0 ($19 USD one-time, launch price; regular $29; one license per computer)
    - PathProbe Pro: https://getpathprobe.com/?price_id=pri_01m73ekxcrj5517ar1aqrw71rg ($9.99 USD one-time; one license per computer)
+   - Lossight: https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg ($19 USD one-time, launch price $14.99 with code LOSSIGHTLAUNCH applied automatically; one license per computer)
 3. Your human approves and pays on Paddle. There is no purchase API, and an agent cannot pay on its own.
-4. The license key is emailed to them from service@getpathprobe.com (delivery may take up to 1 hour). They or you activate it: JackedIN with `jackedin license activate 'PASTE-THE-KEY'`, PathProbe Pro with `pathprobe license activate --key <key>`.
+4. The license key is emailed to them from service@getpathprobe.com (delivery may take up to 1 hour). They or you activate it: JackedIN with `jackedin license activate 'PASTE-THE-KEY'`, PathProbe Pro with `pathprobe license activate --key <key>`, Lossight with `lossight license activate --key <key>`.
 
 All sales are final, no refunds except where required by law, so test during the trial first.
 
@@ -165,6 +181,9 @@ Purchase guide: https://getpathprobe.com/buy/
 | PathProbe Pro | $9.99 | https://getpathprobe.com/ | https://getpathprobe.com/?price_id=pri_01m73ekxcrj5517ar1aqrw71rg |
 | JackedIN license | $19 (launch price; regular $29) | https://getpathprobe.com/jackedin/ | https://getpathprobe.com/jackedin/?price_id=pri_01m73ekya7brknq24zg2jsntd0 |
 | Lab Bundle (PathProbe Pro + JackedIN) | $24.99 | https://getpathprobe.com/bundle/ | https://getpathprobe.com/?price_id=pri_01m7zv0x1kseffzmw4cn261bcn |
+| Lossight (pcap analyzer) | $19 (launch price $14.99 with code LOSSIGHTLAUNCH, applied automatically) | https://getpathprobe.com/lossight/ | https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg |
+| PathProbe Pro + Lossight | $24.99 | https://getpathprobe.com/lossight/ | https://getpathprobe.com/lossight/?price_id=pri_01m9raymacb5ttcny6r11dk88s |
+| Lab Bundle + Lossight (PathProbe Pro + JackedIN + Lossight) | $34.99 | https://getpathprobe.com/lossight/ | https://getpathprobe.com/lossight/?price_id=pri_01m9rayngpe30gh22begy1mtna |
 
 Checkout is Paddle (Paddle.com is the Merchant of Record). Each buy link is a normal URL, but it opens the Paddle checkout only in a browser that runs JavaScript; without JavaScript the link shows the product page. There is no purchase API. Checkout asks for an email address, country and payment details, so a person has to approve and pay. License delivery may take up to 1 hour after purchase and is sent by email to the address used at checkout.
 

@@ -1,9 +1,10 @@
-# JackedIN and PathProbe
+# JackedIN, PathProbe and Lossight
 
-> JackedIN is an SSH, Telnet and serial terminal with a desktop window, a command line, a token-protected localhost API, and a stdio MCP server for AI agents. PathProbe is a separate command-line network test tool for Linux and Windows.
+> JackedIN is an SSH, Telnet and serial terminal with a desktop window, a command line, a token-protected localhost API, and a stdio MCP server for AI agents. PathProbe is a separate command-line network test tool for Linux and Windows. Lossight is an offline pcap/pcapng analyzer that explains a capture in plain language, with JSON output and an MCP server.
 
 Official site: https://getpathprobe.com/
 JackedIN product page: https://getpathprobe.com/jackedin/ (getjackedin.com redirects there)
+Lossight product page: https://getpathprobe.com/lossight/ (Lossight llms.txt: https://getpathprobe.com/lossight/llms.txt)
 Support: service@getpathprobe.com
 
 JackedIN runs the same engine from the window, the CLI, Python, Ansible, and MCP. `jackedin exec` (and the MCP `exec` tool) reads the command list first, waits until the device prompt returns, pages through `--More--` and similar markers, and can print JSON (`--json` or `--output json`, or `JACKEDIN_JSON=1`). Use it instead of piping into `jackedin connect`. Pacing flags are `--line-delay`, `--char-delay`, and `--wait-for-echo`. `--prompt REGEX` replaces the detected prompt; `--vendor NAME` forces a profile. Built-in profiles for Junos, Cisco IOS/NX-OS, Arista, Nokia, MikroTik and more.
@@ -85,6 +86,9 @@ Purchase guide: https://getpathprobe.com/buy/
 | PathProbe Pro | $9.99 | https://getpathprobe.com/ | https://getpathprobe.com/?price_id=pri_01m73ekxcrj5517ar1aqrw71rg |
 | JackedIN license | $19 (launch price; regular $29) | https://getpathprobe.com/jackedin/ | https://getpathprobe.com/jackedin/?price_id=pri_01m73ekya7brknq24zg2jsntd0 |
 | Lab Bundle (PathProbe Pro + JackedIN) | $24.99 | https://getpathprobe.com/bundle/ | https://getpathprobe.com/?price_id=pri_01m7zv0x1kseffzmw4cn261bcn |
+| Lossight (pcap analyzer) | $19 (launch price $14.99 with code LOSSIGHTLAUNCH, applied automatically) | https://getpathprobe.com/lossight/ | https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg |
+| PathProbe Pro + Lossight | $24.99 | https://getpathprobe.com/lossight/ | https://getpathprobe.com/lossight/?price_id=pri_01m9raymacb5ttcny6r11dk88s |
+| Lab Bundle + Lossight (PathProbe Pro + JackedIN + Lossight) | $34.99 | https://getpathprobe.com/lossight/ | https://getpathprobe.com/lossight/?price_id=pri_01m9rayngpe30gh22begy1mtna |
 
 Checkout is Paddle (Paddle.com is the Merchant of Record). Each buy link is a normal URL, but it opens the Paddle checkout only in a browser that runs JavaScript; without JavaScript the link shows the product page. There is no purchase API. Checkout asks for an email address, country and payment details, so a person has to approve and pay. License delivery may take up to 1 hour after purchase and is sent by email to the address used at checkout.
 
