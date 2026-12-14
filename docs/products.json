@@ -190,7 +190,8 @@
           "sha256": "5364f72579b9252e69e9793b3cad34bf21e4e0266b4ee352dd1897c99f0ddd5a"
         }
       },
-      "mcp_registry": "com.getpathprobe/lossight"
+      "mcp_registry": "com.getpathprobe/lossight",
+      "for_agents_url": "https://getpathprobe.com/lossight/for-agents/"
     },
     {
       "id": "pathprobe-pro-lossight",
@@ -380,6 +381,7 @@
     "agent_card": "https://getpathprobe.com/.well-known/agent-card.json",
     "llms_txt": "https://getpathprobe.com/llms.txt",
     "lossight_llms_txt": "https://getpathprobe.com/lossight/llms.txt",
-    "lossight_release_manifest": "https://getpathprobe.com/releases/lossight-latest.json"
+    "lossight_release_manifest": "https://getpathprobe.com/releases/lossight-latest.json",
+    "lossight_for_agents": "https://getpathprobe.com/lossight/for-agents/"
   }
 }

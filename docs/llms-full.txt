@@ -153,7 +153,7 @@ Free to try: a 72-hour full trial starts the first time Lossight runs. After the
 
 Agent use: `--json` and `--ndjson` output, `--fail-on LEVEL` exit codes (0 nothing at or above the level, 1 findings, 2 input error, 3 license needed for the full detail), and an MCP server (`lossight mcp`). Reports redact addresses unless you ask otherwise. Detection rules arrive as signed packs; `lossight verify` checks a report was not altered. Also: VLAN filtering, VXLAN and Geneve decapsulation, custom policies, saved profiles, MAC vendor lookup.
 
-Example: `lossight analyze capture.pcapng --report report.html` and `lossight analyze capture.pcapng --json --fail-on high`. Use only on captures you are authorized to analyze.
+Example: `lossight analyze capture.pcapng --report report.html` and `lossight analyze capture.pcapng --json --fail-on high`. Use only on captures you are authorized to analyze. Agent setup (download and checksums, CLI, MCP config, the 13 MCP tools, trial and buying): https://getpathprobe.com/lossight/for-agents/
 
 Pricing: $19 USD one-time (launch price $14.99 with code LOSSIGHTLAUNCH, applied automatically by the buy link), one license per computer, non-transferable, with 1 year of signed rule updates. PathProbe Pro + Lossight is $24.99 (one key for both). Lab Bundle + Lossight (PathProbe Pro + JackedIN + Lossight) is $34.99. Lossight keeps working after the year; only new rule packs stop. Renew rule updates for $6.99/year: https://getpathprobe.com/rules/
 

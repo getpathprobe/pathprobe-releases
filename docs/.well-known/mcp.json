@@ -79,5 +79,203 @@
     "llms_txt": "https://getpathprobe.com/jackedin/llms.txt",
     "catalog": "https://getpathprobe.com/products.json"
   },
-  "updated": "2026-12-13"
+  "updated": "2026-12-13",
+  "servers": [
+    {
+      "name": "com.getpathprobe/jackedin",
+      "title": "JackedIN",
+      "description": "SSH, Telnet and serial terminal with a local stdio MCP server: prompt-aware exec with complete output and JSON results. In MCP and local API sessions a command that changes something runs only after a person approves it.",
+      "version": "1.4.2",
+      "websiteUrl": "https://getpathprobe.com/jackedin/ai-agents/",
+      "vendor": {
+        "name": "PathProbe",
+        "url": "https://getpathprobe.com/",
+        "support": "service@getpathprobe.com"
+      },
+      "registry": {
+        "name": "com.getpathprobe/jackedin",
+        "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.getpathprobe"
+      },
+      "directories": [
+        "https://mcp.so/agents/jackedin-261394"
+      ],
+      "transport": {
+        "type": "stdio",
+        "command": "jackedin",
+        "args": [
+          "mcp"
+        ],
+        "env": {
+          "JACKEDIN_API_TOKEN": "token saved in JackedIN Settings (or set it yourself)",
+          "JACKEDIN_API_PORT": "optional, default 47321"
+        }
+      },
+      "hosted_endpoint": null,
+      "notes": [
+        "Local only: jackedin mcp talks to the JackedIN local API on 127.0.0.1. There is no hosted or remote MCP endpoint.",
+        "The local API is off by default. A person turns it on in JackedIN Settings (or runs jackedin headless with the API enabled).",
+        "Approval scope: only MCP and local API sessions gate changes behind a person's approval. jackedin exec and jackedin plink run from a shell are not gated."
+      ],
+      "tools": [
+        "list_sessions",
+        "open_session",
+        "send_session",
+        "exec",
+        "send_break",
+        "read_session",
+        "close_session",
+        "wait_for_output",
+        "scan_ports",
+        "ping_host",
+        "trace_host",
+        "read_events"
+      ],
+      "install": {
+        "version": "1.4.2",
+        "release": "https://github.com/getpathprobe/jackedin-releases/releases/tag/v1.4.2",
+        "checksums": "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/SHA256SUMS",
+        "downloads": {
+          "Windows 10, Windows 11 (x64)": "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_x64-setup.exe",
+          "Ubuntu, Debian, Linux Mint (x86_64)": "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_amd64.deb",
+          "Linux (x86_64)": "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/jackedin_1.4.2_linux_x64.zip",
+          "Raspberry Pi OS 64-bit, Linux (arm64)": "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_arm64.deb",
+          "Linux (arm64), Raspberry Pi OS 64-bit": "https://github.com/getpathprobe/jackedin-releases/releases/download/v1.4.2/JackedIN_1.4.2_arm64.AppImage"
+        },
+        "platforms": "Windows 10/11 x64, Ubuntu/Debian x86_64 and arm64, Raspberry Pi OS 64-bit. No macOS build."
+      },
+      "license": {
+        "model": "one-time purchase, 1 license = 1 computer",
+        "trial": "72 hours, every feature unlocked, no card and no email",
+        "price": {
+          "amount": "19.00",
+          "currency": "USD",
+          "note": "launch price"
+        },
+        "buy_url": "https://getpathprobe.com/jackedin/?price_id=pri_01m73ekya7brknq24zg2jsntd0",
+        "activate": "jackedin license activate '<key>'",
+        "refunds": "All sales are final, no refunds except where required by law. https://getpathprobe.com/refund.html",
+        "agent_can_complete_payment_alone": false
+      },
+      "docs": {
+        "for_agents": "https://getpathprobe.com/jackedin/for-agents/",
+        "ai_agents": "https://getpathprobe.com/jackedin/ai-agents/",
+        "llms_txt": "https://getpathprobe.com/jackedin/llms.txt",
+        "catalog": "https://getpathprobe.com/products.json"
+      },
+      "updated": "2026-12-13"
+    },
+    {
+      "name": "com.getpathprobe/lossight",
+      "title": "Lossight",
+      "description": "Offline pcap/pcapng analyzer with a local stdio MCP server (lossight mcp): 13 read-only tools for plain-language findings, capture compare and packet find.",
+      "version": "0.3.0",
+      "websiteUrl": "https://getpathprobe.com/lossight/",
+      "vendor": {
+        "name": "PathProbe",
+        "url": "https://getpathprobe.com/",
+        "support": "hello@lossight.com"
+      },
+      "registry": {
+        "name": "com.getpathprobe/lossight",
+        "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.getpathprobe"
+      },
+      "transport": {
+        "type": "stdio",
+        "command": "lossight",
+        "args": [
+          "mcp"
+        ],
+        "env": {
+          "LOSSIGHT_ALLOW_DIRS": "optional, comma-separated directories the MCP tools may read captures from (default: the working directory)"
+        }
+      },
+      "hosted_endpoint": null,
+      "notes": [
+        "Local only: lossight mcp is a stdio server that runs on the computer. There is no hosted or remote MCP endpoint, and no API token is needed.",
+        "All tools are read-only. MCP reads only capture files under its working directory or under the directories listed in LOSSIGHT_ALLOW_DIRS.",
+        "compare, find, index and the MCP tools capture_compare and find_packets need a paid Lossight license; the 72-hour trial refuses them."
+      ],
+      "tools": [
+        "capture_summary",
+        "capture_findings",
+        "capture_vantage",
+        "capture_udp_gaps",
+        "capture_jitter",
+        "capture_crypto",
+        "capture_compare",
+        "find_packets",
+        "mac_vendor_lookup",
+        "rules_status",
+        "list_modules",
+        "run_profile",
+        "check_policy"
+      ],
+      "paid_only_tools": [
+        "capture_compare",
+        "find_packets"
+      ],
+      "install": {
+        "version": "0.3.0",
+        "release": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.0",
+        "checksums": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/SHA256SUMS",
+        "downloads": {
+          "Windows 10, Windows 11 (x64)": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/lossight-windows-amd64.exe",
+          "Linux (x86_64)": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/lossight-linux-amd64",
+          "Linux (arm64), Raspberry Pi OS 64-bit": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/lossight-linux-arm64"
+        },
+        "sha256": {
+          "lossight-windows-amd64.exe": "66a74f710bb1cd3e50266acb2a059fd9945e5284a6e7b0c61e31fc37a8b3a037",
+          "lossight-linux-amd64": "4db89b313861bf3e1f10bf5164f118657a2781bbdc0b1fe4de3aa3d598012800",
+          "lossight-linux-arm64": "e4cdc301505ed4955f65a43d507d63ec3021922cc575845e424d6bb01a5ca7f1"
+        },
+        "platforms": "Windows 10/11 x64, Linux x64, Linux arm64 including Raspberry Pi OS 64-bit. One program file, no installer. No macOS build.",
+        "windows_note": "The Windows file is not code-signed yet; SmartScreen may show 'Windows protected your PC'. Click More info, then Run anyway, and check the file against SHA256SUMS."
+      },
+      "license": {
+        "model": "one-time purchase, 1 license = 1 computer",
+        "trial": "72 hours, starts the first time Lossight runs, no card. compare, find, index, capture_compare and find_packets are not included in the trial.",
+        "price": {
+          "amount": "19.00",
+          "currency": "USD",
+          "launch_price": "14.99",
+          "launch_code": "LOSSIGHTLAUNCH",
+          "note": "launch price $14.99 with code LOSSIGHTLAUNCH, applied automatically by buy_url"
+        },
+        "bundles": [
+          {
+            "name": "PathProbe Pro + Lossight",
+            "amount": "24.99",
+            "currency": "USD",
+            "buy_url": "https://getpathprobe.com/lossight/?price_id=pri_01m9raymacb5ttcny6r11dk88s"
+          },
+          {
+            "name": "Lab Bundle + Lossight (PathProbe Pro + JackedIN + Lossight)",
+            "amount": "34.99",
+            "currency": "USD",
+            "buy_url": "https://getpathprobe.com/lossight/?price_id=pri_01m9rayngpe30gh22begy1mtna"
+          }
+        ],
+        "rule_updates": {
+          "included": "1 year of signed rule updates",
+          "renewal": {
+            "amount": "6.99",
+            "currency": "USD",
+            "period": "year",
+            "buy_url": "https://getpathprobe.com/rules/?price_id=pri_01m9razafspgq5wr2bf1q2d4m6"
+          }
+        },
+        "buy_url": "https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg",
+        "activate": "lossight license activate --key <key>",
+        "refunds": "All sales are final, no refunds except where required by law. https://getpathprobe.com/refund.html",
+        "agent_can_complete_payment_alone": false
+      },
+      "docs": {
+        "for_agents": "https://getpathprobe.com/lossight/for-agents/",
+        "llms_txt": "https://getpathprobe.com/lossight/llms.txt",
+        "release_manifest": "https://getpathprobe.com/releases/lossight-latest.json",
+        "catalog": "https://getpathprobe.com/products.json"
+      },
+      "updated": "2026-12-14"
+    }
+  ]
 }
