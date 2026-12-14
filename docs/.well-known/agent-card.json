@@ -70,5 +70,199 @@
     "agent_can_complete_payment_alone": false,
     "refunds": "https://getpathprobe.com/refund.html"
   },
-  "llms_txt": "https://getpathprobe.com/llms.txt"
+  "llms_txt": "https://getpathprobe.com/llms.txt",
+  "cards": [
+    {
+      "name": "JackedIN",
+      "description": "SSH, Telnet and serial terminal for network gear, with a local stdio MCP server and a token-protected localhost API. This card is descriptive: JackedIN is installed software that runs on the user's computer. It does not host an A2A endpoint.",
+      "version": "1.4.2",
+      "url": "https://getpathprobe.com/jackedin/",
+      "documentationUrl": "https://getpathprobe.com/jackedin/for-agents/",
+      "provider": {
+        "organization": "PathProbe",
+        "url": "https://getpathprobe.com/"
+      },
+      "iconUrl": "https://getpathprobe.com/jackedin/jackedin-logo.png",
+      "capabilities": {
+        "streaming": false,
+        "pushNotifications": false,
+        "hosted_a2a_endpoint": false
+      },
+      "defaultInputModes": [
+        "text/plain"
+      ],
+      "defaultOutputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "interfaces": [
+        {
+          "type": "mcp-stdio",
+          "command": "jackedin mcp",
+          "manifest": "https://getpathprobe.com/.well-known/mcp.json"
+        }
+      ],
+      "skills": [
+        {
+          "id": "device-exec",
+          "name": "Run commands on a device and wait for the prompt",
+          "description": "SSH, Telnet or serial: send commands, wait for the device prompt, page through --More--, return complete output with ok, prompt, matched_error and timed_out per command (JSON).",
+          "tags": [
+            "ssh",
+            "telnet",
+            "serial",
+            "network",
+            "json"
+          ]
+        },
+        {
+          "id": "serial-console",
+          "name": "Serial console access",
+          "description": "List ports, open a serial session, send a break, read output.",
+          "tags": [
+            "serial",
+            "console",
+            "break"
+          ]
+        },
+        {
+          "id": "fleet-batch",
+          "name": "Batch a command across many devices",
+          "description": "jackedin fleet runs one command or a command file across many devices with JSON, CSV or text output.",
+          "tags": [
+            "fleet",
+            "batch"
+          ]
+        }
+      ],
+      "commerce": {
+        "price": "19.00",
+        "currency": "USD",
+        "billing": "one-time",
+        "trial": "72 hours, no card",
+        "buy_url": "https://getpathprobe.com/jackedin/?price_id=pri_01m73ekya7brknq24zg2jsntd0",
+        "agent_can_complete_payment_alone": false,
+        "refunds": "https://getpathprobe.com/refund.html"
+      },
+      "llms_txt": "https://getpathprobe.com/llms.txt"
+    },
+    {
+      "name": "Lossight",
+      "description": "Offline pcap and pcapng analyzer with a local stdio MCP server (lossight mcp) and 13 read-only tools. Give it a capture file and it returns plain-language findings with the evidence behind each one. This card is descriptive: Lossight is installed software that runs on the user's computer. It does not host an A2A endpoint.",
+      "version": "0.3.0",
+      "url": "https://getpathprobe.com/lossight/",
+      "documentationUrl": "https://getpathprobe.com/lossight/for-agents/",
+      "provider": {
+        "organization": "PathProbe",
+        "url": "https://getpathprobe.com/"
+      },
+      "iconUrl": "https://getpathprobe.com/lossight/lossight-logo-512.png",
+      "capabilities": {
+        "streaming": false,
+        "pushNotifications": false,
+        "hosted_a2a_endpoint": false
+      },
+      "defaultInputModes": [
+        "text/plain"
+      ],
+      "defaultOutputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "interfaces": [
+        {
+          "type": "mcp-stdio",
+          "command": "lossight mcp",
+          "manifest": "https://getpathprobe.com/.well-known/mcp.json",
+          "registry": "com.getpathprobe/lossight"
+        }
+      ],
+      "skills": [
+        {
+          "id": "capture-findings",
+          "name": "Explain a packet capture",
+          "description": "Read a .pcap or .pcapng file and return plain-language findings with severity, confidence, the evidence frames and, where one applies, a Wireshark display filter. Output as text, HTML report, JSON or NDJSON; --fail-on sets exit codes for CI.",
+          "tags": [
+            "pcap",
+            "pcapng",
+            "packet capture",
+            "network troubleshooting",
+            "json"
+          ]
+        },
+        {
+          "id": "capture-compare",
+          "name": "Compare two captures of the same traffic (paid license)",
+          "description": "Find missing, delayed (over 5 ms) and TTL-changed packets between two captures, for example one taken on each side of a firewall, link or tap. Needs a paid Lossight license; the 72-hour trial refuses it.",
+          "tags": [
+            "pcap",
+            "compare",
+            "packet loss",
+            "paid"
+          ]
+        },
+        {
+          "id": "find-packets",
+          "name": "Find packets fast in large captures (paid license)",
+          "description": "lossight index builds a .lsidx index and lossight find jumps to packets by number, time, address, port or flow, even in captures over 1 GB. Needs a paid Lossight license; the 72-hour trial refuses it.",
+          "tags": [
+            "pcap",
+            "index",
+            "search",
+            "paid"
+          ]
+        },
+        {
+          "id": "mcp-server",
+          "name": "Local MCP server for capture analysis",
+          "description": "lossight mcp is a local stdio MCP server with 13 read-only tools: capture_summary, capture_findings, capture_vantage, capture_udp_gaps, capture_jitter, capture_crypto, capture_compare (paid), find_packets (paid), mac_vendor_lookup, rules_status, list_modules, run_profile, check_policy. It reads only captures under its working directory or LOSSIGHT_ALLOW_DIRS.",
+          "tags": [
+            "mcp",
+            "ai agents",
+            "pcap"
+          ]
+        }
+      ],
+      "mcp_tools": [
+        "capture_summary",
+        "capture_findings",
+        "capture_vantage",
+        "capture_udp_gaps",
+        "capture_jitter",
+        "capture_crypto",
+        "capture_compare",
+        "find_packets",
+        "mac_vendor_lookup",
+        "rules_status",
+        "list_modules",
+        "run_profile",
+        "check_policy"
+      ],
+      "commerce": {
+        "price": "19.00",
+        "currency": "USD",
+        "billing": "one-time",
+        "launch_price": "14.99",
+        "launch_code": "LOSSIGHTLAUNCH",
+        "trial": "72 hours, starts on first run, no card; compare, find, index, capture_compare and find_packets need a paid license",
+        "buy_url": "https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg",
+        "bundles": [
+          {
+            "name": "PathProbe Pro + Lossight",
+            "price": "24.99",
+            "buy_url": "https://getpathprobe.com/lossight/?price_id=pri_01m9raymacb5ttcny6r11dk88s"
+          },
+          {
+            "name": "Lab Bundle + Lossight (PathProbe Pro + JackedIN + Lossight)",
+            "price": "34.99",
+            "buy_url": "https://getpathprobe.com/lossight/?price_id=pri_01m9rayngpe30gh22begy1mtna"
+          }
+        ],
+        "agent_can_complete_payment_alone": false,
+        "refunds": "https://getpathprobe.com/refund.html"
+      },
+      "platforms": "Windows 10/11 x64, Linux x64, Linux arm64 including Raspberry Pi OS 64-bit. No macOS build.",
+      "llms_txt": "https://getpathprobe.com/lossight/llms.txt"
+    }
+  ]
 }

@@ -42,7 +42,7 @@
     "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/lossight-linux-amd64",
     "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/lossight-linux-arm64"
   ],
-  "description": "Offline pcap and pcapng analyzer that turns a capture into plain-language findings with the evidence behind each one, as an HTML report or JSON. $19 one-time with one year of rule updates; free 72-hour full trial.",
+  "description": "Offline pcap and pcapng analyzer that turns a capture into plain-language findings with the evidence behind each one, as an HTML report or JSON. $19 one-time with one year of rule updates; free 72-hour trial (compare, find, index, capture_compare and find_packets need a paid license).",
   "operatingSystem": "Windows 10, Windows 11, Linux (x86_64 and arm64), Raspberry Pi OS 64-bit",
   "applicationCategory": "DeveloperApplication",
   "applicationSubCategory": "Network packet capture analysis",
@@ -272,7 +272,7 @@
       "name": "Is Lossight free, a trial, or paid?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "There is a free 72-hour full trial that starts the first time you run Lossight, and no card is needed. After the trial, the free version still analyzes your capture and shows a findings summary; the full evidence and the HTML report need a license. A license is a one-time purchase, no subscription: Lossight is $19, or $14.99 with the launch code LOSSIGHTLAUNCH, which the buy link applies automatically. PathProbe Pro + Lossight is $24.99, and Lab Bundle + Lossight (PathProbe Pro + JackedIN + Lossight) is $34.99."
+        "text": "There is a free 72-hour trial that starts the first time you run Lossight, and no card is needed. The trial includes everything except compare, find, index and the MCP tools capture_compare and find_packets, which need a paid Lossight license; the trial refuses them with exit code 3. After the trial, the free version still analyzes your capture and shows a findings summary; the full evidence and the HTML report need a license. A license is a one-time purchase, no subscription: Lossight is $19, or $14.99 with the launch code LOSSIGHTLAUNCH, which the buy link applies automatically. PathProbe Pro + Lossight is $24.99, and Lab Bundle + Lossight (PathProbe Pro + JackedIN + Lossight) is $34.99."
       }
     },
     {
@@ -443,7 +443,7 @@ main.wrap .pcard-head img{border:1px solid var(--p3);border-radius:13px}
 </ul>
 <p class="price"><s><span class="visually-hidden">Regular price </span>$19</s> <span class="now">$14.99</span> <span class="per">one-time</span></p>
 <p class="note-line">Launch price with code <code>LOSSIGHTLAUNCH</code>, applied automatically.</p>
-<p class="try">Try first: free 72-hour full trial.</p>
+<p class="try">Try first: free 72-hour trial.</p>
 <a class="btn buybtn buy-gated" hidden data-price="l" href="https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg">Buy Lossight, $14.99</a>
 </article></li>
 <li><article class="pcard" id="buy-pro-lossight">
@@ -456,7 +456,7 @@ main.wrap .pcard-head img{border:1px solid var(--p3);border-radius:13px}
 </ul>
 <p class="price"><span class="now">$24.99</span> <span class="per">one-time</span></p>
 <p class="note-line">Bundle price.</p>
-<p class="try">Try first: free 72-hour full trial.</p>
+<p class="try">Try first: free 72-hour trial.</p>
 <a class="btn buybtn buy-gated" hidden data-price="p" href="https://getpathprobe.com/lossight/?price_id=pri_01m9raymacb5ttcny6r11dk88s">Buy Pro + Lossight, $24.99</a>
 </article></li>
 <li><article class="pcard" id="buy-lab-lossight">
@@ -468,7 +468,7 @@ main.wrap .pcard-head img{border:1px solid var(--p3);border-radius:13px}
 </ul>
 <p class="price"><span class="now">$34.99</span> <span class="per">one-time</span></p>
 <p class="note-line">Bundle price.</p>
-<p class="try">Try first: free 72-hour full trial.</p>
+<p class="try">Try first: free 72-hour trial.</p>
 <a class="btn buybtn buy-gated" hidden data-price="b" href="https://getpathprobe.com/lossight/?price_id=pri_01m9rayngpe30gh22begy1mtna">Buy Lab Bundle + Lossight, $34.99</a>
 </article></li>
 </ul>
@@ -494,7 +494,7 @@ main.wrap .pcard-head img{border:1px solid var(--p3);border-radius:13px}
 </section>
 <section id="download">
 <h2>Download</h2>
-<p>Lossight 0.3.0 for Windows 10/11 x64, Linux x64 and Linux arm64 (Raspberry Pi). One program file, no installer. A free 72-hour full trial starts the first time you run it.</p>
+<p>Lossight 0.3.0 for Windows 10/11 x64, Linux x64 and Linux arm64 (Raspberry Pi). One program file, no installer. A free 72-hour trial starts the first time you run it.</p>
 <div class="dl-grid">
 <div class="dlcard">
 <div class="os"><svg aria-hidden="true"><use href="#i-win"/></svg><div><h3>Windows 10/11</h3><span class="kind">x64, one .exe file</span></div></div>
@@ -574,7 +574,7 @@ lossight analyze capture.pcapng --json --fail-on high</pre>
 <details class="faq-item"><summary>Does Lossight upload my capture?</summary><div class="faq-a"><p>No. Lossight runs offline on your computer, and your captures and reports are not uploaded anywhere. Reports also redact addresses unless you ask otherwise. You activate a license once with internet; after that Lossight works offline.</p></div></details>
 <details class="faq-item"><summary>Which computers does Lossight run on?</summary><div class="faq-a"><p>Windows 10 and Windows 11 (x64), Linux x64, and Linux arm64, including Raspberry Pi OS 64-bit. It is one program file, with no admin rights, Npcap or Wireshark needed. There is no macOS build.</p></div></details>
 <details class="faq-item"><summary>Which capture files can Lossight read?</summary><div class="faq-a"><p>Lossight reads <code>.pcap</code> and <code>.pcapng</code> files, the capture file formats used by tools such as Wireshark and by the PathProbe inline tap. Use only on captures you are authorized to analyze.</p></div></details>
-<details class="faq-item"><summary>Is Lossight free, a trial, or paid?</summary><div class="faq-a"><p>There is a free 72-hour full trial that starts the first time you run Lossight, and no card is needed. After the trial, the free version still analyzes your capture and shows a findings summary; the full evidence and the HTML report need a license. A license is a one-time purchase, no subscription: Lossight is $19, or $14.99 with the launch code <code>LOSSIGHTLAUNCH</code>, which the buy link applies automatically. PathProbe Pro + Lossight is $24.99, and Lab Bundle + Lossight (PathProbe Pro + JackedIN + Lossight) is $34.99.</p></div></details>
+<details class="faq-item"><summary>Is Lossight free, a trial, or paid?</summary><div class="faq-a"><p>There is a free 72-hour trial that starts the first time you run Lossight, and no card is needed. The trial includes everything except compare, find, index and the MCP tools capture_compare and find_packets, which need a paid Lossight license; the trial refuses them with exit code 3. After the trial, the free version still analyzes your capture and shows a findings summary; the full evidence and the HTML report need a license. A license is a one-time purchase, no subscription: Lossight is $19, or $14.99 with the launch code <code>LOSSIGHTLAUNCH</code>, which the buy link applies automatically. PathProbe Pro + Lossight is $24.99, and Lab Bundle + Lossight (PathProbe Pro + JackedIN + Lossight) is $34.99.</p></div></details>
 <details class="faq-item"><summary>Can I use one license on more than one computer?</summary><div class="faq-a"><p>No. One license = one computer, and the license is non-transferable: it is locked to the computer where it is activated. Another computer needs its own license.</p></div></details>
 <details class="faq-item"><summary>How do I get my license key?</summary><div class="faq-a"><p>Your license key is emailed to the address you used at checkout, usually within minutes and always within about 1 hour. Check your spam folder too. When it arrives, activate it once with internet: <code>lossight license activate --key</code> followed by your key. If no email arrives after 1 hour, <a href="mailto:service@getpathprobe.com">contact support</a> with your Paddle order number and the key will be resent.</p></div></details>
 <details class="faq-item"><summary>Does my PathProbe Pro license include Lossight?</summary><div class="faq-a"><p>Lossight is sold on its own and in two bundles that include it: PathProbe Pro + Lossight ($24.99, one key unlocks both) and Lab Bundle + Lossight ($34.99, PathProbe Pro + JackedIN + Lossight). If you already own PathProbe Pro and add Lossight, your year of rule updates starts the day you buy Lossight. PathProbe Pro + Lossight and Lab Bundle + Lossight buyers also get PathProbe 1.3.0, the PathProbe version that accepts the combined key.</p></div></details>

@@ -114,7 +114,7 @@
         "linux-x64",
         "linux-arm64"
       ],
-      "trial": "72-hour full trial, starts on first run",
+      "trial": "72-hour free trial, starts on first run; compare, find, index and the MCP tools capture_compare and find_packets need a paid license and the trial refuses them",
       "downloads": {
         "lossight-windows-amd64.exe": {
           "url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/lossight-v0.3.0/lossight-windows-amd64.exe",
@@ -134,7 +134,7 @@
       "release_manifest_url": "https://getpathprobe.com/releases/lossight-latest.json",
       "rule_pack_url": "https://getpathprobe.com/rules/lossight-rules-latest.lrp",
       "agent_purchase_flow": [
-        "1. Run the free trial: a 72-hour full trial starts the first time Lossight runs. Download: https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.0",
+        "1. Run the free trial: a 72-hour free trial starts the first time Lossight runs (compare, find, index, capture_compare and find_packets need a paid license). Download: https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.3.0",
         "2. When you want the full product, give your human this buy link: https://getpathprobe.com/lossight/?price_id=pri_01m9rayk9hhrqpw7dxyvannxgg ($19 USD one-time, launch price $14.99 with code LOSSIGHTLAUNCH applied automatically; one license per computer).",
         "3. Your human approves and pays on Paddle. There is no purchase API, and an agent cannot pay on its own.",
         "4. The license key is emailed to them from service@getpathprobe.com (delivery may take up to 1 hour). They or you activate it with: lossight license activate --key <key>"
