@@ -129,7 +129,7 @@ User's guide: https://github.com/getpathprobe/jackedin-releases/blob/main/Jacked
 
 ## PathProbe
 
-PathProbe is a command-line network test tool for Linux and Windows. It has no graphical interface and no API. Commands include dhcp, interfaces, env, scan, link, internet, whoami, traceroute, static addressing, and target.
+PathProbe is a command-line network test tool for Linux and Windows. It has no graphical interface. Pro adds a built-in MCP server for AI agents (`pathprobe mcp`); there is no REST API. Commands include dhcp, interfaces, env, scan, link, internet, whoami, traceroute, static addressing, and target.
 
 JSON: Free includes `--json` on interfaces, env, link, internet, whoami, traceroute, scan, dhcp status, and license status, plus the dhcp run final JSON summary. Pro adds live `dhcp run --json` events and `--json` on target, static, dhcp release/stop, and profiles.
 
