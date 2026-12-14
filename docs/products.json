@@ -30,6 +30,17 @@
       "tags": [
         "JSON output",
         "Command line"
+      ],
+      "version": "1.4.0",
+      "release_url": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/v1.4.0",
+      "checksums_url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/v1.4.0/SHA256SUMS",
+      "checksums_signature_url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/v1.4.0/SHA256SUMS.sig",
+      "release_manifest_url": "https://getpathprobe.com/releases/latest.json",
+      "platforms": [
+        "Windows 10",
+        "Windows 11",
+        "Ubuntu / Debian x86_64",
+        "Linux arm64 / Raspberry Pi"
       ]
     },
     {
@@ -52,6 +63,17 @@
         "2. When you want the full product, give your human this buy link: https://getpathprobe.com/?price_id=pri_01m73ekxcrj5517ar1aqrw71rg ($9.99 USD one-time; one license per computer).",
         "3. Your human approves and pays on Paddle. There is no purchase API, and an agent cannot pay on its own.",
         "4. The license key is emailed to them from service@getpathprobe.com (delivery may take up to 1 hour). They or you activate it with: pathprobe license activate --key <key>"
+      ],
+      "version": "1.4.0",
+      "release_url": "https://github.com/getpathprobe/pathprobe-releases/releases/tag/v1.4.0",
+      "checksums_url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/v1.4.0/SHA256SUMS",
+      "checksums_signature_url": "https://github.com/getpathprobe/pathprobe-releases/releases/download/v1.4.0/SHA256SUMS.sig",
+      "release_manifest_url": "https://getpathprobe.com/releases/latest.json",
+      "platforms": [
+        "Windows 10",
+        "Windows 11",
+        "Ubuntu / Debian x86_64",
+        "Linux arm64 / Raspberry Pi"
       ]
     },
     {

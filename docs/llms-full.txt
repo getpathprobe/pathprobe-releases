@@ -6,7 +6,7 @@ Official site: https://getpathprobe.com/
 JackedIN: https://getpathprobe.com/jackedin/
 Lossight: https://getpathprobe.com/lossight/
 Support: service@getpathprobe.com
-Current versions: JackedIN 1.4.2, PathProbe 1.2.5, Lossight 0.3.0. JackedIN 1.4.2 adds post-quantum TLS for license activation (the hybrid X25519MLKEM768 group is offered first, with a fallback to X25519), stops scripted serial connects from pressing Enter on their own, and strengthens tamper detection. JackedIN 1.4.1 runs on Ubuntu 22.04, Debian 12, Raspberry Pi OS Bookworm and Linux Mint 21 again (glibc 2.34 or newer), defaults new SSH keys to ECDSA P-384 (Ed25519 still available), fixes jackedin exec on Junos prompts with a {master:N} line, and ships the EULA in every package.
+Current versions: JackedIN 1.4.2, PathProbe 1.4.0, Lossight 0.3.0. JackedIN 1.4.2 adds post-quantum TLS for license activation (the hybrid X25519MLKEM768 group is offered first, with a fallback to X25519), stops scripted serial connects from pressing Enter on their own, and strengthens tamper detection. JackedIN 1.4.1 runs on Ubuntu 22.04, Debian 12, Raspberry Pi OS Bookworm and Linux Mint 21 again (glibc 2.34 or newer), defaults new SSH keys to ECDSA P-384 (Ed25519 still available), fixes jackedin exec on Junos prompts with a {master:N} line, and ships the EULA in every package.
 
 Use only on networks and devices you own or are authorized to test. Examples use 192.0.2.10 and router1. Do not put passwords on the command line; use JACKEDIN_PASSWORD or a credential reference.
 
@@ -137,13 +137,13 @@ JSON: Free includes `--json` on interfaces, env, link, internet, whoami, tracero
 
 Pricing: Free is $0. Pro is $9.99 USD one-time, one license per computer, non-transferable, activated online with `pathprobe license activate --key ...`.
 
-New in PathProbe 1.2.5: the Linux tar.gz install now includes pathprobe.integrity and an uninstall section, sudo pathprobe license activate also gives your normal user Pro, and the Windows README describes the portable zip. PathProbe 1.2.4 added inline tap impairment profiles (lossy-wifi, satellite, congested-wan, flaky-link), --for auto-revert, --rate / --dup / --reorder, and integrity checks on every command. The 72-hour free Pro trial from 1.2.3 is unchanged, including the inline tap and live dhcp run --json.
+New in PathProbe 1.4.0: pathprobe outside-in TARGET --from LOCATION runs an opt-in ping or traceroute from a public vantage point through Globalping (free; --json is Pro); pathprobe timeline repeats traceroute samples and writes one self-contained HTML report (per-hop latency, loss, jitter, worst hop; IPs and hostnames masked unless --no-redact; free; --json is Pro); every pathprobe mcp tool is classified read-only or active with readOnlyHint, destructiveHint and openWorldHint, and pathprobe mcp --read-only hides active tools; MCP fixes cover the first-run welcome (now on stderr), Windows PowerShell 5.1 pipes and UTF-8 byte-order marks, and plain Pro licenses are told to upgrade to the AI edition; Lossight reports post-quantum hybrid SSH key exchange (mlkem768x25519-sha256, sntrup761x25519-sha512). New in PathProbe 1.2.5: the Linux tar.gz install now includes pathprobe.integrity and an uninstall section, sudo pathprobe license activate also gives your normal user Pro, and the Windows README describes the portable zip. PathProbe 1.2.4 added inline tap impairment profiles (lossy-wifi, satellite, congested-wan, flaky-link), --for auto-revert, --rate / --dup / --reorder, and integrity checks on every command. The 72-hour free Pro trial from 1.2.3 is unchanged, including the inline tap and live dhcp run --json.
 
 Inline tap (from 1.2.2, Pro, Linux and Raspberry Pi only; not in the Windows build): `sudo pathprobe tap bridge --upstream eth1 --downstream eth2 --mgmt eth0` builds a transparent bridge (br-tap, no IP) between two USB NICs; `sudo pathprobe tap capture --file pathprobe-tap.pcapng --duration 30s` captures with dumpcap (package wireshark-common), `--stdout` streams live pcapng for Wireshark; `pathprobe tap status [--json]` and `pathprobe tap reset` work on Free too. The built-in NIC stays on management. Impairment with tc netem is a manual Linux technique, not a PathProbe command. Guide: https://getpathprobe.com/tap-guide.html
 
 Downloads: https://getpathprobe.com/#download
-Release: https://github.com/getpathprobe/pathprobe-releases/releases/tag/v1.2.5
-SHA256SUMS: https://github.com/getpathprobe/pathprobe-releases/releases/download/v1.2.5/SHA256SUMS
+Release: https://github.com/getpathprobe/pathprobe-releases/releases/tag/v1.4.0
+SHA256SUMS: https://github.com/getpathprobe/pathprobe-releases/releases/download/v1.4.0/SHA256SUMS
 
 ## Lossight
 
