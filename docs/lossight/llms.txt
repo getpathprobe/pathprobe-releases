@@ -25,6 +25,7 @@ Downloads (0.2.0): https://github.com/getpathprobe/pathprobe-releases/releases/t
 What's new in 0.2.0: weak or outdated encryption per client (TLS, SSH, QUIC), cleartext Telnet/FTP/HTTP Basic/SNMP/POP3/IMAP detection without copying credentials, RTP/MPEG-TS/UDP gap and jitter findings (--seq-field), TCP retransmission/reset/handshake and QUIC findings, lossight mac update for the IEEE vendor list, Windows file properties show 0.2.0. Previous release 0.1.0: https://github.com/getpathprobe/pathprobe-releases/releases/tag/lossight-v0.1.0
 Checksums and manifest: https://getpathprobe.com/releases/lossight-latest.json
 Signed rule pack: https://getpathprobe.com/rules/lossight-rules-latest.lrp
+Logo: https://getpathprobe.com/lossight/lossight-logo-512.png
 
 All sales are final, no refunds except where required by law: https://getpathprobe.com/refund.html
 Lossight, PathProbe and JackedIN are trademarks of PathProbe. © 2026 PathProbe. All rights reserved.
