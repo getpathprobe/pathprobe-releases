@@ -243,6 +243,88 @@
   "email": "service@getpathprobe.com"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://getpathprobe.com/#faq",
+  "url": "https://getpathprobe.com/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there a graphical interface?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. PathProbe is command-line only, with no GUI. Pro adds a built-in MCP server for AI agents; there is no REST API. Run it from a Linux shell, or an Administrator Command Prompt or PowerShell on Windows. pathprobe examples prints a guide for every command."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do I need for the inline tap?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Pro license, a Linux computer or Raspberry Pi (amd64 or arm64), two USB Ethernet adapters (USB 3 recommended) and dumpcap (sudo apt install wireshark-common). The built-in NIC stays on management. The tap guide has the diagram and every command. The tap is not in the Windows build."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I try it before I buy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A computer with no license gets a 72-hour free Pro trial — no email and no card — including the inline tap and live dhcp run --json. After 72 hours the tier is Free. The Free tier never expires and includes all core commands with a 5-client DHCP limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does licensing work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pro is a one-time purchase. 1 license = 1 computer, non-transferable. Your key is emailed after purchase (allow up to 1 hour) and needs a one-time online activation. Pro includes updates for all 1.x releases."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get a refund?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All sales are final, no refunds except where required by law, so please try the Free tier first. If you have trouble activating or using your license, email service@getpathprobe.com and we will help. See the Refund Policy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who processes my payment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paddle.com is our online reseller and Merchant of Record. Paddle handles checkout, payment, sales tax and receipts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a Mac version?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. A Mac version is coming soon. Today PathProbe runs on Linux (amd64 and arm64, including Raspberry Pi) and Windows 10/11 x64."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it legal to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only test networks you own or are authorized to test. dhcp run requires the --authorized flag to confirm that."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can PathProbe test a port-security MAC limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Run more dhcp run clients than the port should allow, each with its own MAC, and count how many get a lease. Free does up to 5 clients; Pro does up to 1,000. Example: sudo pathprobe dhcp run --iface eth0 --count 5 --duration 30s --authorized. On Cisco, the default violation mode is shutdown, so the port can err-disable until it is reset. Use protect or restrict, or a lab / maintenance window. Only on a network you own or are authorized to test."
+      }
+    }
+  ]
+}
+</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>.pp-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0}.pp-tags li{border:1px solid currentColor;border-radius:999px;padding:2px 10px;font-size:.85em;opacity:.9}</style>
 </head>
@@ -364,7 +446,7 @@ bridge br-tap removed; eth1 and eth2 restored</pre>
 <div class="wrap">
 <span class="eyebrow">What it does</span>
 <h2 id="features-h">One small binary. A whole test bench.</h2>
-<p class="lead">Everything you reach for when the network "is fine" but nothing works.</p>
+<p class="lead">PathProbe puts DHCP client simulation, VLAN and QinQ tagging, scanning and traceroute, pcapng capture and an inline tap in one command-line program for Linux, Windows and Raspberry Pi. Everything you reach for when the network "is fine" but nothing works.</p>
 <div class="grid">
 <div class="card"><div class="ico"><svg aria-hidden="true"><use href="#i-dhcp"/></svg></div><h3>DHCP simulation</h3><p>Simulate DHCPv4/v6 clients with custom MACs to load-test servers, relays and address pools. Up to 5 on Free, up to 1,000 on Pro.</p></div>
 <div class="card"><div class="ico"><svg aria-hidden="true"><use href="#i-vlan"/></svg></div><h3>VLAN tagging &amp; QinQ</h3><p>Run clients on a single 802.1Q tag, or stacked QinQ tags on Pro, to prove trunks and relays end to end.</p></div>
@@ -375,6 +457,7 @@ bridge br-tap removed; eth1 and eth2 restored</pre>
 <div class="card"><div class="ico"><svg aria-hidden="true"><use href="#i-bot"/></svg></div><h3>Automation &amp; AI agents</h3><p>MCP server, scheduled profile runs with ntfy/webhook alerts (Pro), NetBox/Nautobot inventory, run log, tab completion.</p></div>
 <div class="card"><div class="ico"><svg aria-hidden="true"><use href="#i-linux"/></svg></div><h3>Interface &amp; link</h3><p>List adapters, link speed, duplex and addresses. Pick an interface by name or MAC. Static addressing built in.</p></div>
 </div>
+<p class="small standards" id="standards" style="margin-top:18px">Standards PathProbe works with: <a href="https://www.rfc-editor.org/rfc/rfc2131" rel="noopener">RFC 2131</a> (DHCPv4), <a href="https://www.rfc-editor.org/rfc/rfc8415" rel="noopener">RFC 8415</a> (DHCPv6), <a href="https://www.ieee802.org/1/pages/802.1Q.html" rel="noopener">IEEE 802.1Q</a> (VLAN tagging), and the <a href="https://www.ietf.org/archive/id/draft-tuexen-opsawg-pcapng-05.html" rel="noopener">pcapng capture file format</a>.</p>
 </div>
 </section>
 

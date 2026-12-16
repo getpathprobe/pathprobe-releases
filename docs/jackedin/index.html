@@ -161,6 +161,64 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://getpathprobe.com/jackedin/#faq",
+  "url": "https://getpathprobe.com/jackedin/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is JackedIN different from PuTTY or SecureCRT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JackedIN is an SSH, Telnet and serial terminal with a desktop window, a command line, a token-protected localhost API and a built-in MCP server for AI agents, in one program. It waits for the device prompt and reads the complete output, so an agent or script knows whether a command finished. It can import saved sessions from PuTTY, SecureCRT, MobaXterm and SSH config, and it runs fleet batch mode across many devices with JSON output. For a side-by-side comparison, see JackedIN compared with PuTTY, SecureCRT, SuperPuTTY and MobaXterm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do the MCP server and human approval work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The MCP server is jackedin mcp, a local stdio server that follows the Model Context Protocol and talks to the JackedIN local API on 127.0.0.1, so it works with Cursor, Claude Desktop and other MCP clients on the same computer. Since 1.2.2, in AI sessions over MCP or the local API, show-type commands run freely, and a command that changes something runs only after a person approves it. The agent can never approve itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which platforms and protocols does JackedIN support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JackedIN runs on Windows 10/11, Ubuntu/Debian and Raspberry Pi OS (64-bit). There is no macOS build yet. It connects over SSH, Telnet and serial consoles (DB9 RS-232 and RJ45-to-DB9 console cables, 9600 8N1 by default). SSH follows the SSH protocol described in RFC 4251, RFC 4253 and RFC 4254, and Telnet follows RFC 854."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does JackedIN cost, and is there a free trial?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JackedIN has a free 72-hour (3-day) trial with every feature unlocked, no card and no sign-up. After that, a license is $19 one-time at the launch price (regular price $29). 1 license = 1 computer, 1 user, non-transferable, and includes 1 year of updates; any version released in that year keeps working. An existing license keeps working after an update, online and offline, with no extra step. All sales are final, no refunds except where required by law."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the JackedIN local HTTP API secure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The local API is off by default and listens on the local machine only. It is token-protected, and it hooks JackedIN into scripts and MCP clients on the same computer. AI sessions over the local API follow the same human-approval rule: a command that changes something runs only after a person approves it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can JackedIN run commands on many devices at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. jackedin fleet runs one command or a command file across many devices over SSH, Telnet and serial, with JSON, CSV or text output. JackedIN also runs the same engine from Python (pip install jackedin), a Nornir plugin and an Ansible collection, and supports dry-run, expect rules and commit-confirmed changes."
+      }
+    }
+  ]
+}
+</script>
 <style>.pp-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0}.pp-tags li{border:1px solid currentColor;border-radius:999px;padding:2px 10px;font-size:.85em;opacity:.9}</style>
 </head>
 <body>
@@ -205,7 +263,7 @@
 <p class="note">Because there is a full free trial, please make sure JackedIN works with your gear before buying: all sales are final, no refunds except where required by law.</p></section>
 
 <section id="features"><h2>One program: GUI + CLI + API</h2>
-<p>Run <code>jackedin</code> with no arguments for the desktop window. Run it with a command and it stays in the terminal, prints a result, and exits — ready for scripts and pipes.</p>
+<p>JackedIN is one program with a desktop window, a command line and a local API, for SSH, Telnet and serial consoles. Run <code>jackedin</code> with no arguments for the desktop window. Run it with a command and it stays in the terminal, prints a result, and exits — ready for scripts and pipes.</p>
 <pre>$ jackedin ports
 $ jackedin connect --serial COM5 --baud 9600
 $ jackedin connect --host switch.example.net --user admin
@@ -250,6 +308,7 @@ report = device.run(["show version"], expect=[{"command": "show version", "expec
 <p>Full steps: the <a href="https://site-events.getpathprobe.workers.dev/dl/jackedin/JackedIN-Python-Guide.md">Python guide</a>, the <a href="https://site-events.getpathprobe.workers.dev/dl/JackedIN-Users-Guide.html">user's guide</a> (Python, Automation and AI agents, Command reference), and the <a href="https://site-events.getpathprobe.workers.dev/dl/jackedin/jackedin-python-examples-1.2.0.zip">examples zip</a> (notebook, recipe, CI and credential recipes). JackedIN answers a console that only asks for <code>Password:</code> even when <code>username</code> is set.</p></section>
 
 <section id="download"><h2>Download</h2>
+<p>Download the free JackedIN 1.4.2 trial for Windows 10/11, Ubuntu/Debian, Linux x86_64 or Raspberry Pi OS 64-bit. No email, no card.</p>
 <div class="dlbox" id="ji-dlbox"><a class="btn primary dl-main" id="dl-main" data-os="windows" href="https://site-events.getpathprobe.workers.dev/dl/JackedIN_1.4.2_x64-setup.exe"><span class="dl-title">Download free 72-hour trial</span><span class="dl-for">Windows 10/11 · x64 installer · JackedIN 1.4.2</span></a><p class="dl-sub">No email, no card.</p><p class="dl-hint">Not code-signed yet: if SmartScreen appears, choose More info → Run anyway. Installs for your user only, no admin rights needed.</p><details id="ji-dl-all"><summary>Other platforms and checksums</summary><table><tr><th>Platform</th><th>File</th></tr>
 <tr><td>Windows 10/11 x64 — installer</td><td><a href="https://site-events.getpathprobe.workers.dev/dl/JackedIN_1.4.2_x64-setup.exe"><code>JackedIN_1.4.2_x64-setup.exe</code></a></td></tr>
 <tr><td>Ubuntu / Debian x86_64</td><td><a href="https://site-events.getpathprobe.workers.dev/dl/JackedIN_1.4.2_amd64.deb"><code>JackedIN_1.4.2_amd64.deb</code></a></td></tr>
@@ -366,6 +425,7 @@ Every program checks its signed <code>.integrity</code> manifest at startup; kee
 </script>
 
 <section id="pricing"><h2>Pricing</h2>
+<p>JackedIN is $19 one-time at the launch price (regular price $29), after a free 72-hour trial with every feature unlocked. One license covers one computer and includes 1 year of updates.</p>
 <div class="grid"><div class="card"><h3>JackedIN™ license</h3>
 <div class="price">$19 <s>$29</s></div><small>Launch price, one-time. Regular price $29.</small>
 <ul><li>Everything in the app: GUI, CLI and local API</li><li>1 year of updates included</li><li>Any version released in that year keeps working forever</li><li>License key, emailed within 1 hour</li><li>1 license = 1 computer, 1 user, non-transferable (Windows or Linux)</li></ul>
@@ -411,6 +471,17 @@ Every program checks its signed <code>.integrity</code> manifest at startup; kee
 <video controls preload="none" playsinline poster="../media/pathprobe-promo-poster.jpg" width="1920" height="1080" style="width:100%;height:auto;border-radius:10px;border:1px solid #2a3a2a;background:#0d1117;margin-top:12px"><source src="/media/pathprobe-promo.mp4" type="video/mp4"><track kind="captions" src="/media/pathprobe-promo.en.vtt" srclang="en" label="English">Your browser can't play this video. <a href="/media/pathprobe-promo.mp4">Download the MP4</a>.</video>
 <p class="promo-yt"><small><a href="https://youtu.be/Rwzd4Iog3-U">Watch on YouTube</a></small></p>
 <p><small>PathProbe in 1 minute 45 seconds. Voiceover is AI-generated.</small></p></section>
+
+<section id="faq"><h2>Questions, answered</h2>
+<style>#faq details{background:var(--panel);border:1px solid var(--g3);border-radius:10px;margin:0 0 10px;padding:0 16px}#faq summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--g)}#faq details p{margin:0 0 14px}</style>
+<details><summary>How is JackedIN different from PuTTY or SecureCRT?</summary><p>JackedIN is an SSH, Telnet and serial terminal with a desktop window, a command line, a token-protected localhost API and a built-in MCP server for AI agents, in one program. It waits for the device prompt and reads the complete output, so an agent or script knows whether a command finished. It can import saved sessions from PuTTY, SecureCRT, MobaXterm and SSH config, and it runs fleet batch mode across many devices with JSON output. For a side-by-side comparison, see <a href="/compare/jackedin-vs-terminals/">JackedIN compared with PuTTY, SecureCRT, SuperPuTTY and MobaXterm</a>.</p></details>
+<details><summary>How do the MCP server and human approval work?</summary><p>The MCP server is jackedin mcp, a local stdio server that follows the <a href="https://modelcontextprotocol.io/" rel="noopener">Model Context Protocol</a> and talks to the JackedIN local API on 127.0.0.1, so it works with Cursor, Claude Desktop and other MCP clients on the same computer. Since 1.2.2, in AI sessions over MCP or the local API, show-type commands run freely, and a command that changes something runs only after a person approves it. The agent can never approve itself.</p></details>
+<details><summary>Which platforms and protocols does JackedIN support?</summary><p>JackedIN runs on Windows 10/11, Ubuntu/Debian and Raspberry Pi OS (64-bit). There is no macOS build yet. It connects over SSH, Telnet and serial consoles (DB9 RS-232 and RJ45-to-DB9 console cables, 9600 8N1 by default). SSH follows the SSH protocol described in <a href="https://www.rfc-editor.org/rfc/rfc4251" rel="noopener">RFC 4251</a>, <a href="https://www.rfc-editor.org/rfc/rfc4253" rel="noopener">RFC 4253</a> and <a href="https://www.rfc-editor.org/rfc/rfc4254" rel="noopener">RFC 4254</a>, and Telnet follows <a href="https://www.rfc-editor.org/rfc/rfc854" rel="noopener">RFC 854</a>.</p></details>
+<details><summary>How much does JackedIN cost, and is there a free trial?</summary><p>JackedIN has a free 72-hour (3-day) trial with every feature unlocked, no card and no sign-up. After that, a license is $19 one-time at the launch price (regular price $29). 1 license = 1 computer, 1 user, non-transferable, and includes 1 year of updates; any version released in that year keeps working. An existing license keeps working after an update, online and offline, with no extra step. All sales are final, no refunds except where required by law.</p></details>
+<details><summary>Is the JackedIN local HTTP API secure?</summary><p>The local API is off by default and listens on the local machine only. It is token-protected, and it hooks JackedIN into scripts and MCP clients on the same computer. AI sessions over the local API follow the same human-approval rule: a command that changes something runs only after a person approves it.</p></details>
+<details><summary>Can JackedIN run commands on many devices at once?</summary><p>Yes. jackedin fleet runs one command or a command file across many devices over SSH, Telnet and serial, with JSON, CSV or text output. JackedIN also runs the same engine from Python (pip install jackedin), a Nornir plugin and an Ansible collection, and supports dry-run, expect rules and commit-confirmed changes.</p></details>
+<p><small>Standards: SSH <a href="https://www.rfc-editor.org/rfc/rfc4251" rel="noopener">RFC 4251</a> / <a href="https://www.rfc-editor.org/rfc/rfc4253" rel="noopener">RFC 4253</a> / <a href="https://www.rfc-editor.org/rfc/rfc4254" rel="noopener">RFC 4254</a>, Telnet <a href="https://www.rfc-editor.org/rfc/rfc854" rel="noopener">RFC 854</a>, and the <a href="https://modelcontextprotocol.io/" rel="noopener">Model Context Protocol</a> for the MCP server. <a href="/jackedin/ai-agents/">Using JackedIN with AI agents</a>.</small></p>
+</section>
 
 <section><h2>Support and feedback</h2><p>Something broken, confusing, or missing? <a href="/feedback/?product=jackedin">Leave feedback or report a problem</a>. It goes straight to us, and we read every message. You can also email <a href="mailto:service@getpathprobe.com">service@getpathprobe.com</a>.</p></section>
 
