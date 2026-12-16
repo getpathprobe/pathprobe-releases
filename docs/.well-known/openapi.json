@@ -1,0 +1,1253 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "JackedIN local API",
+    "version": "1.4.2",
+    "description": "JackedIN's local HTTP API, as shipped with JackedIN 1.4.2. It runs only on the user's own computer: there is no hosted or remote JackedIN API, and the server URL below is loopback on that computer. Do not expose it on a network.\n\nIt is off until a person turns it on in JackedIN Settings (saving that checkbox starts the listener in the desktop app), or runs `jackedin headless` with the API enabled. It listens on 127.0.0.1 only, on port 47321 unless changed (`JACKEDIN_API_PORT`). Every request must send `Authorization: Bearer <token>`, where the token is the one saved in JackedIN Settings or set in `JACKEDIN_API_TOKEN`.\n\n`jackedin mcp` is a local stdio MCP server that calls these routes on 127.0.0.1 only.\n\nOpen, send, read, close, `POST /v1/exec`, `POST /v1/sessions/{id}/exec`, and `POST /v1/sessions/{id}/break` do not require `automationApi`. Scan, wait, ping, trace, and `GET /v1/events` follow the `automationApi` setting (features.json). That setting is not a separate Pro API flag.\n\nApproval: in local API and MCP sessions, show-type commands run freely; a command that changes something runs only after a person approves it in the window or on the `jackedin headless` terminal. No request field grants that approval. A denial, or 60 seconds with no answer, means the command is not sent. The agent can never approve itself.\n\n`host` and `target` are the same field. Values are trimmed. Exec report fields are snake_case, as `serde` emits them. Request fields accept camelCase (`timeoutMs`, `expectMatch`).\n\nProduct: https://getpathprobe.com/jackedin/  |  For AI agents: https://getpathprobe.com/jackedin/ai-agents/  |  MCP manifest: https://getpathprobe.com/.well-known/mcp.json  |  llms.txt: https://getpathprobe.com/llms.txt",
+    "contact": {
+      "name": "PathProbe Team",
+      "email": "service@getpathprobe.com",
+      "url": "https://getpathprobe.com/jackedin/"
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "servers": [
+    {
+      "url": "http://127.0.0.1:47321",
+      "description": "JackedIN on the user's own computer (loopback only; port 47321 by default, configurable with JACKEDIN_API_PORT). Not reachable from other machines."
+    }
+  ],
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "summary": "Liveness",
+        "responses": {
+          "200": {
+            "description": "The API is up",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                },
+                "example": {
+                  "ok": true,
+                  "name": "JackedIN",
+                  "trial": {
+                    "state": "licensed",
+                    "startedAt": "",
+                    "expiresAt": "",
+                    "remainingSeconds": 0,
+                    "message": ""
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong bearer token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions": {
+      "get": {
+        "summary": "List open sessions",
+        "responses": {
+          "200": {
+            "description": "Open sessions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SessionBrief"
+                  }
+                },
+                "example": []
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Open a session",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectRequest"
+              },
+              "example": {
+                "protocol": "telnet",
+                "host": "127.0.0.1",
+                "port": 47322,
+                "username": "lab"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Session opened",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionInfo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body was not a connection object",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The connection failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions/{id}/exec": {
+      "post": {
+        "summary": "Run commands and wait for the device prompt",
+        "description": "On an already-open interactive session. Reuses the session across calls.\nPrefer this to piping commands. Does not require automationApi.\nA report with `\"ok\": false` is still HTTP 200 so the caller can read\neach command. License and trial gating match the other routes.\n`!break` in a command sends a break. `!sleep 500` waits and sends nothing.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExecRequest"
+              },
+              "example": {
+                "commands": [
+                  "show version"
+                ],
+                "verify": "show version",
+                "expectMatch": "Cisco IOS",
+                "timeoutMs": 8000
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured exec report. `\"ok\": false` is still 200.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecReport"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body was not an exec object, or it had no commands and no verify command",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions/{id}/break": {
+      "post": {
+        "summary": "Send a break on an open session",
+        "description": "Serial BREAK, Telnet IAC BRK, or an SSH RFC 4335 break.\nDoes not require automationApi. durationMs is 250 to 5000. The default is 300.\nThe MCP tool is send_break.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BreakRequest"
+              },
+              "example": {
+                "durationMs": 300
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Break sent",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/exec": {
+      "post": {
+        "summary": "Connect, run verified exec, and disconnect",
+        "description": "One shot. The body is a connection object plus an exec object.\nDoes not require automationApi. The session is closed after the report.\nUse `hostKeyPolicy: accept-new` for a new host key. A changed host key\nis not accepted by that policy.\n",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ConnectRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ExecRequest"
+                  }
+                ]
+              },
+              "example": {
+                "protocol": "ssh",
+                "host": "192.0.2.10",
+                "port": 22,
+                "username": "lab",
+                "hostKeyPolicy": "accept-new",
+                "commands": [
+                  "show version"
+                ],
+                "timeoutMs": 8000
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured exec report. `\"ok\": false` is still 200.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecReport"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body was not a connection and exec object",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The connection failed, or exec failed before a report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions/send": {
+      "post": {
+        "summary": "Send text to a session",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendRequest"
+              },
+              "example": {
+                "id": "SESSION_ID",
+                "data": ";\r\n"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sent",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                },
+                "example": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions/wait": {
+      "post": {
+        "summary": "Wait until output contains a pattern",
+        "description": "Requires automationApi.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WaitRequest"
+              },
+              "example": {
+                "id": "SESSION_ID",
+                "pattern": "READY",
+                "timeoutMs": 3000
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The pattern was seen, or pattern was empty",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WaitResult"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "automationApi is off",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "408": {
+            "description": "Timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions/{id}": {
+      "get": {
+        "summary": "Read the text buffered for a session",
+        "description": "Basic route. Does not require the automation flag.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Buffered output",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadResult"
+                },
+                "example": {
+                  "id": "SESSION_ID",
+                  "output": "READY\r\n"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Close a session",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Closed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                },
+                "example": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/scan": {
+      "post": {
+        "summary": "TCP connect scan",
+        "description": "Requires automationApi and the port scanner.\nOnly scan devices you are allowed to test.\n`host` and `target` are accepted. The value is trimmed.\n",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScanRequest"
+              },
+              "example": {
+                "host": "127.0.0.1",
+                "ports": "22,23,80"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "One row per port",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScanResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The host or port list was rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "automationApi or the port scanner is off",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ping": {
+      "post": {
+        "summary": "Ping a host",
+        "description": "Requires automationApi. `host` and `target` are accepted.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HostRequest"
+              },
+              "example": {
+                "host": "127.0.0.1"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ping report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PingReport"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "automationApi is off",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/trace": {
+      "post": {
+        "summary": "Traceroute, or a TCP fallback",
+        "description": "Requires automationApi. `host` and `target` are accepted.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TraceRequest"
+              },
+              "example": {
+                "host": "127.0.0.1",
+                "port": 443
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Trace report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraceReport"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "automationApi is off",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/events": {
+      "get": {
+        "summary": "Server-sent events",
+        "description": "Requires automationApi. The body is SSE and stays open. `event: hello` is first,\nthen `event: sessions`, then `event: output` for bytes that arrive after the\nstream starts and `event: session` when a session opens or closes.\n",
+        "responses": {
+          "200": {
+            "description": "An event stream",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "event: hello\ndata: {\"ok\":true}\n"
+              }
+            }
+          },
+          "403": {
+            "description": "automationApi is off",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "parameters": {
+      "SessionId": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "Ok": {
+        "type": "object",
+        "required": [
+          "ok"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "required": [
+          "ok",
+          "name"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "trial": {
+            "type": "object",
+            "description": "Always present. `state` is `active`, `expired`, `licensed`, or `pending`.",
+            "properties": {
+              "state": {
+                "type": "string"
+              },
+              "startedAt": {
+                "type": "string"
+              },
+              "expiresAt": {
+                "type": "string"
+              },
+              "remainingSeconds": {
+                "type": "integer"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "ExecRequest": {
+        "type": "object",
+        "description": "At least one of `commands` or `verify` is required.\n`timeoutMs` may also be sent as `timeout_ms`. The same alias pattern\napplies to expectMatch, stopOnError, breakMs, lineDelayMs, charDelayMs, and waitForEcho.\n",
+        "properties": {
+          "commands": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "command": {
+            "type": "string",
+            "description": "A single command, inserted before commands."
+          },
+          "verify": {
+            "type": "string"
+          },
+          "expectMatch": {
+            "type": "string"
+          },
+          "expectNoMatch": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "timeoutMs": {
+            "type": "integer"
+          },
+          "stopOnError": {
+            "type": "boolean"
+          },
+          "errorPatterns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "disablePaging": {
+            "type": "boolean"
+          },
+          "vendor": {
+            "type": "string"
+          },
+          "breakFirst": {
+            "type": "boolean"
+          },
+          "breakMs": {
+            "type": "integer"
+          },
+          "lineDelayMs": {
+            "type": "integer"
+          },
+          "charDelayMs": {
+            "type": "integer"
+          },
+          "waitForEcho": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ExecReport": {
+        "type": "object",
+        "required": [
+          "ok",
+          "prompt",
+          "commands"
+        ],
+        "description": "Field names are snake_case.",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommandResult"
+            }
+          },
+          "verify": {
+            "anyOf": [
+              {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/VerifyResult"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "CommandResult": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "output": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "matched_error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timed_out": {
+            "type": "boolean"
+          },
+          "duration_ms": {
+            "type": "integer"
+          }
+        }
+      },
+      "VerifyResult": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "output": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "expect_match": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expect_no_match": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "matched": {
+            "type": "boolean"
+          },
+          "timed_out": {
+            "type": "boolean"
+          },
+          "matched_error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "duration_ms": {
+            "type": "integer"
+          }
+        }
+      },
+      "BreakRequest": {
+        "type": "object",
+        "properties": {
+          "durationMs": {
+            "type": "integer",
+            "minimum": 250,
+            "maximum": 5000,
+            "default": 300
+          }
+        }
+      },
+      "ConnectRequest": {
+        "type": "object",
+        "description": "Open a session. `protocol` is ssh, telnet, or serial (any letter case).\n`host` may be sent as `target`. Surrounding spaces are removed.\nPassword and key fields are optional.\n",
+        "properties": {
+          "protocol": {
+            "type": "string",
+            "enum": [
+              "ssh",
+              "telnet",
+              "serial"
+            ]
+          },
+          "host": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "description": "Alias of host."
+          },
+          "port": {
+            "type": "integer"
+          },
+          "username": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "keyPath": {
+            "type": "string"
+          },
+          "serialPort": {
+            "type": "string"
+          }
+        }
+      },
+      "SendRequest": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "data"
+        ],
+        "description": "Unknown fields are ignored. `data` is sent exactly, including a trailing\nnewline. `enter: true` adds a CR when `data` does not already end with one.\n",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string"
+          },
+          "enter": {
+            "type": "boolean"
+          },
+          "lineDelayMs": {
+            "type": "integer",
+            "description": "Milliseconds between lines. A serial session uses 30 when this is omitted and the text has more than one line."
+          },
+          "charDelayMs": {
+            "type": "integer",
+            "description": "Milliseconds between characters, for a slow serial console."
+          },
+          "waitForEcho": {
+            "type": "boolean",
+            "description": "Wait until the device echoes each line before sending the next."
+          }
+        }
+      },
+      "WaitRequest": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "pattern": {
+            "type": "string"
+          },
+          "timeoutMs": {
+            "type": "integer"
+          },
+          "since": {
+            "type": "integer",
+            "description": "Byte cursor. Omit it to search output already in the session buffer, then wait for more."
+          }
+        }
+      },
+      "WaitResult": {
+        "type": "object",
+        "required": [
+          "output",
+          "matched"
+        ],
+        "properties": {
+          "output": {
+            "type": "string"
+          },
+          "matched": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ReadResult": {
+        "type": "object",
+        "required": [
+          "id",
+          "output"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "output": {
+            "type": "string"
+          }
+        }
+      },
+      "SessionBrief": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "port": {
+            "type": "integer"
+          },
+          "protocol": {
+            "type": "string"
+          },
+          "logPath": {
+            "type": "string"
+          }
+        }
+      },
+      "SessionInfo": {
+        "type": "object",
+        "description": "Password and key passphrase inside the echoed request are returned empty.",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "protocol": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "port": {
+            "type": "integer"
+          },
+          "logPath": {
+            "type": "string"
+          },
+          "logEnabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ScanRequest": {
+        "type": "object",
+        "description": "Only scan devices you are allowed to test.",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "description": "Alias of host. Trimmed."
+          },
+          "ports": {
+            "description": "A list such as 22,23,80 or 1-1024, or an array of port numbers. Omit for the admin preset.",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            ]
+          },
+          "sourceIp": {
+            "type": "string"
+          },
+          "timeoutMs": {
+            "type": "integer"
+          },
+          "concurrency": {
+            "type": "integer"
+          }
+        }
+      },
+      "ScanResult": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "port": {
+                  "type": "integer"
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "closed",
+                    "filtered"
+                  ]
+                },
+                "service": {
+                  "type": "string"
+                },
+                "banner": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "savedPath": {
+            "type": "string"
+          }
+        }
+      },
+      "HostRequest": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          }
+        }
+      },
+      "PingReport": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "reachable": {
+            "type": "boolean"
+          },
+          "transmitted": {
+            "type": "integer"
+          },
+          "received": {
+            "type": "integer"
+          },
+          "avgMs": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      },
+      "TraceRequest": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "sourceIp": {
+            "type": "string"
+          },
+          "port": {
+            "type": "integer"
+          }
+        }
+      },
+      "TraceReport": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "sourceIp": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "savedPath": {
+            "type": "string"
+          },
+          "hops": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "hop": {
+                  "type": "integer"
+                },
+                "address": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "rttsMs": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "timeout": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "externalDocs": {
+    "description": "JackedIN for AI agents",
+    "url": "https://getpathprobe.com/jackedin/ai-agents/"
+  },
+  "x-local-only": true,
+  "x-product-version": "1.4.2"
+}
